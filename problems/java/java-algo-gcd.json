@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "java-algo-gcd",
+  "language": "java",
+  "title": "最大公約数を求める（ユークリッドの互除法）",
+  "difficulty": 1,
+  "tags": [
+    "アルゴリズム",
+    "ユークリッドの互除法"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "2つの整数 `a`, `b` の最大公約数を返す `Solution.gcd` を書いてください。\n\n1 から順に割り切れるか試す方法では、`a` や `b` が 10^12 ほどになると間に合いません。**ユークリッドの互除法**（`a` を `b` で割った余りで置き換えていく方法）を使ってください。\n\n## 制約\n\n- 0 ≤ `a`, `b` ≤ 10^18\n- `a` と `b` の少なくとも一方は 1 以上\n- gcd(a, 0) = a とする\n\n## 例\n\n```java\nSolution.gcd(12, 18)  // => 6\nSolution.gcd(7, 13)   // => 1\nSolution.gcd(0, 5)    // => 5\n```\n",
+  "files": [
+    {
+      "name": "Solution.java",
+      "code": "public class Solution {\n\n    static long gcd(long a, long b) {\n        // ここに書く\n        return 0;\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "timeLimitMs": 2000,
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "Solution.gcd(12, 18)",
+        "expected": "6"
+      },
+      {
+        "name": "例2: 互いに素",
+        "call": "Solution.gcd(7, 13)",
+        "expected": "1"
+      },
+      {
+        "name": "例3: 片方が0",
+        "call": "Solution.gcd(0, 5)",
+        "expected": "5"
+      },
+      {
+        "name": "逆順",
+        "call": "Solution.gcd(18, 12)",
+        "expected": "6",
+        "hidden": true
+      },
+      {
+        "name": "同じ数",
+        "call": "Solution.gcd(42, 42)",
+        "expected": "42",
+        "hidden": true
+      },
+      {
+        "name": "大きい数",
+        "call": "Solution.gcd(1000000000000000000L, 750000000000000000L)",
+        "expected": "250000000000000000",
+        "hidden": true
+      },
+      {
+        "name": "大きい素数どうし",
+        "call": "Solution.gcd(999999999989L, 1000000000039L)",
+        "expected": "1",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "a = b × q + r のとき、a と b の公約数は、b と r の公約数と同じです。",
+    "b が 0 になるまで (a, b) を (b, a % b) に置き換えると、そのときの a が答えです。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Solution.java",
+        "code": "public class Solution {\n\n    static long gcd(long a, long b) {\n        while (b != 0) {\n            long r = a % b;\n            a = b;\n            b = r;\n        }\n        return a;\n    }\n}\n"
+      }
+    ],
+    "explanation": "`gcd(a, b) = gcd(b, a % b)` を、`b` が 0 になるまで繰り返します。余りは毎回少なくとも半分ほどに減るので、繰り返しは数十回で終わります（計算量は O(log min(a, b))）。\n\n再帰で `return b == 0 ? a : gcd(b, a % b);` と1行で書くこともできます。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "割り算の余りを使って問題を小さくしていく、ユークリッドの互除法を書けるようにする",
+    "basedOnReview": null
+  }
+}

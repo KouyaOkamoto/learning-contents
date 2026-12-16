@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "java-algo-two-sum-sorted",
+  "language": "java",
+  "title": "ソート済みの配列から、和が target になる2つを探す",
+  "difficulty": 2,
+  "tags": [
+    "アルゴリズム",
+    "2つのポインタ",
+    "配列"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "昇順に並んだ、**値がすべて異なる**整数の配列 `a` と整数 `target` が与えられます。`a[i] + a[j] == target`（`i < j`）となる組を探し、`new int[]{i, j}` を返す `Solution.twoSum` を書いてください。組がなければ空の配列 `new int[0]` を返します。組が複数あるときは、`i` がいちばん小さい組を返します。\n\n配列の長さは最大 10^6 なので、すべての組を試す O(n²) では間に合いません。**左右の端から2つの位置を動かす方法（2つのポインタ）**で、O(n) で求めてください。\n\n## 制約\n\n- 0 ≤ `a.length` ≤ 10^6\n- `a` は昇順で、値はすべて異なる\n- -10^9 ≤ `a[i]`, `target` ≤ 10^9\n\n## 例\n\n```java\nSolution.twoSum(new int[]{1, 2, 4, 7, 11}, 9)   // => [1, 3]（2 + 7）\nSolution.twoSum(new int[]{1, 2, 3, 4}, 5)       // => [0, 3]（1 + 4 と 2 + 3 のうち、i が小さいほう）\nSolution.twoSum(new int[]{1, 2, 4, 7, 11}, 10)  // => []\n```\n",
+  "files": [
+    {
+      "name": "Solution.java",
+      "code": "public class Solution {\n\n    static int[] twoSum(int[] a, int target) {\n        // ここに書く\n        return new int[0];\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "timeLimitMs": 3000,
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "Solution.twoSum(new int[]{1, 2, 4, 7, 11}, 9)",
+        "expected": "[1, 3]"
+      },
+      {
+        "name": "例2: 組が複数",
+        "call": "Solution.twoSum(new int[]{1, 2, 3, 4}, 5)",
+        "expected": "[0, 3]"
+      },
+      {
+        "name": "例3: 組がない",
+        "call": "Solution.twoSum(new int[]{1, 2, 4, 7, 11}, 10)",
+        "expected": "[]"
+      },
+      {
+        "name": "両端",
+        "call": "Solution.twoSum(new int[]{1, 2, 4, 7, 11}, 12)",
+        "expected": "[0, 4]",
+        "hidden": true
+      },
+      {
+        "name": "同じ要素を2回使わない",
+        "call": "Solution.twoSum(new int[]{1, 3, 5}, 6)",
+        "expected": "[0, 2]",
+        "hidden": true
+      },
+      {
+        "name": "要素が1つ",
+        "call": "Solution.twoSum(new int[]{5}, 10)",
+        "expected": "[]",
+        "hidden": true
+      },
+      {
+        "name": "負の数と和のあふれ",
+        "call": "Solution.twoSum(new int[]{-1000000000, -3, 999999999, 1000000000}, 1999999999)",
+        "expected": "[2, 3]",
+        "hidden": true
+      },
+      {
+        "name": "大きい配列",
+        "call": "Solution.twoSum(java.util.stream.IntStream.range(0, 1000000).map(i -> i * 3).toArray(), 2999994)",
+        "expected": "[0, 999998]",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "左端 i = 0 と右端 j = a.length - 1 から始めます。a[i] + a[j] が target より大きいとき、どちらを動かせば和が小さくなるでしょうか。",
+    "和が大きければ j を左へ、小さければ i を右へ動かします。i < j の間だけ続けます。",
+    "a[i] + a[j] は int の範囲を超えることがあります。long にしてから足しましょう。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Solution.java",
+        "code": "public class Solution {\n\n    static int[] twoSum(int[] a, int target) {\n        int i = 0;\n        int j = a.length - 1;\n        while (i < j) {\n            long sum = (long) a[i] + a[j];\n            if (sum == target) {\n                return new int[]{i, j};\n            } else if (sum > target) {\n                j--;\n            } else {\n                i++;\n            }\n        }\n        return new int[0];\n    }\n}\n"
+      }
+    ],
+    "explanation": "和が `target` より大きいとき、`a[j]` はどの `a[i]`（i 以上）と組んでも大きすぎるので、`j` を捨てられます。小さいときは同じ理由で `i` を捨てられます。毎回どちらかの端が1つ進むので、全体で O(n) です。捨てた `i` には相手がいないことが確かなので、最初に見つかる組が `i` のいちばん小さい組になります。\n\n`a[i] + a[j]` は最大 2×10^9 になり、`int`（約 2.1×10^9 まで）をあふれることがあるので、`long` で計算します。\n\n`HashMap` に見た値を入れていく方法も O(n) ですが、配列がソート済みなら2つのポインタのほうが追加のメモリが要りません。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "ソート済みであることを使って、左右の端から範囲を狭める2つのポインタの考え方を身につける",
+    "basedOnReview": null
+  }
+}

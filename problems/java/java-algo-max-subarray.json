@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "java-algo-max-subarray",
+  "language": "java",
+  "title": "連続する部分配列の和の最大値",
+  "difficulty": 3,
+  "tags": [
+    "アルゴリズム",
+    "動的計画法",
+    "配列"
+  ],
+  "estimatedMinutes": 25,
+  "statement": "整数の配列 `a` から、**連続する1個以上の要素**を選んだときの和の最大値を返す `Solution.maxSubarraySum` を書いてください。\n\n配列の長さは最大 10^6 です。すべての区間を試す O(n²) では間に合わないので、O(n) で求めてください。\n\n## 制約\n\n- 1 ≤ `a.length` ≤ 10^6\n- -10^9 ≤ `a[i]` ≤ 10^9\n- 要素はすべて負のこともある（そのときも1個以上は選ぶ）\n\n## 例\n\n```java\nSolution.maxSubarraySum(new int[]{-2, 1, -3, 4, -1, 2, 1, -5, 4})  // => 6（4, -1, 2, 1）\nSolution.maxSubarraySum(new int[]{-3, -1, -2})                     // => -1\n```\n",
+  "files": [
+    {
+      "name": "Solution.java",
+      "code": "public class Solution {\n\n    static long maxSubarraySum(int[] a) {\n        // ここに書く\n        return 0;\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "timeLimitMs": 3000,
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "Solution.maxSubarraySum(new int[]{-2, 1, -3, 4, -1, 2, 1, -5, 4})",
+        "expected": "6"
+      },
+      {
+        "name": "例2: すべて負",
+        "call": "Solution.maxSubarraySum(new int[]{-3, -1, -2})",
+        "expected": "-1"
+      },
+      {
+        "name": "要素が1つ",
+        "call": "Solution.maxSubarraySum(new int[]{-7})",
+        "expected": "-7",
+        "hidden": true
+      },
+      {
+        "name": "すべて正",
+        "call": "Solution.maxSubarraySum(new int[]{1, 2, 3})",
+        "expected": "6",
+        "hidden": true
+      },
+      {
+        "name": "途中で区切り直す",
+        "call": "Solution.maxSubarraySum(new int[]{5, -10, 3, 4})",
+        "expected": "7",
+        "hidden": true
+      },
+      {
+        "name": "int をあふれる和",
+        "call": "Solution.maxSubarraySum(new int[]{1000000000, 1000000000, 1000000000})",
+        "expected": "3000000000",
+        "hidden": true
+      },
+      {
+        "name": "大きい配列",
+        "call": "Solution.maxSubarraySum(java.util.stream.IntStream.range(0, 1000000).map(i -> i % 2 == 0 ? 3 : -2).toArray())",
+        "expected": "500002",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "「i 番目で終わる区間の和の最大値」を、左から順に1つずつ求めていくことを考えます。",
+    "i 番目で終わる最大の和は、「i-1 番目で終わる最大の和に a[i] を足す」か「a[i] だけから始め直す」かの大きいほうです。",
+    "答えは、各 i で求めた値の最大値です。和は int をあふれることがあるので long で持ちます。最初の値を 0 にすると、すべて負の配列で間違えます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Solution.java",
+        "code": "public class Solution {\n\n    static long maxSubarraySum(int[] a) {\n        long endingHere = a[0]; // a[i] で終わる区間の和の最大値\n        long best = a[0];\n        for (int i = 1; i < a.length; i++) {\n            endingHere = Math.max(endingHere + a[i], a[i]);\n            best = Math.max(best, endingHere);\n        }\n        return best;\n    }\n}\n"
+      }
+    ],
+    "explanation": "カダネのアルゴリズムと呼ばれる、動的計画法のいちばん小さな例です。\n\n`a[i]` で終わる区間の最大の和を `endingHere` とすると、それは「直前で終わる区間を延ばす（`endingHere + a[i]`）」か「`a[i]` から始め直す」の大きいほうです。直前までの和が負なら、持ち越すより捨てたほうが得、ということです。答えはすべての `i` での `endingHere` の最大値です。\n\n- 初期値を `0` にすると、すべて負の配列で `0` を返してしまう（1個以上選ぶ条件に反する）\n- 和は最大 10^15 になるので `long` で持つ"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "「i 番目で終わる最大値」という部分問題を立てて前から順に更新する、動的計画法の基本の考え方を身につける",
+    "basedOnReview": null
+  }
+}

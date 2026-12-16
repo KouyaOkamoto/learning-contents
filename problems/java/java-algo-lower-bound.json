@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "java-algo-lower-bound",
+  "language": "java",
+  "title": "ソート済みの配列で、x 以上の最初の位置を二分探索で求める",
+  "difficulty": 2,
+  "tags": [
+    "アルゴリズム",
+    "二分探索",
+    "配列"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "昇順に並んだ整数の配列 `a` と整数 `x` が与えられます。`a[i] >= x` となる最小の添字 `i` を返す `Solution.lowerBound` を書いてください。そのような要素がなければ `a.length` を返します。\n\n配列の長さは最大 10^6 です。先頭から順に見るのではなく、**二分探索**で O(log n) で求めてください。`Arrays.binarySearch` は使わないでください（同じ値が複数あるときにどれを返すか決まっていません）。\n\n## 制約\n\n- 0 ≤ `a.length` ≤ 10^6\n- `a` は昇順（同じ値が並ぶこともある）\n- -10^9 ≤ `a[i]`, `x` ≤ 10^9\n\n## 例\n\n```java\nSolution.lowerBound(new int[]{1, 3, 3, 5}, 3)  // => 1（同じ値の先頭）\nSolution.lowerBound(new int[]{1, 3, 3, 5}, 4)  // => 3\nSolution.lowerBound(new int[]{1, 3, 3, 5}, 9)  // => 4（どれも x より小さい）\n```\n",
+  "files": [
+    {
+      "name": "Solution.java",
+      "code": "public class Solution {\n\n    static int lowerBound(int[] a, int x) {\n        // ここに書く\n        return -1;\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "timeLimitMs": 3000,
+    "testCases": [
+      {
+        "name": "例1: 同じ値の先頭",
+        "call": "Solution.lowerBound(new int[]{1, 3, 3, 5}, 3)",
+        "expected": "1"
+      },
+      {
+        "name": "例2: 間の値",
+        "call": "Solution.lowerBound(new int[]{1, 3, 3, 5}, 4)",
+        "expected": "3"
+      },
+      {
+        "name": "例3: どれも小さい",
+        "call": "Solution.lowerBound(new int[]{1, 3, 3, 5}, 9)",
+        "expected": "4"
+      },
+      {
+        "name": "どれも大きい",
+        "call": "Solution.lowerBound(new int[]{1, 3, 3, 5}, -7)",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "name": "空の配列",
+        "call": "Solution.lowerBound(new int[]{}, 1)",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "name": "全部同じ値",
+        "call": "Solution.lowerBound(new int[]{2, 2, 2, 2, 2}, 2)",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "name": "負の数",
+        "call": "Solution.lowerBound(new int[]{-1000000000, -5, 0, 1000000000}, -4)",
+        "expected": "2",
+        "hidden": true
+      },
+      {
+        "name": "大きい配列",
+        "call": "Solution.lowerBound(java.util.stream.IntStream.range(0, 1000000).map(i -> i * 2).toArray(), 1234567)",
+        "expected": "617284",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "「答えはこの範囲のどこかにある」という範囲 [lo, hi) を持ち、真ん中を見て半分に絞ります。最初は lo = 0、hi = a.length です。",
+    "a[mid] < x なら答えは mid より右（lo = mid + 1）、そうでなければ mid 自身か左（hi = mid）です。lo == hi になったら、それが答えです。",
+    "mid は (lo + hi) / 2 ではなく lo + (hi - lo) / 2 で求めると、大きな値でも int があふれません。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Solution.java",
+        "code": "public class Solution {\n\n    static int lowerBound(int[] a, int x) {\n        int lo = 0;\n        int hi = a.length; // 答えは [lo, hi] のどこか\n        while (lo < hi) {\n            int mid = lo + (hi - lo) / 2;\n            if (a[mid] < x) {\n                lo = mid + 1;\n            } else {\n                hi = mid;\n            }\n        }\n        return lo;\n    }\n}\n"
+      }
+    ],
+    "explanation": "答えの候補を `[lo, hi]` に保ち、真ん中の `a[mid]` が `x` より小さければ左半分を捨て（`lo = mid + 1`）、そうでなければ右半分を捨てます（`hi = mid`）。`hi` を `mid - 1` にしないのは、`mid` 自身が答えかもしれないからです。\n\n範囲は毎回半分になるので、10^6 要素でも20回ほどで終わります。\n\nよくある間違い:\n\n- `a[mid] == x` で見つかった時点で返すと、同じ値が並ぶときに先頭とは限らない\n- `while (lo <= hi)` と `hi = mid` を組み合わせると、終わらなくなる"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "範囲を半分ずつ絞る二分探索を、境界（同じ値・空の配列・範囲外）まで正しく書けるようにする",
+    "basedOnReview": null
+  }
+}

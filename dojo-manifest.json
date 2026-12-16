@@ -1,5 +1,66 @@
 {
   "schemaVersion": 1,
   "repository": "KouyaOkamoto/learning-contents",
-  "problems": []
+  "problems": [
+    {
+      "id": "java-algo-gcd",
+      "language": "java",
+      "path": "problems/java/java-algo-gcd.json",
+      "title": "最大公約数を求める（ユークリッドの互除法）",
+      "difficulty": 1,
+      "tags": [
+        "アルゴリズム",
+        "ユークリッドの互除法"
+      ]
+    },
+    {
+      "id": "java-algo-lower-bound",
+      "language": "java",
+      "path": "problems/java/java-algo-lower-bound.json",
+      "title": "ソート済みの配列で、x 以上の最初の位置を二分探索で求める",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "二分探索",
+        "配列"
+      ]
+    },
+    {
+      "id": "java-algo-two-sum-sorted",
+      "language": "java",
+      "path": "problems/java/java-algo-two-sum-sorted.json",
+      "title": "ソート済みの配列から、和が target になる2つを探す",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "2つのポインタ",
+        "配列"
+      ]
+    },
+    {
+      "id": "java-algo-max-subarray",
+      "language": "java",
+      "path": "problems/java/java-algo-max-subarray.json",
+      "title": "連続する部分配列の和の最大値",
+      "difficulty": 3,
+      "tags": [
+        "アルゴリズム",
+        "動的計画法",
+        "配列"
+      ]
+    },
+    {
+      "id": "java-algo-grid-shortest-path",
+      "language": "java",
+      "path": "problems/java/java-algo-grid-shortest-path.json",
+      "title": "迷路の最短手数を幅優先探索で求める",
+      "difficulty": 3,
+      "tags": [
+        "アルゴリズム",
+        "幅優先探索",
+        "グラフ"
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-17T09:00:00+09:00"
 }
