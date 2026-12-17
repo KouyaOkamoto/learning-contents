@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "javascript-algo-merge-intervals",
+  "language": "javascript",
+  "title": "重なる区間をまとめる",
+  "difficulty": 2,
+  "tags": [
+    "アルゴリズム",
+    "ソート",
+    "配列"
+  ],
+  "estimatedMinutes": 20,
+  "statement": "区間 `[start, end]` の配列 `intervals` が、順不同で与えられます。重なる区間をまとめて、重ならない区間の配列にして返す `mergeIntervals` を書いてください。\n\n- 端が接しているだけの区間（`[1, 4]` と `[4, 5]`）も、重なるものとしてまとめます\n- 戻り値は `start` の小さい順に並べます\n- 引数の配列は書き換えても構いません\n\n## 制約\n\n- 区間は 0 個以上 10000 個以下\n- 0 ≤ `start` ≤ `end` ≤ 10^9\n\n## 例\n\n```js\nmergeIntervals([[1, 3], [8, 10], [2, 6], [15, 18]])\n// => [[1,6],[8,10],[15,18]]\nmergeIntervals([[1, 4], [4, 5]])\n// => [[1,5]]\n```\n",
+  "files": [
+    {
+      "name": "main.js",
+      "code": "export function mergeIntervals(intervals) {\n  // ここに書く\n  return [];\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "mergeIntervals([[1,3],[8,10],[2,6],[15,18]])",
+        "expected": "[[1,6],[8,10],[15,18]]"
+      },
+      {
+        "name": "例2: 接している",
+        "call": "mergeIntervals([[1, 4], [4, 5]])",
+        "expected": "[[1,5]]"
+      },
+      {
+        "name": "空",
+        "call": "mergeIntervals([])",
+        "expected": "[]",
+        "hidden": true
+      },
+      {
+        "name": "中に含まれる",
+        "call": "mergeIntervals([[1, 10], [2, 3], [4, 5]])",
+        "expected": "[[1,10]]",
+        "hidden": true
+      },
+      {
+        "name": "重ならない・逆順",
+        "call": "mergeIntervals([[7, 8], [4, 5], [1, 2]])",
+        "expected": "[[1,2],[4,5],[7,8]]",
+        "hidden": true
+      },
+      {
+        "name": "点の区間",
+        "call": "mergeIntervals([[3, 3], [3, 3], [5, 5]])",
+        "expected": "[[3,3],[5,5]]",
+        "hidden": true
+      },
+      {
+        "name": "大きい数（文字列の順に並べると間違える）",
+        "call": "mergeIntervals([[100, 200], [9, 20], [1000000000, 1000000000]])",
+        "expected": "[[9,20],[100,200],[1000000000,1000000000]]",
+        "hidden": true
+      },
+      {
+        "name": "5000個",
+        "call": "mergeIntervals(Array.from({ length: 5000 }, (_, i) => [((i * 37) % 5000) * 2, ((i * 37) % 5000) * 2 + (i % 3)])).length",
+        "expected": "3335",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "start の順に並べると、まとまる区間どうしは必ず隣り合います。",
+    "並べたあと、結果の最後の区間と次の区間を比べます。次の start が最後の end 以下なら、最後の end を伸ばします。そうでなければ新しい区間として追加します。",
+    "数の配列を sort() するとき、比較関数を渡さないと文字列として並ぶので 100 が 9 より前になります。(a, b) => a[0] - b[0] を渡します。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.js",
+        "code": "export function mergeIntervals(intervals) {\n  const sorted = [...intervals].sort((a, b) => a[0] - b[0]);\n  const result = [];\n  for (const [start, end] of sorted) {\n    const last = result.at(-1);\n    if (last && start <= last[1]) {\n      last[1] = Math.max(last[1], end);\n    } else {\n      result.push([start, end]);\n    }\n  }\n  return result;\n}\n"
+      }
+    ],
+    "explanation": "区間を `start` の順に並べてから1回なめます。並べた後は、結果の最後の区間と重なるかどうかだけを見ればよくなります。ソートが O(n log n)、なめるのが O(n) です。\n\nまとめるときは `Math.max` で end を伸ばします。`[1, 10]` の後に `[2, 3]` が来たとき、end を 3 にしてはいけません。\n\nJavaScript の `sort()` は、比較関数を渡さないと要素を**文字列にしてから**比べます。数を並べるときは必ず `(a, b) => a - b` の形の比較関数を渡します。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "ソートで問題を単純にしてから1回なめる考え方と、数の正しいソートのしかたを身につける",
+    "basedOnReview": null
+  }
+}

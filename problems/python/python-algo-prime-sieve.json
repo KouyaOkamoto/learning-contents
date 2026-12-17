@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "python-algo-prime-sieve",
+  "language": "python",
+  "title": "n 以下の素数をすべて求める（エラトステネスのふるい）",
+  "difficulty": 2,
+  "tags": [
+    "アルゴリズム",
+    "素数",
+    "リスト"
+  ],
+  "estimatedMinutes": 20,
+  "statement": "`n` 以下の素数を小さい順に並べたリストを返す `primes_up_to` を書いてください。\n\n1つずつ「割り切れる数があるか」を調べる方法では、`n` が 30万 ほどになると間に合いません。**エラトステネスのふるい**（素数の倍数を順に消していく方法）を使ってください。\n\n## 制約\n\n- 0 ≤ `n` ≤ 300000\n- `n` が 2 未満なら空のリストを返す\n\n## 例\n\n```python\nprimes_up_to(10)  # => [2, 3, 5, 7]\nprimes_up_to(2)   # => [2]\nprimes_up_to(1)   # => []\n```\n",
+  "files": [
+    {
+      "name": "main.py",
+      "code": "def primes_up_to(n: int) -> list[int]:\n    # ここに書く\n    return []\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "timeLimitMs": 5000,
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "primes_up_to(10)",
+        "expected": "[2, 3, 5, 7]"
+      },
+      {
+        "name": "例2",
+        "call": "primes_up_to(2)",
+        "expected": "[2]"
+      },
+      {
+        "name": "例3",
+        "call": "primes_up_to(1)",
+        "expected": "[]"
+      },
+      {
+        "name": "0",
+        "call": "primes_up_to(0)",
+        "expected": "[]",
+        "hidden": true
+      },
+      {
+        "name": "100 まで",
+        "call": "primes_up_to(100)",
+        "expected": "[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]",
+        "hidden": true
+      },
+      {
+        "name": "素数で終わる",
+        "call": "primes_up_to(97)[-3:]",
+        "expected": "[83, 89, 97]",
+        "hidden": true
+      },
+      {
+        "name": "30万までの個数",
+        "call": "len(primes_up_to(300000))",
+        "expected": "25997",
+        "hidden": true
+      },
+      {
+        "name": "30万までの最後の3つ",
+        "call": "primes_up_to(300000)[-3:]",
+        "expected": "[299977, 299983, 299993]",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "長さ n + 1 の真偽値のリスト（最初はすべて True）を用意し、素数でない番号を False にしていきます。",
+    "2 から順に見て、True のままの数 p は素数です。p の倍数 2p, 3p, … を False にします。",
+    "p × p より小さい倍数は、もっと小さい素数のときにもう消えています。p の倍数は p × p から消せばよく、p は √n まで調べれば十分です。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.py",
+        "code": "def primes_up_to(n: int) -> list[int]:\n    if n < 2:\n        return []\n    is_prime = [True] * (n + 1)\n    is_prime[0] = is_prime[1] = False\n    p = 2\n    while p * p <= n:\n        if is_prime[p]:\n            for m in range(p * p, n + 1, p):\n                is_prime[m] = False\n        p += 1\n    return [i for i, ok in enumerate(is_prime) if ok]\n"
+      }
+    ],
+    "explanation": "素数 `p` が見つかるたびに、その倍数を「素数でない」と印を付けます。計算量は O(n log log n) で、ほぼ n に比例します。\n\n倍数を消すのは `p * p` からで十分です（それより小さい倍数 `k * p`（k < p）は、`k` の素因数のときに消えています）。同じ理由で、`p` は `p * p <= n` の間だけ調べれば終わります。\n\n内側のループは、スライスへの代入 `is_prime[p*p::p] = [False] * len(range(p*p, n + 1, p))` に置き換えるとさらに速くなります。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "倍数に印を付けていく「ふるい」で、まとめて素数を求める考え方を身につける",
+    "basedOnReview": null
+  }
+}

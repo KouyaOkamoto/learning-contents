@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "python-algo-count-islands",
+  "language": "python",
+  "title": "地図の中の島の数を数える",
+  "difficulty": 3,
+  "tags": [
+    "アルゴリズム",
+    "深さ優先探索",
+    "グラフ"
+  ],
+  "estimatedMinutes": 30,
+  "statement": "`#`（陸）と `.`（海）からなる地図 `grid` が、文字列のリストで与えられます。上下左右につながった陸のまとまりを1つの「島」として、島の数を返す `count_islands` を書いてください。斜めにはつながりません。\n\n## 制約\n\n- `grid` は 0 行以上 300 行以下。各行の長さは同じで 1 以上 400 以下\n- 地図全体が1つの島ということもあります。再帰で書くと深さが 10 万段を超えて、Python の再帰の上限（既定で 1000 段）にかかります。スタックかキューを使ってください\n\n## 例\n\n```python\ncount_islands([\n    \"##..#\",\n    \"#...#\",\n    \"..#..\",\n    \".....\",\n])  # => 3\n```\n\n左上の3マス、右上の縦2マス、中央の1マスで、島は3つです。\n",
+  "files": [
+    {
+      "name": "main.py",
+      "code": "def count_islands(grid: list[str]) -> int:\n    # ここに書く\n    return 0\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "timeLimitMs": 5000,
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "count_islands([\"##..#\", \"#...#\", \"..#..\", \".....\"])",
+        "expected": "3"
+      },
+      {
+        "name": "海だけ",
+        "call": "count_islands([\"...\", \"...\"])",
+        "expected": "0"
+      },
+      {
+        "name": "空の地図",
+        "call": "count_islands([])",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "name": "1マス",
+        "call": "count_islands([\"#\"])",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "name": "斜めはつながらない",
+        "call": "count_islands([\"#.#\", \".#.\", \"#.#\"])",
+        "expected": "5",
+        "hidden": true
+      },
+      {
+        "name": "コの字",
+        "call": "count_islands([\"###\", \"#.#\", \"#.#\"])",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "name": "全部陸: 300×400",
+        "call": "count_islands([\"#\" * 400] * 300)",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "name": "縦じま",
+        "call": "count_islands([\"#.\" * 200] * 300)",
+        "expected": "200",
+        "hidden": true
+      },
+      {
+        "name": "市松模様",
+        "call": "count_islands([\"\".join(\"#\" if (i + j) % 2 == 0 else \".\" for j in range(300)) for i in range(300)])",
+        "expected": "45000",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "地図を左上から順に見て、まだ訪れていない陸を見つけたら、島が1つ増えます。",
+    "見つけた陸から、上下左右につながる陸をすべて「訪れた」にします。訪れたかどうかは、同じ大きさの2次元リストに記録します。",
+    "つながった陸をたどるには、リストをスタックにして「次に調べるマス」を積んでいきます（深さ優先探索）。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.py",
+        "code": "def count_islands(grid: list[str]) -> int:\n    h = len(grid)\n    w = len(grid[0]) if h else 0\n    seen = [[False] * w for _ in range(h)]\n    count = 0\n    for si in range(h):\n        for sj in range(w):\n            if grid[si][sj] != \"#\" or seen[si][sj]:\n                continue\n            count += 1\n            seen[si][sj] = True\n            stack = [(si, sj)]\n            while stack:\n                i, j = stack.pop()\n                for ni, nj in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):\n                    if 0 <= ni < h and 0 <= nj < w and grid[ni][nj] == \"#\" and not seen[ni][nj]:\n                        seen[ni][nj] = True\n                        stack.append((ni, nj))\n    return count\n"
+      }
+    ],
+    "explanation": "まだ訪れていない陸を見つけるたびに島を1つ数え、そこからつながる陸をすべて訪れた印にします。各マスは1回ずつしか積まれないので、全体で O(行数 × 列数) です。\n\n**積むときに印を付ける**のがポイントです。取り出すときに付けると、同じマスが何度も積まれて遅くなります。\n\n再帰で書くと短くなりますが、地図全体が1つの島だと深さが 12 万段になり `RecursionError` になります。`sys.setrecursionlimit` で上限を上げても、ブラウザでは本当のスタックが先に足りなくなります。明示的なスタック（またはキューで幅優先探索）にするのが安全です。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "2次元の地図をグラフとして扱い、スタックを使った深さ優先探索で連結成分を数えられるようにする",
+    "basedOnReview": null
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-algo-lcs-length",
+  "language": "csharp",
+  "title": "2つの文字列の最長共通部分列の長さ（動的計画法）",
+  "difficulty": 3,
+  "tags": [
+    "アルゴリズム",
+    "動的計画法",
+    "文字列"
+  ],
+  "estimatedMinutes": 30,
+  "statement": "2つの文字列 S と T の、最長共通部分列の長さを求めてください。\n\n部分列とは、文字列からいくつかの文字を、順番を変えずに取り出したものです（連続していなくてよい）。たとえば `abcde` と `ace` の最長共通部分列は `ace` で、長さは 3 です。\n\n## 入力\n\n1行目に S、2行目に T が与えられます。\n\n## 出力\n\n最長共通部分列の長さを1行で出力してください。\n\n## 制約\n\n- S と T の長さはそれぞれ 1 以上 2000 以下\n- S と T は英小文字だけからなる\n\n## 例1\n\n入力:\n\n```\nabcde\nace\n```\n\n出力:\n\n```\n3\n```\n\n## 例2\n\n入力:\n\n```\nabc\ndef\n```\n\n出力:\n\n```\n0\n```\n",
+  "files": [
+    {
+      "name": "Program.cs",
+      "code": "class Program\n{\n    static void Main()\n    {\n        string s = Console.ReadLine().Trim();\n        string t = Console.ReadLine().Trim();\n        // ここに書く\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "timeLimitMs": 4000,
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "abcde\nace\n",
+        "expectedOutput": "3\n"
+      },
+      {
+        "name": "例2: 共通なし",
+        "input": "abc\ndef\n",
+        "expectedOutput": "0\n"
+      },
+      {
+        "name": "同じ文字列",
+        "input": "abcabc\nabcabc\n",
+        "expectedOutput": "6\n",
+        "hidden": true
+      },
+      {
+        "name": "1文字",
+        "input": "a\na\n",
+        "expectedOutput": "1\n",
+        "hidden": true
+      },
+      {
+        "name": "順番が逆",
+        "input": "abcd\ndcba\n",
+        "expectedOutput": "1\n",
+        "hidden": true
+      },
+      {
+        "name": "2000文字ずつ",
+        "input": "caacdcdbaacaddccbdabdbcaadcdacadbbadcbacbcdddcdbccbdcddaaabaaaabdbaadbabddcaccabbdadcbacddcadbccbdbddcddaddacccbdbabaabbddbdcbacccdcacdbcbccdcabacaaacadccbbbdddaccbcdbcbbdabbabbcdbaabcbabbccadacacbdddbaccdaaccbacabccccdadcdcabbcadbccdadbdcadbacaaddaadbbaacbcdbbaabadbdbcaabdcdcabdabcccbccabadccddabcbbccbaadcdcdbcbbdddabadbcabbabddabdcabacabaacdbdabbaadacddbaaadabdbcbdbbbddbdacacdaabbaddbdabdddcdbbdaadaaaabaddaddaccbcbcdaabcdbadbbbddcbdabcdbadacacddddbaccbbddadccbcbcbdbddbacbbddaccabdcaacccbdaaccacdbdabbaadadbccabacaacbcdbcdabdcbbdbdabdccacddaabcbdbcbbdbcbcccaabdadaacdccbccacbbdcccaabcadbddccbddbdbdababdbbadbcdcabbcddcdaababbdadcaccaaaaacbacbadaaacbcacdbbcbaadcadaabdaaabbcbcbcaaacddcbaabdcaacdddcddabcdbbbdcccaadabcdcccbdbdcbdabcddaacadcdcbbcccbbdbadabbdaddbacddaccadbdacadbbcbbcacbaddcbddddadabaadcaabdbbddcddbdaaddccaabcbbcbcabbdbcbcacaaacadccbdbbaadbcbcabdcabaccbbbccbbbdababbaacadddacdbbaaadbbaddcbddbaabbabccadddbccccadadcdccdcaaaacdccaddbabaabbbabadcabaadbcbcaabdbccdcadbbcaabadabbaaacadadbacbaccdccccaadacacccaddbdddcaccaccacbbcabbdbdaddcbdaacadbddbcbbbbcddbddcabcaccaaabccdaaacccbbdddbaaaacbdccccaaaaddaabcdcbdbacacacbdcbccddabadccdddbbdccbabcacdbbccadbcbaabbaaccdacaacbdacacabdddcbbcadcaddccabaccbacdadcdddabdbddbdccababcddbacdbabacaabdccaadddddbacacddbdcddbcbbadaadbdcadcadbcdcdcdbccccadbccccbdadcaacbdddabdddbdbcbdcdcadacadcabccabbcacaddaabbbcdacbdbdbbaccccadcadaccdddccbdbbdabbdadccaadaabcaabcdbacccbcdacbdcbbdcbadcdbccbdcbddcabbcaaabadccdbaabdacbdcadbcacabbcaacabadbcaacbacabccaadbcdddbbddaacdcbbdcbbccadacddcdcdbacccdbdabadcbddcddcbbddaccdabbbbcaccaddcaadadccbdcbababacadbabbdccdbbcddacbccbacdaaacbbcbbcbabdbbbcaddcbbdbacadadddddcbabcbadcacbdaddbbbcbdaaadaacdddcddaaaacdbbacaccdaadacaadcabcbcacacdcbccccabccacabbbaddacdcbcacdbcbbbcdccccdbbbbabcdcdbabddbdcabcccccadccbcbdbaadddabbaaddbbaaaaccadadbadadbcddadccacadbddaddbbcaaacdbcacaddabdccdbacbdacabccddaddcccdbbdbabddbcabbcbcbdbdbdacaddccbadadddcbdbbcddcbcdbaaadbccbddccdaddcaaaaabdcabbbbbdacddcbdcdabcbbacbadaaaadaadbbacddaaaacd\ncabbcacdaadacbbabacdadcdaadbbdbdcddbdabbdddbacbabbbdaaacacddadbbaabacacadcccadcbcbcbbdcabbdcaacbccdcddaacaadbbdaddbbcaddddbadcdabbddabdbbbdcaccbbbdaabcacdbcaacbaacdbccadabddacaabddaabddbbbcacacaaddcdbbbadcddbbcabadbbabdbaddccdaaacbdbccacbddbbddaadacdddabdabdabcbaabcacbbddbbcaadddcaaaccbbdadbacaddccdccabccddabbadadbabbcbacdaadaaababacadddcdabdacbdbbbbbabaabacadcdabddbdccbacabcdbddccdddbdcababddbbcddacbaabdbacbbcaabdabbbacdccbabddacabdcabaddcdababacdadcaccaabbbccabddacbbabcbadabbbddddcadacddbddbadcacbadbdddacbddacbbadbbccadaadcdbcaabadaddbaacbdaabddbccabccadaddadbbccbdcdaddccbbadaabccabacbbdbaaddbbbccabdbacbabbaadbcdbcbbaaacbcdcbbacbcdaaacacadadbbabcbbdbbadacbccabdbacadabbcadaaaaaacbbdcadabccaabccbdbcaddaadcabdacdbadabcbadaccbcaaabcabaaabcaddcaddbcdcadcbcbbaabacbabdaddcabccddabbcdcdddcdbacdbbdccaabcbdbacbcbcaaadcbddadcdbcbaadbdbdacddadaacbdbdabcdbddbddbdbabcaacaabbaaccddcdadbaaccaccbbabadabaacabaacaabcbdbabccacddddccaadbadaadcbdbbadaaacacbdbbdcbdabadabbadccbabdcbcccccaddcaccaadbbcacbcbcabdbacadcbcdcdcabbbdbdabbbbdbdaacdaadcdbbcacabcbcddbadabdcdaaccadbbbbaabdbacccbdcaccbcabbdabbcccdabacdbbdbadbbbcbbbcabdcbbcdaddbabacbdbacdddddbabbddcbbcdbdaccbdaddaddcbacadccccccdbbbabaaddcbdcaababbaaaabacbdaabacdbdcbdcdbcaabdacbbaabdadadbbcbbcbcccdbbacccabcccadbacbcaddcabbcadacacbabbcababdacddabcdaaddcaacbaabbdadccbdcacdbaaacbbcdabbdbbdabcdaddbddbabcbadddddaadcaaadcacbacbccadabaccccbcacacdabcaaaaaababbcbbbaabdadacdaabcbbacdaacdbdcddbbdccbadaddaaabdcddcaadcdbbccaaabddccaabbbaabdbadbadbcdddabacdcdcdbadbaacdacdaddcbaabbdcdccadaadadabdbccbadbbbbcbabbcabbddcadddccccccdaaaaccacdacbcbbdabacbbdacbdadabbabbacaaadacdbaaacbdcbdaddcaacabcabccabadcadaacadbcbdcbabadadaadddbabbcacdabdbcccdcddbbddababccbaaddcccadaadabadddbcddddaacaacccbbdccccaadbdcddcdcbacdbdbabdcadddcdaddddcbbdadbaacdcbaadcdbcaabbbcbadacaabaddcadadadcaaaddcdbaaadbacbabbcaabcdacabbccccdbdddcbddcbdabdacdcadaaacbbcccdaabaabbddacdddcaaddaddccddadadddcdbabaaabbbdccbbabadddaabcddbcbddcbddcacadbcdcccbcacbabccdcdcbddcacdccbcabccbbbdcabbcccca\n",
+        "expectedOutput": "1292\n",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "dp[i, j] =「S の先頭 i 文字と T の先頭 j 文字の最長共通部分列の長さ」とします。dp[0, j] と dp[i, 0] は 0 です。",
+    "S の i 文字目と T の j 文字目が同じなら dp[i, j] = dp[i − 1, j − 1] + 1。違えば、どちらかの最後の文字を使わないので dp[i, j] = max(dp[i − 1, j], dp[i, j − 1]) です。",
+    "C# では int[,] dp = new int[n + 1, m + 1] のように2次元配列を作れます。答えは dp[n, m] です。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Program.cs",
+        "code": "class Program\n{\n    static void Main()\n    {\n        string s = Console.ReadLine().Trim();\n        string t = Console.ReadLine().Trim();\n        int n = s.Length, m = t.Length;\n        // dp[i, j]: s の先頭 i 文字と t の先頭 j 文字の最長共通部分列の長さ\n        var dp = new int[n + 1, m + 1];\n        for (int i = 1; i <= n; i++)\n        {\n            for (int j = 1; j <= m; j++)\n            {\n                dp[i, j] = s[i - 1] == t[j - 1]\n                    ? dp[i - 1, j - 1] + 1\n                    : Math.Max(dp[i - 1, j], dp[i, j - 1]);\n            }\n        }\n        Console.WriteLine(dp[n, m]);\n    }\n}\n"
+      }
+    ],
+    "explanation": "S と T の最後の文字に注目します。\n\n- 同じなら、その文字を共通部分列の最後に使える: `dp[i - 1, j - 1] + 1`\n- 違うなら、S か T のどちらかの最後の文字は使われない: `max(dp[i - 1, j], dp[i, j - 1])`\n\n表を i, j の小さいほうから埋めれば、O(|S| × |T|)（最大 400 万マス）で求まります。\n\nC# の `int[,]` は四角い2次元配列で、`dp[i, j]` と書きます。`int[][]`（配列の配列）でも書けます。メモリを減らしたいときは、直前の行だけを持つ1次元配列2本でも計算できます。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "2つの列を比べる動的計画法の表を立て、C# の2次元配列で実装できるようにする",
+    "basedOnReview": null
+  }
+}

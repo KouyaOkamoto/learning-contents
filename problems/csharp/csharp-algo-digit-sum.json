@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-algo-digit-sum",
+  "language": "csharp",
+  "title": "整数の各桁の和を求める",
+  "difficulty": 1,
+  "tags": [
+    "アルゴリズム",
+    "ループ",
+    "整数"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "0 以上の整数 N の、各桁の数字の和を求めてください。たとえば 1234 なら 1 + 2 + 3 + 4 = 10 です。\n\n文字列にせず、`% 10`（1の位を取り出す）と `/ 10`（1の位を取り除く）をくり返して求めてみてください。\n\n## 入力\n\n1行に N が与えられます。\n\n## 出力\n\n各桁の和を1行で出力してください。\n\n## 制約\n\n- 0 ≤ N ≤ 10^18（`long` に収まります）\n\n## 例1\n\n入力:\n\n```\n1234\n```\n\n出力:\n\n```\n10\n```\n\n## 例2\n\n入力:\n\n```\n0\n```\n\n出力:\n\n```\n0\n```\n",
+  "files": [
+    {
+      "name": "Program.cs",
+      "code": "class Program\n{\n    static void Main()\n    {\n        long n = long.Parse(Console.ReadLine());\n        // ここに書く\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "1234\n",
+        "expectedOutput": "10\n"
+      },
+      {
+        "name": "例2",
+        "input": "0\n",
+        "expectedOutput": "0\n"
+      },
+      {
+        "name": "1桁",
+        "input": "7\n",
+        "expectedOutput": "7\n",
+        "hidden": true
+      },
+      {
+        "name": "0 を含む",
+        "input": "1000000007\n",
+        "expectedOutput": "8\n",
+        "hidden": true
+      },
+      {
+        "name": "最大",
+        "input": "1000000000000000000\n",
+        "expectedOutput": "1\n",
+        "hidden": true
+      },
+      {
+        "name": "9 が続く",
+        "input": "999999999999999999\n",
+        "expectedOutput": "162\n",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "n % 10 で1の位の数字が、n / 10 で1の位を取り除いた数が得られます（整数どうしの / は切り捨て）。",
+    "n が 0 になるまで、1の位を足しては取り除く、をくり返します。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Program.cs",
+        "code": "class Program\n{\n    static void Main()\n    {\n        long n = long.Parse(Console.ReadLine());\n        long sum = 0;\n        while (n > 0)\n        {\n            sum += n % 10;\n            n /= 10;\n        }\n        Console.WriteLine(sum);\n    }\n}\n"
+      }
+    ],
+    "explanation": "`n % 10` で1の位を取り出して足し、`n /= 10` で1の位を取り除く、を `n` が 0 になるまでくり返します。桁数を d とすると O(d) です。\n\nN = 0 のときはループに入らず、和は 0 のままです。\n\n文字列として扱うなら、LINQ で `Console.ReadLine().Trim().Sum(c => c - '0')` とも書けます（`char` から `'0'` を引くと数字の値になります）。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "% と / で整数を1桁ずつ分解する、整数演算の基本を身につける",
+    "basedOnReview": null
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "python-algo-lis-length",
+  "language": "python",
+  "title": "最長増加部分列の長さを二分探索で求める",
+  "difficulty": 3,
+  "tags": [
+    "アルゴリズム",
+    "動的計画法",
+    "二分探索"
+  ],
+  "estimatedMinutes": 30,
+  "statement": "整数のリスト `a` から、いくつかの要素を順番を変えずに選んで作れる「真に増加する列」のうち、最も長いものの長さを返す `lis_length` を書いてください。\n\nたとえば `[3, 1, 4, 1, 5, 9, 2, 6]` からは `1, 4, 5, 9` や `3, 4, 5, 6` が選べて、長さ 4 が最長です。\n\n長さ 10 万のリストでも間に合うようにしてください。2重ループ（O(n²)）では間に合いません。\n\n## 制約\n\n- `a` の長さは 0 以上 100000 以下\n- 各要素は -10^9 以上 10^9 以下\n- 「真に増加」なので、同じ値は続けて選べない\n\n## 例\n\n```python\nlis_length([3, 1, 4, 1, 5, 9, 2, 6])  # => 4\nlis_length([5, 4, 3])                 # => 1\nlis_length([2, 2, 2])                 # => 1\nlis_length([])                        # => 0\n```\n",
+  "files": [
+    {
+      "name": "main.py",
+      "code": "from bisect import bisect_left\n\n\ndef lis_length(a: list[int]) -> int:\n    # ここに書く\n    return 0\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "timeLimitMs": 4000,
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "lis_length([3, 1, 4, 1, 5, 9, 2, 6])",
+        "expected": "4"
+      },
+      {
+        "name": "例2: 減少",
+        "call": "lis_length([5, 4, 3])",
+        "expected": "1"
+      },
+      {
+        "name": "例3: 同じ値",
+        "call": "lis_length([2, 2, 2])",
+        "expected": "1"
+      },
+      {
+        "name": "例4: 空",
+        "call": "lis_length([])",
+        "expected": "0"
+      },
+      {
+        "name": "負の数",
+        "call": "lis_length([-5, -3, -4, -1, -2, 0])",
+        "expected": "4",
+        "hidden": true
+      },
+      {
+        "name": "10万要素: 増加",
+        "call": "lis_length(list(range(100000)))",
+        "expected": "100000",
+        "hidden": true
+      },
+      {
+        "name": "10万要素: ばらばら",
+        "call": "lis_length([(i * 7919) % 100003 for i in range(100000)])",
+        "expected": "306",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "まず O(n²) の動的計画法を考えます: dp[i] =「a[i] で終わる増加列の最長の長さ」。",
+    "速くするには見方を変えます。tails[k] =「長さ k + 1 の増加列の末尾として、ありうる最小の値」を持つと、tails は常に増加しています。",
+    "各 x について、tails の中で x 以上の最初の位置を bisect_left で探し、そこを x で置き換えます（末尾より大きければ追加）。最後の tails の長さが答えです。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.py",
+        "code": "from bisect import bisect_left\n\n\ndef lis_length(a: list[int]) -> int:\n    tails = []  # tails[k]: 長さ k+1 の増加列の末尾の最小値\n    for x in a:\n        i = bisect_left(tails, x)\n        if i == len(tails):\n            tails.append(x)\n        else:\n            tails[i] = x\n    return len(tails)\n"
+      }
+    ],
+    "explanation": "`tails[k]` に「長さ `k + 1` の増加列の末尾としてありうる最小の値」を持ちます。末尾が小さいほど、後ろに続けられる値が多くなるからです。\n\n`tails` は常に増加しているので、`x` を置く場所は二分探索で求められます。\n\n- `x` がすべてより大きい → 最長の列を1つ伸ばせる（`append`）\n- そうでなければ、`x` 以上の最初の値を `x` に置き換える（同じ長さで、末尾をより小さくできる）\n\n全体で O(n log n) です。「真に増加」なので `bisect_left` を使います（同じ値を許すなら `bisect_right`）。\n\nなお、`tails` の中身そのものは最長増加部分列とは限りません。わかるのは長さだけです。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "動的計画法の状態の持ち方を変えて、二分探索で O(n log n) に速くする考え方を身につける",
+    "basedOnReview": null
+  }
+}

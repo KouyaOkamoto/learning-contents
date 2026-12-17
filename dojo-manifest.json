@@ -60,7 +60,305 @@
         "幅優先探索",
         "グラフ"
       ]
+    },
+    {
+      "id": "python-algo-run-length",
+      "language": "python",
+      "path": "problems/python/python-algo-run-length.json",
+      "title": "連続する文字を「文字＋個数」に圧縮する（ランレングス圧縮）",
+      "difficulty": 1,
+      "tags": [
+        "アルゴリズム",
+        "文字列",
+        "ループ"
+      ]
+    },
+    {
+      "id": "python-algo-balanced-brackets",
+      "language": "python",
+      "path": "problems/python/python-algo-balanced-brackets.json",
+      "title": "かっこの対応が取れているかをスタックで調べる",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "スタック",
+        "文字列"
+      ]
+    },
+    {
+      "id": "python-algo-prime-sieve",
+      "language": "python",
+      "path": "problems/python/python-algo-prime-sieve.json",
+      "title": "n 以下の素数をすべて求める（エラトステネスのふるい）",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "素数",
+        "リスト"
+      ]
+    },
+    {
+      "id": "python-algo-lis-length",
+      "language": "python",
+      "path": "problems/python/python-algo-lis-length.json",
+      "title": "最長増加部分列の長さを二分探索で求める",
+      "difficulty": 3,
+      "tags": [
+        "アルゴリズム",
+        "動的計画法",
+        "二分探索"
+      ]
+    },
+    {
+      "id": "python-algo-count-islands",
+      "language": "python",
+      "path": "problems/python/python-algo-count-islands.json",
+      "title": "地図の中の島の数を数える",
+      "difficulty": 3,
+      "tags": [
+        "アルゴリズム",
+        "深さ優先探索",
+        "グラフ"
+      ]
+    },
+    {
+      "id": "javascript-algo-climb-stairs",
+      "language": "javascript",
+      "path": "problems/javascript/javascript-algo-climb-stairs.json",
+      "title": "階段の上り方の数を数える（動的計画法の入門）",
+      "difficulty": 1,
+      "tags": [
+        "アルゴリズム",
+        "動的計画法",
+        "ループ"
+      ]
+    },
+    {
+      "id": "javascript-algo-group-anagrams",
+      "language": "javascript",
+      "path": "problems/javascript/javascript-algo-group-anagrams.json",
+      "title": "アナグラムどうしをグループにまとめる",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "Map",
+        "文字列"
+      ]
+    },
+    {
+      "id": "javascript-algo-merge-intervals",
+      "language": "javascript",
+      "path": "problems/javascript/javascript-algo-merge-intervals.json",
+      "title": "重なる区間をまとめる",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "ソート",
+        "配列"
+      ]
+    },
+    {
+      "id": "javascript-algo-integer-sqrt",
+      "language": "javascript",
+      "path": "problems/javascript/javascript-algo-integer-sqrt.json",
+      "title": "平方根の整数部分を二分探索で求める",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "二分探索"
+      ]
+    },
+    {
+      "id": "javascript-algo-topological-order",
+      "language": "javascript",
+      "path": "problems/javascript/javascript-algo-topological-order.json",
+      "title": "前提のある科目を取る順番を決める（トポロジカルソート）",
+      "difficulty": 3,
+      "tags": [
+        "アルゴリズム",
+        "グラフ",
+        "トポロジカルソート"
+      ]
+    },
+    {
+      "id": "c-algo-min-max",
+      "language": "c",
+      "path": "problems/c/c-algo-min-max.json",
+      "title": "整数の最小値と最大値を求める",
+      "difficulty": 1,
+      "tags": [
+        "アルゴリズム",
+        "ループ",
+        "配列"
+      ]
+    },
+    {
+      "id": "c-algo-palindrome",
+      "language": "c",
+      "path": "problems/c/c-algo-palindrome.json",
+      "title": "文字列が回文かどうかを調べる",
+      "difficulty": 1,
+      "tags": [
+        "アルゴリズム",
+        "文字列",
+        "2つのポインタ"
+      ]
+    },
+    {
+      "id": "c-algo-insertion-sort",
+      "language": "c",
+      "path": "problems/c/c-algo-insertion-sort.json",
+      "title": "挿入ソートで整数を並べ替える",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "ソート",
+        "配列"
+      ]
+    },
+    {
+      "id": "c-algo-prefix-sum",
+      "language": "c",
+      "path": "problems/c/c-algo-prefix-sum.json",
+      "title": "区間の和にたくさん答える（累積和）",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "累積和",
+        "配列"
+      ]
+    },
+    {
+      "id": "c-algo-knapsack",
+      "language": "c",
+      "path": "problems/c/c-algo-knapsack.json",
+      "title": "ナップサックに入れる品物の価値を最大にする（動的計画法）",
+      "difficulty": 3,
+      "tags": [
+        "アルゴリズム",
+        "動的計画法",
+        "配列"
+      ]
+    },
+    {
+      "id": "cpp-algo-sort-by-score",
+      "language": "cpp",
+      "path": "problems/cpp/cpp-algo-sort-by-score.json",
+      "title": "点数の高い順・名前の順に並べる（比較関数を使ったソート）",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "ソート",
+        "ラムダ式"
+      ]
+    },
+    {
+      "id": "cpp-algo-kth-largest-stream",
+      "language": "cpp",
+      "path": "problems/cpp/cpp-algo-kth-largest-stream.json",
+      "title": "次々に届く数のうち K 番目に大きい数を答える（優先度付きキュー）",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "優先度付きキュー",
+        "ヒープ"
+      ]
+    },
+    {
+      "id": "cpp-algo-longest-unique-substring",
+      "language": "cpp",
+      "path": "problems/cpp/cpp-algo-longest-unique-substring.json",
+      "title": "同じ文字を含まない最長の部分文字列（しゃくとり法）",
+      "difficulty": 3,
+      "tags": [
+        "アルゴリズム",
+        "しゃくとり法",
+        "文字列"
+      ]
+    },
+    {
+      "id": "cpp-algo-union-find",
+      "language": "cpp",
+      "path": "problems/cpp/cpp-algo-union-find.json",
+      "title": "グループをつなぎながら、同じグループかを答える（Union-Find）",
+      "difficulty": 3,
+      "tags": [
+        "アルゴリズム",
+        "Union-Find",
+        "グラフ"
+      ]
+    },
+    {
+      "id": "cpp-algo-cut-ropes",
+      "language": "cpp",
+      "path": "problems/cpp/cpp-algo-cut-ropes.json",
+      "title": "同じ長さのひもを K 本切り出す（答えで二分探索）",
+      "difficulty": 3,
+      "tags": [
+        "アルゴリズム",
+        "二分探索"
+      ]
+    },
+    {
+      "id": "csharp-algo-digit-sum",
+      "language": "csharp",
+      "path": "problems/csharp/csharp-algo-digit-sum.json",
+      "title": "整数の各桁の和を求める",
+      "difficulty": 1,
+      "tags": [
+        "アルゴリズム",
+        "ループ",
+        "整数"
+      ]
+    },
+    {
+      "id": "csharp-algo-word-frequency",
+      "language": "csharp",
+      "path": "problems/csharp/csharp-algo-word-frequency.json",
+      "title": "単語の出現回数を数えて多い順に並べる（Dictionary と LINQ）",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "Dictionary",
+        "LINQ"
+      ]
+    },
+    {
+      "id": "csharp-algo-rpn",
+      "language": "csharp",
+      "path": "problems/csharp/csharp-algo-rpn.json",
+      "title": "逆ポーランド記法の式を計算する（スタック）",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "スタック",
+        "文字列"
+      ]
+    },
+    {
+      "id": "csharp-algo-lcs-length",
+      "language": "csharp",
+      "path": "problems/csharp/csharp-algo-lcs-length.json",
+      "title": "2つの文字列の最長共通部分列の長さ（動的計画法）",
+      "difficulty": 3,
+      "tags": [
+        "アルゴリズム",
+        "動的計画法",
+        "文字列"
+      ]
+    },
+    {
+      "id": "csharp-algo-dijkstra",
+      "language": "csharp",
+      "path": "problems/csharp/csharp-algo-dijkstra.json",
+      "title": "重み付きグラフの最短距離を求める（ダイクストラ法と PriorityQueue）",
+      "difficulty": 4,
+      "tags": [
+        "アルゴリズム",
+        "グラフ",
+        "ダイクストラ法"
+      ]
     }
   ],
-  "updatedAt": "2026-12-17T09:00:00+09:00"
+  "updatedAt": "2026-12-17T18:00:00+09:00"
 }

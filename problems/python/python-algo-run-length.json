@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "python-algo-run-length",
+  "language": "python",
+  "title": "連続する文字を「文字＋個数」に圧縮する（ランレングス圧縮）",
+  "difficulty": 1,
+  "tags": [
+    "アルゴリズム",
+    "文字列",
+    "ループ"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "文字列 `s` の中で、同じ文字が続く部分を「文字＋続いた個数」に置き換えた文字列を返す `encode` を書いてください。\n\nたとえば `\"aaabcc\"` は、`a` が3個・`b` が1個・`c` が2個なので `\"a3b1c2\"` になります。\n\n## 制約\n\n- `s` は英小文字だけからなる、長さ 0 以上 1000 以下の文字列\n- 1個だけの文字にも個数 `1` を付ける\n- 空文字列なら空文字列を返す\n\n## 例\n\n```python\nencode(\"aaabcc\")  # => 'a3b1c2'\nencode(\"abc\")     # => 'a1b1c1'\nencode(\"\")        # => ''\n```\n",
+  "files": [
+    {
+      "name": "main.py",
+      "code": "def encode(s: str) -> str:\n    # ここに書く\n    return \"\"\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "encode(\"aaabcc\")",
+        "expected": "'a3b1c2'"
+      },
+      {
+        "name": "例2",
+        "call": "encode(\"abc\")",
+        "expected": "'a1b1c1'"
+      },
+      {
+        "name": "例3: 空文字列",
+        "call": "encode(\"\")",
+        "expected": "''"
+      },
+      {
+        "name": "1文字",
+        "call": "encode(\"z\")",
+        "expected": "'z1'",
+        "hidden": true
+      },
+      {
+        "name": "同じ文字だけ",
+        "call": "encode(\"aaaaaaaaaaaa\")",
+        "expected": "'a12'",
+        "hidden": true
+      },
+      {
+        "name": "末尾が連続",
+        "call": "encode(\"abbbbbbbbbbb\")",
+        "expected": "'a1b11'",
+        "hidden": true
+      },
+      {
+        "name": "交互",
+        "call": "encode(\"abababab\")",
+        "expected": "'a1b1a1b1a1b1a1b1'",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "いま数えている文字と、その個数を変数に持って、1文字ずつ見ていきます。",
+    "文字が変わったところ（と、最後）で「文字＋個数」を結果に足します。",
+    "標準ライブラリの itertools.groupby を使うと、続く同じ文字をまとめて取り出せます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.py",
+        "code": "def encode(s: str) -> str:\n    result = []\n    i = 0\n    while i < len(s):\n        j = i\n        while j < len(s) and s[j] == s[i]:\n            j += 1\n        result.append(f\"{s[i]}{j - i}\")\n        i = j\n    return \"\".join(result)\n"
+      }
+    ],
+    "explanation": "`i` から同じ文字が続く終わり `j` を探し、`j - i` 個として記録して `i = j` に進みます。各文字を1回ずつしか見ないので O(n) です。\n\n文字列を `+=` でつなぐ代わりにリストに集めて最後に `\"\".join` するのが、Python でよく使う書き方です。\n\n`itertools.groupby` を使うと次のようにも書けます。\n\n```python\nfrom itertools import groupby\n\ndef encode(s):\n    return \"\".join(f\"{c}{len(list(g))}\" for c, g in groupby(s))\n```\n"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "同じ値が続く区間を見つけてまとめる、文字列を1回なめる処理を書けるようにする",
+    "basedOnReview": null
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "id": "javascript-algo-integer-sqrt",
+  "language": "javascript",
+  "title": "平方根の整数部分を二分探索で求める",
+  "difficulty": 2,
+  "tags": [
+    "アルゴリズム",
+    "二分探索"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "0 以上の整数 `n` について、`x * x <= n` となる最大の整数 `x`（平方根の整数部分）を返す `isqrt` を書いてください。\n\n`Math.sqrt` や `** 0.5` は使わず、**二分探索**で求めてください（採点で確かめます）。\n\n## 制約\n\n- 0 ≤ `n` ≤ 10^15\n\n## 例\n\n```js\nisqrt(10)  // => 3\nisqrt(16)  // => 4\nisqrt(0)   // => 0\n```\n",
+  "files": [
+    {
+      "name": "main.js",
+      "code": "export function isqrt(n) {\n  // ここに書く\n  return 0;\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "isqrt(10)",
+        "expected": "3"
+      },
+      {
+        "name": "例2",
+        "call": "isqrt(16)",
+        "expected": "4"
+      },
+      {
+        "name": "例3",
+        "call": "isqrt(0)",
+        "expected": "0"
+      },
+      {
+        "name": "1",
+        "call": "isqrt(1)",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "name": "平方数の1つ手前",
+        "call": "isqrt(99)",
+        "expected": "9",
+        "hidden": true
+      },
+      {
+        "name": "大きい平方数",
+        "call": "isqrt(999999961946176)",
+        "expected": "31622776",
+        "hidden": true
+      },
+      {
+        "name": "大きい平方数の1つ手前",
+        "call": "isqrt(999999961946175)",
+        "expected": "31622775",
+        "hidden": true
+      },
+      {
+        "name": "最大",
+        "call": "isqrt(1000000000000000)",
+        "expected": "31622776",
+        "hidden": true
+      }
+    ],
+    "rules": [
+      {
+        "pattern": "Math\\.sqrt",
+        "max": 0,
+        "message": "Math.sqrt を使わない"
+      },
+      {
+        "pattern": "\\*\\*",
+        "max": 0,
+        "message": "** を使わない"
+      },
+      {
+        "pattern": "Math\\.pow",
+        "max": 0,
+        "message": "Math.pow を使わない"
+      }
+    ]
+  },
+  "hints": [
+    "x * x <= n が成り立つ x の範囲は、0 から始まって、ある値を境に成り立たなくなります。この境目を二分探索で探します。",
+    "「成り立つ最大の値」を lo、「成り立たない最小の値」を hi として、hi − lo が 1 になるまで真ん中を調べて縮めます。最初は lo = 0、hi = n + 1 にできます。",
+    "真ん中は Math.floor((lo + hi) / 2) で求めます。JavaScript の / は小数を返すので、切り捨てを忘れないようにします。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.js",
+        "code": "export function isqrt(n) {\n  let lo = 0;     // lo * lo <= n が成り立つ\n  let hi = n + 1; // hi * hi <= n は成り立たない\n  while (hi - lo > 1) {\n    const mid = Math.floor((lo + hi) / 2);\n    if (mid * mid <= n) lo = mid;\n    else hi = mid;\n  }\n  return lo;\n}\n"
+      }
+    ],
+    "explanation": "`lo` は常に「条件が成り立つ」、`hi` は常に「成り立たない」という約束を守りながら、間を半分ずつ縮めます。`hi - lo` が 1 になったとき、`lo` が答えです。繰り返しは約 50 回で終わります。\n\n`Number` は 2^53（約 9×10^15）までの整数を正確に表せます。答えの近くでは `mid * mid` は n（10^15 以下）程度なので正確です。`mid` が大きいとき `mid * mid` は不正確になりますが、n よりはるかに大きいので比較の結果は変わりません。\n\n整数の除算がないので `Math.floor` で切り捨てます。`(lo + hi) >> 1` は 32 ビット整数に変換されるので、この範囲では使えません。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "「条件が成り立つ／成り立たない」の境目を探す二分探索を、答えの値そのものに使えるようにする",
+    "basedOnReview": null
+  }
+}

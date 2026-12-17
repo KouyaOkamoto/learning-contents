@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "javascript-algo-group-anagrams",
+  "language": "javascript",
+  "title": "アナグラムどうしをグループにまとめる",
+  "difficulty": 2,
+  "tags": [
+    "アルゴリズム",
+    "Map",
+    "文字列"
+  ],
+  "estimatedMinutes": 20,
+  "statement": "単語の配列 `words` を、アナグラム（文字を並べ替えると同じになる単語）ごとのグループに分けて返す `groupAnagrams` を書いてください。\n\n答えが1つに決まるように、次の順に並べます。\n\n- 各グループの中は、単語の辞書順\n- グループどうしは、各グループの先頭の単語の辞書順\n\n## 制約\n\n- 単語は 0 個以上 10000 個以下。各単語は英小文字だけの 1 文字以上 20 文字以下\n- 同じ単語が2回以上出てくることはありません\n\n## 例\n\n```js\ngroupAnagrams([\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"])\n// => [[\"ate\",\"eat\",\"tea\"],[\"bat\"],[\"nat\",\"tan\"]]\n```\n",
+  "files": [
+    {
+      "name": "main.js",
+      "code": "export function groupAnagrams(words) {\n  // ここに書く\n  return [];\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "groupAnagrams([\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"])",
+        "expected": "[[\"ate\",\"eat\",\"tea\"],[\"bat\"],[\"nat\",\"tan\"]]"
+      },
+      {
+        "name": "空",
+        "call": "groupAnagrams([])",
+        "expected": "[]"
+      },
+      {
+        "name": "1語",
+        "call": "groupAnagrams([\"a\"])",
+        "expected": "[[\"a\"]]",
+        "hidden": true
+      },
+      {
+        "name": "アナグラムなし",
+        "call": "groupAnagrams([\"c\", \"b\", \"a\"])",
+        "expected": "[[\"a\"],[\"b\"],[\"c\"]]",
+        "hidden": true
+      },
+      {
+        "name": "いろいろ",
+        "call": "groupAnagrams([\"listen\", \"silent\", \"enlist\", \"google\", \"gogole\", \"cat\", \"act\", \"tac\", \"dog\"])",
+        "expected": "[[\"act\",\"cat\",\"tac\"],[\"dog\"],[\"enlist\",\"listen\",\"silent\"],[\"gogole\",\"google\"]]",
+        "hidden": true
+      },
+      {
+        "name": "1万語",
+        "call": "groupAnagrams(Array.from({ length: 10000 }, (_, i) => String(i).replace(/[0-9]/g, (d) => \"abcdefghij\"[d]))).length",
+        "expected": "997",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "アナグラムどうしは、文字を並べ替える（ソートする）と同じ文字列になります。それをグループの「鍵」にします。",
+    "鍵からグループ（単語の配列）を引く Map を作り、単語を1つずつ入れていきます。",
+    "最後に各グループをソートし、グループの配列を先頭の単語でソートします。配列どうしを並べるときは、(a, b) => (a[0] < b[0] ? -1 : 1) のような比較関数を渡します。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.js",
+        "code": "export function groupAnagrams(words) {\n  const groups = new Map();\n  for (const w of words) {\n    const key = [...w].sort().join(\"\");\n    if (!groups.has(key)) groups.set(key, []);\n    groups.get(key).push(w);\n  }\n  const byCode = (a, b) => (a < b ? -1 : a > b ? 1 : 0);\n  return [...groups.values()]\n    .map((g) => g.sort(byCode))\n    .sort((a, b) => byCode(a[0], b[0]));\n}\n"
+      }
+    ],
+    "explanation": "単語の文字をソートした文字列（`\"eat\"` → `\"aet\"`）を鍵にすると、アナグラムどうしは同じ鍵になります。`Map` で鍵ごとに単語を集めれば、1語あたり O(k log k)（k は単語の長さ）でグループ分けできます。\n\n`Array.prototype.sort` に比較関数を渡さないと、要素を文字列として文字コード順に並べます。単語の配列ならそれでも同じ結果ですが、グループ（配列）どうしを並べるときは比較関数が必要です。ここでは `<` と `>` で比べる関数 `byCode` を両方に使っています。`localeCompare` は言語ごとの並び順になるので、文字コード順とずれることがあります。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "Map で「鍵ごとに集める」処理と、比較関数を渡したソートを書けるようにする",
+    "basedOnReview": null
+  }
+}

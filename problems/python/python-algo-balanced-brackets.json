@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "python-algo-balanced-brackets",
+  "language": "python",
+  "title": "かっこの対応が取れているかをスタックで調べる",
+  "difficulty": 2,
+  "tags": [
+    "アルゴリズム",
+    "スタック",
+    "文字列"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "文字列 `s` の中のかっこ `()` `[]` `{}` の対応が正しく取れていれば `True`、そうでなければ `False` を返す `is_balanced` を書いてください。\n\n- 開きかっこには、同じ種類の閉じかっこが対応していなければなりません\n- 内側のかっこが先に閉じなければなりません（`([)]` は正しくない）\n- かっこ以外の文字は無視します\n\n## 制約\n\n- `s` の長さは 0 以上 100000 以下\n- 空文字列は `True`\n\n## 例\n\n```python\nis_balanced(\"([]{})\")      # => True\nis_balanced(\"([)]\")        # => False\nis_balanced(\"f(a[0]) + 1\") # => True\nis_balanced(\"((\")          # => False\n```\n",
+  "files": [
+    {
+      "name": "main.py",
+      "code": "def is_balanced(s: str) -> bool:\n    # ここに書く\n    return False\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "is_balanced(\"([]{})\")",
+        "expected": "True"
+      },
+      {
+        "name": "例2: 交差",
+        "call": "is_balanced(\"([)]\")",
+        "expected": "False"
+      },
+      {
+        "name": "例3: かっこ以外",
+        "call": "is_balanced(\"f(a[0]) + 1\")",
+        "expected": "True"
+      },
+      {
+        "name": "例4: 閉じていない",
+        "call": "is_balanced(\"((\")",
+        "expected": "False"
+      },
+      {
+        "name": "空文字列",
+        "call": "is_balanced(\"\")",
+        "expected": "True",
+        "hidden": true
+      },
+      {
+        "name": "閉じかっこから始まる",
+        "call": "is_balanced(\")(\")",
+        "expected": "False",
+        "hidden": true
+      },
+      {
+        "name": "種類が違う",
+        "call": "is_balanced(\"(]\")",
+        "expected": "False",
+        "hidden": true
+      },
+      {
+        "name": "深い入れ子",
+        "call": "is_balanced(\"(\" * 50000 + \")\" * 50000)",
+        "expected": "True",
+        "hidden": true
+      },
+      {
+        "name": "長くて最後だけ違う",
+        "call": "is_balanced(\"{[()]}\" * 10000 + \"(\")",
+        "expected": "False",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "最後に開いたかっこから順に閉じる必要があります。「後に入れたものを先に取り出す」データ構造が使えます。",
+    "Python ではリストの append と pop がスタックになります。開きかっこは積み、閉じかっこが来たら一番上と種類が合うか確かめます。",
+    "最後にスタックが空でなければ、閉じていないかっこが残っています。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.py",
+        "code": "PAIRS = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n\n\ndef is_balanced(s: str) -> bool:\n    stack = []\n    for c in s:\n        if c in \"([{\":\n            stack.append(c)\n        elif c in PAIRS:\n            if not stack or stack.pop() != PAIRS[c]:\n                return False\n    return not stack\n"
+      }
+    ],
+    "explanation": "開きかっこをスタックに積み、閉じかっこが来たら一番上を取り出して種類が合うか確かめます。失敗するのは次の3つの場合です。\n\n1. 閉じかっこが来たのにスタックが空\n2. 取り出した開きかっこと種類が違う\n3. 最後までなめてもスタックが空にならない\n\n閉じかっこから開きかっこを引く辞書 `PAIRS` を用意すると、種類ごとの if を書かずに済みます。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "スタック（後入れ先出し）が役立つ場面を知り、リストをスタックとして使えるようにする",
+    "basedOnReview": null
+  }
+}

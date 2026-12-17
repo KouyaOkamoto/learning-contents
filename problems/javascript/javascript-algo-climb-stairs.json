@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "javascript-algo-climb-stairs",
+  "language": "javascript",
+  "title": "階段の上り方の数を数える（動的計画法の入門）",
+  "difficulty": 1,
+  "tags": [
+    "アルゴリズム",
+    "動的計画法",
+    "ループ"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "`n` 段の階段を、1回に1段か2段ずつ上ります。一番上までの上り方が何通りあるかを返す `countWays` を書いてください。\n\nたとえば 3 段なら「1+1+1」「1+2」「2+1」の3通りです。\n\n単純な再帰（`countWays(n - 1) + countWays(n - 2)`）では、`n` が 50 を超えると終わりません。\n\n## 制約\n\n- 0 ≤ `n` ≤ 70（答えは `Number` で正確に表せる範囲に収まります）\n- 0 段のときは「何もしない」の1通り\n\n## 例\n\n```js\ncountWays(3)  // => 3\ncountWays(4)  // => 5\ncountWays(1)  // => 1\n```\n",
+  "files": [
+    {
+      "name": "main.js",
+      "code": "export function countWays(n) {\n  // ここに書く\n  return 0;\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "countWays(3)",
+        "expected": "3"
+      },
+      {
+        "name": "例2",
+        "call": "countWays(4)",
+        "expected": "5"
+      },
+      {
+        "name": "例3",
+        "call": "countWays(1)",
+        "expected": "1"
+      },
+      {
+        "name": "0段",
+        "call": "countWays(0)",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "name": "2段",
+        "call": "countWays(2)",
+        "expected": "2",
+        "hidden": true
+      },
+      {
+        "name": "50段",
+        "call": "countWays(50)",
+        "expected": "20365011074",
+        "hidden": true
+      },
+      {
+        "name": "70段",
+        "call": "countWays(70)",
+        "expected": "308061521170129",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "最後の1歩に注目します。n 段目に着く直前は、n − 1 段目か n − 2 段目のどちらかです。",
+    "なので ways(n) = ways(n − 1) + ways(n − 2)。ways(0) = 1、ways(1) = 1 から順に計算すれば、同じ計算をくり返さずに済みます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.js",
+        "code": "export function countWays(n) {\n  let prev = 1; // ways(i - 1)\n  let cur = 1;  // ways(i)\n  for (let i = 1; i < n; i++) {\n    [prev, cur] = [cur, prev + cur];\n  }\n  return cur;\n}\n"
+      }
+    ],
+    "explanation": "n 段目への上り方は「n − 1 段目から1段」か「n − 2 段目から2段」のどちらかなので、`ways(n) = ways(n - 1) + ways(n - 2)` です（フィボナッチ数列と同じ形）。\n\n単純な再帰は同じ `ways(k)` を何度も計算するので、呼び出し回数が指数的に増えます。小さい方から順に求めれば O(n) です。直前の2つだけを覚えておけば、配列もいりません。\n\n`n` がもっと大きいと `Number` の精度（2^53）を超えるので、そのときは `BigInt`（`1n` など）を使います。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "小さい問題の答えを順に積み上げる、動的計画法のいちばん基本の形を身につける",
+    "basedOnReview": null
+  }
+}
