@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "cpp-basic-string",
+  "language": "cpp",
+  "title": "string の長さ・反転・検索・部分文字列",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "string",
+    "文字列"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "英小文字の文字列 S について、次の4つを1行に1つずつ出力してください。\n\n1. S の長さ\n2. S を逆順にした文字列\n3. S が `cat` を含むなら `yes`、含まなければ `no`\n4. S の2文字目から3文字分の部分文字列（S が短いときは、2文字目から最後まで。1文字なら空行）\n\n## 入力\n\n1行に S が与えられます。\n\n## 出力\n\n4行に、上の4つを順に出力してください。\n\n## 制約\n\n- S の長さは 1 以上 100 以下\n\n## 例1\n\n入力:\n\n```\nconcatenate\n```\n\n出力:\n\n```\n11\netanetacnoc\nyes\nonc\n```\n",
+  "files": [
+    {
+      "name": "main.cpp",
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    // ここに書く\n    return 0;\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "concatenate\n",
+        "expectedOutput": "11\netanetacnoc\nyes\nonc\n"
+      },
+      {
+        "name": "含まない",
+        "input": "dog\n",
+        "expectedOutput": "3\ngod\nno\nog\n",
+        "hidden": true
+      },
+      {
+        "name": "1文字",
+        "input": "c\n",
+        "expectedOutput": "1\nc\nno\n\n",
+        "hidden": true
+      },
+      {
+        "name": "ちょうど cat",
+        "input": "cat\n",
+        "expectedOutput": "3\ntac\nyes\nat\n",
+        "hidden": true
+      },
+      {
+        "name": "4文字",
+        "input": "abcd\n",
+        "expectedOutput": "4\ndcba\nno\nbcd\n",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "s.size() で長さ、string(s.rbegin(), s.rend()) で逆順の文字列が作れます（reverse 関数を使っても構いません）。",
+    "s.find(\"cat\") は見つかった位置、見つからなければ string::npos を返します。",
+    "s.substr(1, 3) は 1 番目（0 から数える）から最大 3 文字を返します。足りないときは最後までになります。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.cpp",
+        "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    cout << s.size() << '\\n';\n    cout << string(s.rbegin(), s.rend()) << '\\n';\n    cout << (s.find(\"cat\") != string::npos ? \"yes\" : \"no\") << '\\n';\n    cout << s.substr(1, 3) << '\\n';\n    return 0;\n}\n"
+      }
+    ],
+    "explanation": "`string` の主なメンバー関数です。\n\n- `size()`（`length()`）: 長さ\n- `find(t)`: t が最初に現れる位置。なければ `string::npos`\n- `substr(pos, len)`: pos から最大 len 文字。足りなければ最後まで（pos が長さを超えると例外）\n\n逆順は、逆向きのイテレータ `rbegin()`・`rend()` から新しい `string` を作るか、`reverse(s.begin(), s.end())` で s そのものを並べ替えます。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "string のメンバー関数（size・find・substr）を思い出す",
+    "basedOnReview": null
+  }
+}

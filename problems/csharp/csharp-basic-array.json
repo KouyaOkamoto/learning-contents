@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-basic-array",
+  "language": "csharp",
+  "title": "配列を右に K 個ずらす",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "配列",
+    "剰余"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "長さ N の数列を右に K 個ずらした数列を出力してください。右に1個ずらすと、末尾の要素が先頭に来ます。\n\n## 入力\n\n1行目に N と K、2行目に N 個の整数が空白区切りで与えられます。\n\n## 出力\n\nずらした数列を空白区切りで1行に出力してください。\n\n## 制約\n\n- 1 ≤ N ≤ 1000\n- 0 ≤ K ≤ 10^9\n\n## 例1\n\n入力:\n\n```\n5 2\n1 2 3 4 5\n```\n\n出力:\n\n```\n4 5 1 2 3\n```\n",
+  "files": [
+    {
+      "name": "Program.cs",
+      "code": "class Program\n{\n    static void Main()\n    {\n        int[] first = Array.ConvertAll(Console.ReadLine().Split(' '), int.Parse);\n        int n = first[0], k = first[1];\n        int[] a = Array.ConvertAll(Console.ReadLine().Split(' '), int.Parse);\n        // ここに書く\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "5 2\n1 2 3 4 5\n",
+        "expectedOutput": "4 5 1 2 3\n"
+      },
+      {
+        "name": "ずらさない",
+        "input": "3 0\n7 8 9\n",
+        "expectedOutput": "7 8 9\n",
+        "hidden": true
+      },
+      {
+        "name": "ちょうど1周",
+        "input": "3 3\n7 8 9\n",
+        "expectedOutput": "7 8 9\n",
+        "hidden": true
+      },
+      {
+        "name": "大きい K",
+        "input": "4 1000000001\n1 2 3 4\n",
+        "expectedOutput": "4 1 2 3\n",
+        "hidden": true
+      },
+      {
+        "name": "1個",
+        "input": "1 5\n42\n",
+        "expectedOutput": "42\n",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "新しい配列 int[] b = new int[n]; を作り、a[i] を b[(i + k) % n] に入れます。",
+    "K は N より大きいことがあるので、先に k %= n としておくと考えやすくなります。",
+    "string.Join(\" \", b) で、配列を空白区切りの文字列にできます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Program.cs",
+        "code": "class Program\n{\n    static void Main()\n    {\n        int[] first = Array.ConvertAll(Console.ReadLine().Split(' '), int.Parse);\n        int n = first[0], k = first[1];\n        int[] a = Array.ConvertAll(Console.ReadLine().Split(' '), int.Parse);\n\n        k %= n;\n        int[] b = new int[n];\n        for (int i = 0; i < n; i++)\n        {\n            b[(i + k) % n] = a[i];\n        }\n        Console.WriteLine(string.Join(\" \", b));\n    }\n}\n"
+      }
+    ],
+    "explanation": "要素 `a[i]` は、右に k 個ずらすと位置 `(i + k) % n` に移ります。`%` で末尾から先頭へ回り込ませています。\n\n`Array.ConvertAll(文字列の配列, int.Parse)` で、空白区切りの1行を `int[]` に変換できます（LINQ の `Select(int.Parse).ToArray()` でも同じです）。\n\n`string.Join(区切り, 配列)` は、配列の要素を区切り文字でつないだ文字列を返します。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "配列の作成・添字の計算・string.Join を思い出す",
+    "basedOnReview": null
+  }
+}

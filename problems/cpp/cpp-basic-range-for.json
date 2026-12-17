@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "cpp-basic-range-for",
+  "language": "cpp",
+  "title": "範囲 for 文で長い単語を選ぶ",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "範囲for",
+    "vector",
+    "string"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "N 個の単語のうち、長さが K 文字より長いものを、入力の順に出力してください。\n\n## 入力\n\n1行目に N と K、2行目に N 個の単語が空白区切りで与えられます。\n\n## 出力\n\n条件を満たす単語を1行に1つずつ出力してください。1つもなければ `none` と出力します。\n\n## 制約\n\n- 1 ≤ N ≤ 100\n- 0 ≤ K ≤ 20\n- 各単語は英小文字だけの 1 文字以上 20 文字以下\n\n## 例1\n\n入力:\n\n```\n5 3\napple is a banana tree\n```\n\n出力:\n\n```\napple\nbanana\n```\n",
+  "files": [
+    {
+      "name": "main.cpp",
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, k;\n    cin >> n >> k;\n    vector<string> words(n);\n    // ここに書く\n    return 0;\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "5 3\napple is a banana tree\n",
+        "expectedOutput": "apple\nbanana\ntree\n"
+      },
+      {
+        "name": "なし",
+        "input": "2 5\nab cd\n",
+        "expectedOutput": "none\n",
+        "hidden": true
+      },
+      {
+        "name": "K = 0",
+        "input": "3 0\na bb c\n",
+        "expectedOutput": "a\nbb\nc\n",
+        "hidden": true
+      },
+      {
+        "name": "ちょうど K 文字は含めない",
+        "input": "2 4\nfour fives\n",
+        "expectedOutput": "fives\n",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "for (auto& w : words) cin >> w; で読み込み、for (const auto& w : words) で順に見ます。",
+    "1つでも出力したかを bool の変数で覚えておき、最後に1つもなければ none を出力します。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.cpp",
+        "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, k;\n    cin >> n >> k;\n    vector<string> words(n);\n    for (auto& w : words) cin >> w;\n\n    bool found = false;\n    for (const auto& w : words) {\n        if ((int)w.size() > k) {\n            cout << w << '\\n';\n            found = true;\n        }\n    }\n    if (!found) cout << \"none\\n\";\n    return 0;\n}\n"
+      }
+    ],
+    "explanation": "範囲 for 文 `for (宣言 : 入れ物)` は、添字を使わずに要素を順に取り出します。\n\n- `auto& w`: 要素そのもの（参照）。書き換えられる。読み込みに使う\n- `const auto& w`: 要素そのもの、ただし書き換えない。コピーしないので速い\n- `auto w`: 要素のコピー\n\n`w.size()` は符号なし整数を返すので、`int` の k と比べるときは `(int)` に変換しておくと、負の数を比べたときの思わぬ結果を防げます。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "範囲 for 文と auto・参照・const の使い分けを思い出す",
+    "basedOnReview": null
+  }
+}

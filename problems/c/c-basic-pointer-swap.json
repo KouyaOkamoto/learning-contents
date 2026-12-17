@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "c-basic-pointer-swap",
+  "language": "c",
+  "title": "ポインタで値を入れ替えて3つの数を並べる",
+  "difficulty": 2,
+  "tags": [
+    "基本",
+    "ポインタ",
+    "関数"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "3つの整数を小さい順に並べて出力してください。\n\n2つの変数の値を入れ替える関数 `void swap(int *a, int *b)` を作り、それを使って並べ替えてください（採点で確かめます）。\n\n## 入力\n\n1行に3つの整数が空白区切りで与えられます。\n\n## 出力\n\n小さい順に並べた3つの整数を、空白1つで区切って1行で出力してください。\n\n## 制約\n\n- 各整数は -1000 以上 1000 以下\n\n## 例1\n\n入力:\n\n```\n3 1 2\n```\n\n出力:\n\n```\n1 2 3\n```\n",
+  "files": [
+    {
+      "name": "main.c",
+      "code": "#include <stdio.h>\n\n// ここに swap 関数を書く\n\nint main(void) {\n    int x, y, z;\n    scanf(\"%d %d %d\", &x, &y, &z);\n    // ここに書く\n    printf(\"%d %d %d\\n\", x, y, z);\n    return 0;\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "3 1 2\n",
+        "expectedOutput": "1 2 3\n"
+      },
+      {
+        "name": "逆順",
+        "input": "3 2 1\n",
+        "expectedOutput": "1 2 3\n",
+        "hidden": true
+      },
+      {
+        "name": "並んでいる",
+        "input": "-1 0 1\n",
+        "expectedOutput": "-1 0 1\n",
+        "hidden": true
+      },
+      {
+        "name": "同じ値",
+        "input": "2 1 2\n",
+        "expectedOutput": "1 2 2\n",
+        "hidden": true
+      },
+      {
+        "name": "全部同じ",
+        "input": "5 5 5\n",
+        "expectedOutput": "5 5 5\n",
+        "hidden": true
+      }
+    ],
+    "rules": [
+      {
+        "pattern": "void\\s+swap\\s*\\(\\s*int\\s*\\*",
+        "min": 1,
+        "message": "void swap(int *a, int *b) を作る"
+      },
+      {
+        "pattern": "\\bswap\\s*\\(\\s*&",
+        "min": 1,
+        "message": "swap(&x, &y) のようにアドレスを渡して使う"
+      }
+    ]
+  },
+  "hints": [
+    "関数の引数は値のコピーなので、void swap(int a, int b) では呼び出し元の変数は変わりません。",
+    "変数の場所（アドレス）を受け取る int *a にし、*a で中身を読み書きします。呼ぶときは swap(&x, &y) のように & を付けます。",
+    "x > y なら入れ替え、y > z なら入れ替え、もう一度 x > y なら入れ替え、の3回で3つが並びます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.c",
+        "code": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int tmp = *a;\n    *a = *b;\n    *b = tmp;\n}\n\nint main(void) {\n    int x, y, z;\n    scanf(\"%d %d %d\", &x, &y, &z);\n    if (x > y) swap(&x, &y);\n    if (y > z) swap(&y, &z);\n    if (x > y) swap(&x, &y);\n    printf(\"%d %d %d\\n\", x, y, z);\n    return 0;\n}\n"
+      }
+    ],
+    "explanation": "C の関数の引数は値のコピーなので、関数の中で引数を変えても呼び出し元には伝わりません。変数のアドレス（`&x`）を渡し、関数の中で `*a`（そのアドレスにある値）を書き換えると、呼び出し元の変数が変わります。\n\n3回の比較と入れ替えは、3つの値のバブルソートです。1回目と2回目で最大値が z に来て、3回目で残りの2つが並びます。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "ポインタ引数で呼び出し元の変数を書き換える方法（& と *）を思い出す",
+    "basedOnReview": null
+  }
+}

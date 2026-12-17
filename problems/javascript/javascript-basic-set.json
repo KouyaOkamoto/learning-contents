@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "javascript-basic-set",
+  "language": "javascript",
+  "title": "Set で重複を除いて並べる",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "Set",
+    "配列",
+    "ソート"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "文字列の配列 `words` から重複を除き、辞書順（文字コード順）に並べた配列を返す `uniqueSorted` を書いてください。引数の配列は書き換えません。\n\n## 例\n\n```js\nuniqueSorted([\"b\", \"a\", \"b\", \"c\", \"a\"])  // => [\"a\",\"b\",\"c\"]\n```\n",
+  "files": [
+    {
+      "name": "main.js",
+      "code": "export function uniqueSorted(words) {\n  // ここに書く\n  return [];\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "uniqueSorted([\"b\", \"a\", \"b\", \"c\", \"a\"])",
+        "expected": "[\"a\",\"b\",\"c\"]"
+      },
+      {
+        "name": "空",
+        "call": "uniqueSorted([])",
+        "expected": "[]",
+        "hidden": true
+      },
+      {
+        "name": "大文字が先",
+        "call": "uniqueSorted([\"b\", \"B\", \"a\", \"A\"])",
+        "expected": "[\"A\",\"B\",\"a\",\"b\"]",
+        "hidden": true
+      },
+      {
+        "name": "元を変えない",
+        "call": "(() => { const w = [\"b\", \"a\"]; uniqueSorted(w); return w; })()",
+        "expected": "[\"b\",\"a\"]",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "new Set(配列) で重複のない集まりができます。[...set] で配列に戻せます。",
+    "sort() は元の配列を並べ替えます。[...new Set(words)] は新しい配列なので、そのまま sort() しても元の配列は変わりません。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.js",
+        "code": "export function uniqueSorted(words) {\n  return [...new Set(words)].sort();\n}\n"
+      }
+    ],
+    "explanation": "`Set` は同じ値を1つしか持たない集まりです。スプレッド構文 `[...set]`（または `Array.from(set)`）で配列に戻せます。\n\n`sort()` は比較関数なしだと文字列として文字コード順に並べるので、大文字（`A` = 65）が小文字（`a` = 97）より前に来ます。`sort()` は元の配列を書き換えるので、新しい配列に対して呼んでいます（新しいメソッド `toSorted()` は元を変えずに並べた配列を返します）。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "Set による重複除去と、スプレッド構文での配列への変換を思い出す",
+    "basedOnReview": null
+  }
+}

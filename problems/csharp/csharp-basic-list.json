@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-basic-list",
+  "language": "csharp",
+  "title": "List<int> を命令で操作する",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "List",
+    "コレクション"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "空のリストに対して、次の3種類の命令を Q 個、順に実行してください。\n\n- `add x`: 末尾に x を追加する\n- `remove x`: 最初に出てくる x を1つ取り除く（なければ何もしない）\n- `print`: リストの中身を空白区切りで出力する。空なら `empty` と出力する\n\n## 入力\n\n1行目に Q、続く Q 行に命令が1つずつ与えられます。\n\n## 出力\n\n`print` のたびに1行出力してください。\n\n## 制約\n\n- 1 ≤ Q ≤ 1000\n- 1 ≤ x ≤ 100\n- `print` は少なくとも1つある\n\n## 例1\n\n入力:\n\n```\n6\nadd 3\nadd 1\nadd 3\nprint\nremove 3\nprint\n```\n\n出力:\n\n```\n3 1 3\n1 3\n```\n",
+  "files": [
+    {
+      "name": "Program.cs",
+      "code": "class Program\n{\n    static void Main()\n    {\n        int q = int.Parse(Console.ReadLine());\n        var list = new List<int>();\n        // ここに書く\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "6\nadd 3\nadd 1\nadd 3\nprint\nremove 3\nprint\n",
+        "expectedOutput": "3 1 3\n1 3\n"
+      },
+      {
+        "name": "空",
+        "input": "3\nprint\nadd 5\nprint\n",
+        "expectedOutput": "empty\n5\n",
+        "hidden": true
+      },
+      {
+        "name": "ないものを消す",
+        "input": "3\nadd 1\nremove 2\nprint\n",
+        "expectedOutput": "1\n",
+        "hidden": true
+      },
+      {
+        "name": "全部消す",
+        "input": "4\nadd 1\nremove 1\nremove 1\nprint\n",
+        "expectedOutput": "empty\n",
+        "hidden": true
+      },
+      {
+        "name": "ランダム",
+        "input": "301\nadd 3\nadd 1\nadd 9\nadd 1\nprint\nadd 2\nadd 2\nadd 9\nadd 2\nprint\nremove 1\nremove 7\nadd 4\nadd 3\nadd 3\nremove 5\nremove 3\nadd 4\nadd 9\nremove 1\nremove 8\nremove 7\nremove 8\nremove 8\nadd 4\nremove 4\nadd 5\nremove 6\nremove 5\nremove 2\nadd 7\nadd 6\nadd 8\nadd 2\nremove 6\nadd 6\nremove 8\nadd 2\nprint\nadd 2\nadd 5\nremove 8\nadd 7\nprint\nadd 8\nadd 2\nadd 4\nremove 3\nremove 7\nadd 8\nadd 8\nadd 5\nprint\nprint\nprint\nadd 7\nprint\nremove 7\nprint\nadd 3\nadd 4\nadd 3\nadd 1\nadd 9\nadd 6\nprint\nremove 9\nprint\nremove 1\nadd 9\nadd 7\nadd 8\nremove 1\nadd 4\nadd 2\nadd 1\nadd 3\nremove 6\nremove 2\nprint\nremove 3\nremove 6\nremove 8\nadd 8\nprint\nadd 8\nadd 3\nadd 6\nremove 8\nprint\nadd 1\nadd 9\nadd 9\nprint\nremove 5\nprint\nprint\nremove 5\nremove 3\nadd 4\nremove 9\nadd 4\nremove 4\nprint\nprint\nremove 4\nadd 8\nadd 1\nprint\nremove 8\nadd 6\nadd 6\nprint\nadd 4\nadd 8\nadd 4\nadd 1\nadd 6\nremove 2\nprint\nadd 7\nremove 4\nadd 3\nadd 6\nadd 7\nadd 2\nremove 3\nprint\nadd 8\nprint\nadd 8\nremove 6\nadd 9\nadd 1\nremove 2\nremove 3\nadd 4\nprint\nadd 5\nadd 9\nadd 6\nadd 7\nprint\nadd 6\nprint\nremove 9\nadd 9\nadd 3\nremove 1\nprint\nremove 1\nremove 3\nadd 8\nremove 2\nremove 6\nremove 9\nremove 2\nprint\nadd 4\nadd 2\nremove 9\nadd 2\nadd 9\nremove 4\nremove 8\nremove 8\nremove 4\nremove 5\nprint\nprint\nadd 8\nadd 2\nadd 6\nadd 4\nadd 4\nremove 2\nprint\nadd 6\nadd 3\nprint\nadd 2\nadd 8\nadd 4\nadd 7\nprint\nadd 7\nadd 6\nadd 6\nadd 9\nadd 1\nadd 9\nremove 9\nprint\nadd 4\nprint\nadd 5\nadd 3\nadd 3\nprint\nprint\nremove 5\nadd 9\nprint\nremove 6\nadd 1\nremove 3\nadd 2\nadd 1\nremove 5\nadd 4\nadd 2\nadd 6\nprint\nadd 5\nremove 1\nremove 4\nprint\nprint\nadd 3\nadd 5\nremove 9\nremove 5\nadd 3\nadd 1\nprint\nadd 1\nremove 9\nprint\nremove 4\nprint\nadd 7\nremove 9\nprint\nadd 9\nadd 4\nprint\nadd 3\nadd 6\nprint\nprint\nadd 5\nadd 1\nadd 7\nprint\nremove 5\nremove 5\nadd 3\nadd 8\nadd 6\nprint\nprint\nremove 4\nadd 5\nadd 3\nadd 7\nadd 5\nremove 4\nadd 1\nadd 2\nadd 1\nadd 5\nadd 4\nadd 9\nprint\nadd 7\nremove 8\nadd 3\nadd 9\nremove 9\nadd 9\nremove 1\nprint\nremove 4\nadd 1\nadd 6\nprint\nadd 8\nremove 1\nremove 4\nadd 1\nadd 2\nremove 9\nprint\nadd 9\nadd 8\nadd 2\nprint\nadd 4\nadd 8\nadd 7\nadd 5\nremove 4\nadd 3\nadd 5\nremove 3\nadd 1\nadd 2\nremove 8\nadd 9\nadd 8\nprint\n",
+        "expectedOutput": "3 1 9 1\n3 1 9 1 2 2 9 2\n9 2 9 2 3 3 4 9 4 7 2 6 2\n9 2 9 2 3 3 4 9 4 7 2 6 2 2 5 7\n9 2 9 2 3 4 9 4 2 6 2 2 5 7 8 2 4 8 8 5\n9 2 9 2 3 4 9 4 2 6 2 2 5 7 8 2 4 8 8 5\n9 2 9 2 3 4 9 4 2 6 2 2 5 7 8 2 4 8 8 5\n9 2 9 2 3 4 9 4 2 6 2 2 5 7 8 2 4 8 8 5 7\n9 2 9 2 3 4 9 4 2 6 2 2 5 8 2 4 8 8 5 7\n9 2 9 2 3 4 9 4 2 6 2 2 5 8 2 4 8 8 5 7 3 4 3 1 9 6\n2 9 2 3 4 9 4 2 6 2 2 5 8 2 4 8 8 5 7 3 4 3 1 9 6\n9 2 3 4 9 4 2 2 2 5 8 2 4 8 8 5 7 3 4 3 9 6 9 7 8 4 2 1 3\n9 2 4 9 4 2 2 2 5 2 4 8 8 5 7 3 4 3 9 9 7 8 4 2 1 3 8\n9 2 4 9 4 2 2 2 5 2 4 8 5 7 3 4 3 9 9 7 8 4 2 1 3 8 8 3 6\n9 2 4 9 4 2 2 2 5 2 4 8 5 7 3 4 3 9 9 7 8 4 2 1 3 8 8 3 6 1 9 9\n9 2 4 9 4 2 2 2 2 4 8 5 7 3 4 3 9 9 7 8 4 2 1 3 8 8 3 6 1 9 9\n9 2 4 9 4 2 2 2 2 4 8 5 7 3 4 3 9 9 7 8 4 2 1 3 8 8 3 6 1 9 9\n2 9 4 2 2 2 2 4 8 7 4 3 9 9 7 8 4 2 1 3 8 8 3 6 1 9 9 4 4\n2 9 4 2 2 2 2 4 8 7 4 3 9 9 7 8 4 2 1 3 8 8 3 6 1 9 9 4 4\n2 9 2 2 2 2 4 8 7 4 3 9 9 7 8 4 2 1 3 8 8 3 6 1 9 9 4 4 8 1\n2 9 2 2 2 2 4 7 4 3 9 9 7 8 4 2 1 3 8 8 3 6 1 9 9 4 4 8 1 6 6\n9 2 2 2 2 4 7 4 3 9 9 7 8 4 2 1 3 8 8 3 6 1 9 9 4 4 8 1 6 6 4 8 4 1 6\n9 2 2 2 2 7 4 9 9 7 8 4 2 1 3 8 8 3 6 1 9 9 4 4 8 1 6 6 4 8 4 1 6 7 3 6 7 2\n9 2 2 2 2 7 4 9 9 7 8 4 2 1 3 8 8 3 6 1 9 9 4 4 8 1 6 6 4 8 4 1 6 7 3 6 7 2 8\n9 2 2 2 7 4 9 9 7 8 4 2 1 8 8 3 1 9 9 4 4 8 1 6 6 4 8 4 1 6 7 3 6 7 2 8 8 9 1 4\n9 2 2 2 7 4 9 9 7 8 4 2 1 8 8 3 1 9 9 4 4 8 1 6 6 4 8 4 1 6 7 3 6 7 2 8 8 9 1 4 5 9 6 7\n9 2 2 2 7 4 9 9 7 8 4 2 1 8 8 3 1 9 9 4 4 8 1 6 6 4 8 4 1 6 7 3 6 7 2 8 8 9 1 4 5 9 6 7 6\n2 2 2 7 4 9 9 7 8 4 2 8 8 3 1 9 9 4 4 8 1 6 6 4 8 4 1 6 7 3 6 7 2 8 8 9 1 4 5 9 6 7 6 9 3\n2 7 4 9 7 8 4 2 8 8 9 9 4 4 8 1 6 4 8 4 1 6 7 3 6 7 2 8 8 9 1 4 5 9 6 7 6 9 3 8\n2 7 7 2 8 9 9 4 4 8 1 6 4 8 4 1 6 7 3 6 7 2 8 8 9 1 4 9 6 7 6 9 3 8 4 2 2 9\n2 7 7 2 8 9 9 4 4 8 1 6 4 8 4 1 6 7 3 6 7 2 8 8 9 1 4 9 6 7 6 9 3 8 4 2 2 9\n7 7 2 8 9 9 4 4 8 1 6 4 8 4 1 6 7 3 6 7 2 8 8 9 1 4 9 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4\n7 7 2 8 9 9 4 4 8 1 6 4 8 4 1 6 7 3 6 7 2 8 8 9 1 4 9 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4 6 3\n7 7 2 8 9 9 4 4 8 1 6 4 8 4 1 6 7 3 6 7 2 8 8 9 1 4 9 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7\n7 7 2 8 9 4 4 8 1 6 4 8 4 1 6 7 3 6 7 2 8 8 9 1 4 9 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9\n7 7 2 8 9 4 4 8 1 6 4 8 4 1 6 7 3 6 7 2 8 8 9 1 4 9 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4\n7 7 2 8 9 4 4 8 1 6 4 8 4 1 6 7 3 6 7 2 8 8 9 1 4 9 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4 5 3 3\n7 7 2 8 9 4 4 8 1 6 4 8 4 1 6 7 3 6 7 2 8 8 9 1 4 9 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4 5 3 3\n7 7 2 8 9 4 4 8 1 6 4 8 4 1 6 7 3 6 7 2 8 8 9 1 4 9 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4 3 3 9\n7 7 2 8 9 4 4 8 1 4 8 4 1 6 7 6 7 2 8 8 9 1 4 9 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4 3 3 9 1 2 1 4 2 6\n7 7 2 8 9 4 8 4 8 4 1 6 7 6 7 2 8 8 9 1 4 9 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4 3 3 9 1 2 1 4 2 6 5\n7 7 2 8 9 4 8 4 8 4 1 6 7 6 7 2 8 8 9 1 4 9 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4 3 3 9 1 2 1 4 2 6 5\n7 7 2 8 4 8 4 8 4 1 6 7 6 7 2 8 8 9 1 4 9 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4 3 3 9 1 2 1 4 2 6 3 5 3 1\n7 7 2 8 4 8 4 8 4 1 6 7 6 7 2 8 8 1 4 9 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4 3 3 9 1 2 1 4 2 6 3 5 3 1 1\n7 7 2 8 8 4 8 4 1 6 7 6 7 2 8 8 1 4 9 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4 3 3 9 1 2 1 4 2 6 3 5 3 1 1\n7 7 2 8 8 4 8 4 1 6 7 6 7 2 8 8 1 4 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4 3 3 9 1 2 1 4 2 6 3 5 3 1 1 7\n7 7 2 8 8 4 8 4 1 6 7 6 7 2 8 8 1 4 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4 3 3 9 1 2 1 4 2 6 3 5 3 1 1 7 9 4\n7 7 2 8 8 4 8 4 1 6 7 6 7 2 8 8 1 4 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4 3 3 9 1 2 1 4 2 6 3 5 3 1 1 7 9 4 3 6\n7 7 2 8 8 4 8 4 1 6 7 6 7 2 8 8 1 4 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4 3 3 9 1 2 1 4 2 6 3 5 3 1 1 7 9 4 3 6\n7 7 2 8 8 4 8 4 1 6 7 6 7 2 8 8 1 4 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4 3 3 9 1 2 1 4 2 6 3 5 3 1 1 7 9 4 3 6 5 1 7\n7 7 2 8 8 4 8 4 1 6 7 6 7 2 8 8 1 4 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4 3 3 9 1 2 1 4 2 6 3 3 1 1 7 9 4 3 6 1 7 3 8 6\n7 7 2 8 8 4 8 4 1 6 7 6 7 2 8 8 1 4 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4 3 3 9 1 2 1 4 2 6 3 3 1 1 7 9 4 3 6 1 7 3 8 6\n7 7 2 8 8 8 1 6 7 6 7 2 8 8 1 4 6 7 6 9 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4 3 3 9 1 2 1 4 2 6 3 3 1 1 7 9 4 3 6 1 7 3 8 6 5 3 7 5 1 2 1 5 4 9\n7 7 2 8 8 6 7 6 7 2 8 8 1 4 6 7 6 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4 3 3 9 1 2 1 4 2 6 3 3 1 1 7 9 4 3 6 1 7 3 8 6 5 3 7 5 1 2 1 5 4 9 7 3 9 9\n7 7 2 8 8 6 7 6 7 2 8 8 1 6 7 6 3 8 4 2 2 9 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4 3 3 9 1 2 1 4 2 6 3 3 1 1 7 9 4 3 6 1 7 3 8 6 5 3 7 5 1 2 1 5 4 9 7 3 9 9 1 6\n7 7 2 8 8 6 7 6 7 2 8 8 6 7 6 3 8 2 2 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4 3 3 9 1 2 1 4 2 6 3 3 1 1 7 9 4 3 6 1 7 3 8 6 5 3 7 5 1 2 1 5 4 9 7 3 9 9 1 6 8 1 2\n7 7 2 8 8 6 7 6 7 2 8 8 6 7 6 3 8 2 2 8 2 6 4 4 6 3 2 8 4 7 7 6 6 9 1 9 4 3 3 9 1 2 1 4 2 6 3 3 1 1 7 9 4 3 6 1 7 3 8 6 5 3 7 5 1 2 1 5 4 9 7 3 9 9 1 6 8 1 2 9 8 2\n7 7 2 8 6 7 6 7 2 8 8 6 7 6 8 2 2 8 2 6 4 6 3 2 8 4 7 7 6 6 9 1 9 4 3 3 9 1 2 1 4 2 6 3 3 1 1 7 9 4 3 6 1 7 3 8 6 5 3 7 5 1 2 1 5 4 9 7 3 9 9 1 6 8 1 2 9 8 2 4 8 7 5 3 5 1 2 9 8\n",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "var parts = Console.ReadLine().Split(' '); で命令と数を分けます。parts[0] で命令の種類を見ます。",
+    "list.Add(x) で追加、list.Remove(x) で最初の x を削除します。Remove は x がなくても例外にならず false を返します。",
+    "list.Count で要素数がわかります。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Program.cs",
+        "code": "class Program\n{\n    static void Main()\n    {\n        int q = int.Parse(Console.ReadLine());\n        var list = new List<int>();\n        for (int i = 0; i < q; i++)\n        {\n            string[] parts = Console.ReadLine().Split(' ');\n            switch (parts[0])\n            {\n                case \"add\":\n                    list.Add(int.Parse(parts[1]));\n                    break;\n                case \"remove\":\n                    list.Remove(int.Parse(parts[1]));\n                    break;\n                case \"print\":\n                    Console.WriteLine(list.Count == 0 ? \"empty\" : string.Join(\" \", list));\n                    break;\n            }\n        }\n    }\n}\n"
+      }
+    ],
+    "explanation": "`List<T>` は大きさが変わる配列です。主な操作は次のとおりです。\n\n- `Add(x)`: 末尾に追加\n- `Remove(x)`: 最初の x を削除（あれば `true`）\n- `RemoveAt(i)`: i 番目を削除\n- `Insert(i, x)`: i 番目に挿入\n- `Contains(x)`・`IndexOf(x)`: 検索\n- `Count`: 要素数（配列は `Length`）\n\n`switch` 文で文字列の命令を振り分けています。C# の `case` は最後に `break` が必要です。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "List<T> の基本の操作と switch 文を思い出す",
+    "basedOnReview": null
+  }
+}

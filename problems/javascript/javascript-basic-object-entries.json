@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "javascript-basic-object-entries",
+  "language": "javascript",
+  "title": "オブジェクトのキーと値を入れ替える",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "オブジェクト",
+    "分割代入"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "値がすべて文字列のオブジェクト `obj` を受け取り、キーと値を入れ替えた新しいオブジェクトを返す `invert` を書いてください。同じ値が複数あるときは、後に出てきたキーを使います。\n\n## 例\n\n```js\ninvert({ a: \"x\", b: \"y\" })   // => {\"x\":\"a\",\"y\":\"b\"}\ninvert({ a: \"x\", b: \"x\" })   // => {\"x\":\"b\"}\n```\n",
+  "files": [
+    {
+      "name": "main.js",
+      "code": "export function invert(obj) {\n  // ここに書く\n  return {};\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "invert({ a: \"x\", b: \"y\" })",
+        "expected": "{\"x\":\"a\",\"y\":\"b\"}"
+      },
+      {
+        "name": "例2: 同じ値",
+        "call": "invert({ a: \"x\", b: \"x\" })",
+        "expected": "{\"x\":\"b\"}"
+      },
+      {
+        "name": "空",
+        "call": "invert({})",
+        "expected": "{}",
+        "hidden": true
+      },
+      {
+        "name": "日本語",
+        "call": "invert({ red: \"赤\", blue: \"青\" })",
+        "expected": "{\"赤\":\"red\",\"青\":\"blue\"}",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "Object.entries(obj) で [キー, 値] の配列の配列が得られます。",
+    "map(([k, v]) => [v, k]) で組を入れ替え、Object.fromEntries でオブジェクトに戻します。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.js",
+        "code": "export function invert(obj) {\n  return Object.fromEntries(Object.entries(obj).map(([key, value]) => [value, key]));\n}\n"
+      }
+    ],
+    "explanation": "`Object.entries` でオブジェクトを `[キー, 値]` の配列にすれば、配列のメソッドで加工でき、`Object.fromEntries` でオブジェクトに戻せます。\n\n`([key, value]) => ...` は、引数の配列をその場で分割代入しています。\n\n`Object.fromEntries` は同じキーが来ると後の値で上書きするので、後に出てきたキーが残ります。キーが `\"1\"` のような整数の形のときは、オブジェクトのキーの並びが数の小さい順になる点に注意します。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "Object.entries / fromEntries と、引数の分割代入を思い出す",
+    "basedOnReview": null
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "python-basic-enumerate-zip",
+  "language": "python",
+  "title": "enumerate と zip で順位表を作る",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "enumerate",
+    "zip",
+    "ループ"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "名前のリスト `names` と点数のリスト `scores`（同じ長さ）を受け取り、`\"<番号>. <名前>: <点数>\"` という文字列のリストを返す `report` を書いてください。番号は 1 から始めます。\n\n添字 `i` を使った `for i in range(len(names))` ではなく、`enumerate` と `zip` を使ってみてください。\n\n## 制約\n\n- 長さは 0 以上 100 以下\n\n## 例\n\n```python\nreport([\"Ann\", \"Bob\"], [90, 75])\n# => ['1. Ann: 90', '2. Bob: 75']\n```\n",
+  "files": [
+    {
+      "name": "main.py",
+      "code": "def report(names: list[str], scores: list[int]) -> list[str]:\n    # ここに書く\n    return []\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "report([\"Ann\", \"Bob\"], [90, 75])",
+        "expected": "['1. Ann: 90', '2. Bob: 75']"
+      },
+      {
+        "name": "空",
+        "call": "report([], [])",
+        "expected": "[]",
+        "hidden": true
+      },
+      {
+        "name": "1人",
+        "call": "report([\"Cy\"], [0])",
+        "expected": "['1. Cy: 0']",
+        "hidden": true
+      },
+      {
+        "name": "10人以上",
+        "call": "report([chr(65 + i) for i in range(11)], list(range(11)))[-2:]",
+        "expected": "['10. J: 9', '11. K: 10']",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "zip(names, scores) で、2つのリストの要素を (名前, 点数) の組にして順に取り出せます。",
+    "enumerate(…, start=1) で、1 から始まる番号と要素の組を取り出せます。for i, (name, score) in enumerate(zip(names, scores), start=1): と書けます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.py",
+        "code": "def report(names: list[str], scores: list[int]) -> list[str]:\n    return [f\"{i}. {name}: {score}\" for i, (name, score) in enumerate(zip(names, scores), start=1)]\n"
+      }
+    ],
+    "explanation": "`zip` は複数のリストを同時に回し、`enumerate` は番号を付けて回します。`start=1` で番号を 1 から始められます。\n\n`for i, (name, score) in ...` のように、組をその場で分解して変数に入れられます（アンパック）。\n\n`zip` は短いほうのリストに合わせて止まります。長さが違うときにエラーにしたいなら、Python 3.10 以降では `zip(a, b, strict=True)` と書けます。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "enumerate・zip・アンパックで、添字を使わないループを書けるようにする",
+    "basedOnReview": null
+  }
+}

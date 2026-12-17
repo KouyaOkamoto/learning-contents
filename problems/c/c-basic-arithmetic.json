@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "c-basic-arithmetic",
+  "language": "c",
+  "title": "四則演算と printf の書式",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "printf",
+    "整数",
+    "型変換"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "2つの正の整数 a, b を読み、次の6つを1行に1つずつ出力してください。\n\n1. a + b\n2. a − b\n3. a × b\n4. a ÷ b の商（整数）\n5. a ÷ b の余り\n6. a ÷ b を小数で計算し、小数点以下2桁に四捨五入した値\n\n## 入力\n\n1行に a と b が空白区切りで与えられます。\n\n## 出力\n\n6行に、上の6つの値を順に出力してください。\n\n## 制約\n\n- 1 ≤ a, b ≤ 10000\n\n## 例1\n\n入力:\n\n```\n7 2\n```\n\n出力:\n\n```\n9\n5\n14\n3\n1\n3.50\n```\n",
+  "files": [
+    {
+      "name": "main.c",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    // ここに書く\n    return 0;\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "7 2\n",
+        "expectedOutput": "9\n5\n14\n3\n1\n3.50\n"
+      },
+      {
+        "name": "割り切れる",
+        "input": "10 5\n",
+        "expectedOutput": "15\n5\n50\n2\n0\n2.00\n",
+        "hidden": true
+      },
+      {
+        "name": "a < b",
+        "input": "3 8\n",
+        "expectedOutput": "11\n-5\n24\n0\n3\n0.38\n",
+        "hidden": true
+      },
+      {
+        "name": "1/3",
+        "input": "1 3\n",
+        "expectedOutput": "4\n-2\n3\n0\n1\n0.33\n",
+        "hidden": true
+      },
+      {
+        "name": "最大",
+        "input": "10000 10000\n",
+        "expectedOutput": "20000\n0\n100000000\n1\n0\n1.00\n",
+        "hidden": true
+      },
+      {
+        "name": "2/3",
+        "input": "2 3\n",
+        "expectedOutput": "5\n-1\n6\n0\n2\n0.67\n",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "int どうしの / は小数点以下を切り捨てた商、% は余りです。",
+    "小数で割るには、どちらかを double に変換します: (double)a / b",
+    "printf(\"%.2f\\n\", x) で、小数点以下2桁に丸めて表示できます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.c",
+        "code": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d\\n\", a + b);\n    printf(\"%d\\n\", a - b);\n    printf(\"%d\\n\", a * b);\n    printf(\"%d\\n\", a / b);\n    printf(\"%d\\n\", a % b);\n    printf(\"%.2f\\n\", (double)a / b);\n    return 0;\n}\n"
+      }
+    ],
+    "explanation": "C では `int` どうしの `/` は整数の割り算で、小数点以下が切り捨てられます。小数の結果がほしいときは、`(double)a / b` のように片方を `double` に変換（キャスト）します。`(double)(a / b)` と書くと、先に整数で割ってから変換するので `3.00` になってしまいます。\n\n`printf` の書式: `%d` は整数、`%f` は小数（`%.2f` で小数点以下2桁）、`%s` は文字列、`%c` は1文字です。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "整数の割り算・キャスト・printf の書式指定を思い出す",
+    "basedOnReview": null
+  }
+}

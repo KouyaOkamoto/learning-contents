@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "python-basic-string-methods",
+  "language": "python",
+  "title": "名前の表記をそろえる（split・join・capitalize）",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "文字列",
+    "リスト"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "名前を表す文字列 `s` の表記をそろえて返す `normalize_name` を書いてください。\n\n- 前後の空白を取り、単語の間の空白（1つ以上）を半角空白1つにする\n- 各単語を「先頭だけ大文字、残りは小文字」にする\n\n## 制約\n\n- `s` は英字と空白だけからなる、長さ 0 以上 100 以下の文字列\n\n## 例\n\n```python\nnormalize_name(\"  taro   YAMADA \")  # => 'Taro Yamada'\nnormalize_name(\"ada\")                # => 'Ada'\n```\n",
+  "files": [
+    {
+      "name": "main.py",
+      "code": "def normalize_name(s: str) -> str:\n    # ここに書く\n    return s\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "normalize_name(\"  taro   YAMADA \")",
+        "expected": "'Taro Yamada'"
+      },
+      {
+        "name": "例2",
+        "call": "normalize_name(\"ada\")",
+        "expected": "'Ada'"
+      },
+      {
+        "name": "空",
+        "call": "normalize_name(\"\")",
+        "expected": "''",
+        "hidden": true
+      },
+      {
+        "name": "空白だけ",
+        "call": "normalize_name(\"    \")",
+        "expected": "''",
+        "hidden": true
+      },
+      {
+        "name": "3語",
+        "call": "normalize_name(\"jOHN ronald  reuel\")",
+        "expected": "'John Ronald Reuel'",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "引数なしの s.split() は、空白の連続をまとめて区切り、前後の空白も無視して単語のリストを返します。",
+    "\"文字\".capitalize() は先頭を大文字、残りを小文字にします。\" \".join(リスト) で、空白1つでつないだ文字列になります。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.py",
+        "code": "def normalize_name(s: str) -> str:\n    return \" \".join(word.capitalize() for word in s.split())\n"
+      }
+    ],
+    "explanation": "引数なしの `split()` は、連続する空白をまとめて区切り、前後の空白も捨てます（`split(\" \")` だと空文字列が混ざります）。\n\n`\" \".join(...)` は、区切り文字のほうのメソッドで、リスト（や反復できるもの）の要素をつなぎます。ほかに `strip`（前後の空白を取る）、`lower`・`upper`、`title`（各単語の先頭を大文字）、`replace` もよく使います。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "split・join と文字列のメソッドで、表記をそろえる処理を書けるようにする",
+    "basedOnReview": null
+  }
+}

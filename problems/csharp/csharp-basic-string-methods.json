@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-basic-string-methods",
+  "language": "csharp",
+  "title": "文の単語数・大文字・最長の単語を求める",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "文字列",
+    "LINQ"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "英語の文が1行与えられます。単語の数、文を大文字にしたもの、最も長い単語の3つを出力してください。単語は空白（1つ以上）で区切られています。最も長い単語が複数あるときは、先に出てくるものを答えます。\n\n## 入力\n\n1行に文が与えられます。\n\n## 出力\n\n1行目に単語の数、2行目に大文字にした文、3行目に最も長い単語を出力してください。\n\n## 制約\n\n- 文の長さは 1 以上 200 以下\n- 文は英字・空白・記号からなり、少なくとも1つの単語を含む\n- 文の先頭と末尾は空白ではない\n\n## 例1\n\n入力:\n\n```\nI love C sharp\n```\n\n出力:\n\n```\n4\nI LOVE C SHARP\nsharp\n```\n",
+  "files": [
+    {
+      "name": "Program.cs",
+      "code": "class Program\n{\n    static void Main()\n    {\n        string line = Console.ReadLine();\n        // ここに書く\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "I love C sharp\n",
+        "expectedOutput": "4\nI LOVE C SHARP\nsharp\n"
+      },
+      {
+        "name": "空白が続く",
+        "input": "a   bb  c\n",
+        "expectedOutput": "3\nA   BB  C\nbb\n",
+        "hidden": true
+      },
+      {
+        "name": "同じ長さは先",
+        "input": "cat dog emu\n",
+        "expectedOutput": "3\nCAT DOG EMU\ncat\n",
+        "hidden": true
+      },
+      {
+        "name": "記号",
+        "input": "Hello, world! It's fine.\n",
+        "expectedOutput": "4\nHELLO, WORLD! IT'S FINE.\nHello,\n",
+        "hidden": true
+      },
+      {
+        "name": "1語",
+        "input": "word\n",
+        "expectedOutput": "1\nWORD\nword\n",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "line.Split(' ', StringSplitOptions.RemoveEmptyEntries) で、空白の連続を無視して単語に分けられます。",
+    "ToUpper() で大文字になります。最も長い単語は、LINQ の MaxBy(w => w.Length) で求められます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Program.cs",
+        "code": "class Program\n{\n    static void Main()\n    {\n        string line = Console.ReadLine();\n        string[] words = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);\n        Console.WriteLine(words.Length);\n        Console.WriteLine(line.ToUpper());\n        Console.WriteLine(words.MaxBy(w => w.Length));\n    }\n}\n"
+      }
+    ],
+    "explanation": "`Split(' ', StringSplitOptions.RemoveEmptyEntries)` は、空白が続いたところにできる空文字列を取り除きます。オプションなしだと `\"a  b\"` が `[\"a\", \"\", \"b\"]` になります。\n\n`MaxBy`（.NET 6 以降）は、キーが最大の要素を返します。最大が複数あるときは最初のものです。\n\nほかによく使うメソッド: `Trim`、`Contains`、`StartsWith`、`Replace`、`Substring(開始, 長さ)`、`IndexOf`。`string` は変更できない型なので、どれも新しい文字列を返します。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "Split のオプションと、string のメソッド・MaxBy を思い出す",
+    "basedOnReview": null
+  }
+}

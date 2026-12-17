@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "python-basic-try-except",
+  "language": "python",
+  "title": "try と except で数に変換できない文字列を数える",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "例外処理",
+    "文字列"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "文字列のリスト `tokens` のうち、整数に変換できるものの合計と、変換できなかったものの個数を、タプル `(合計, 個数)` で返す `parse_sum` を書いてください。\n\n整数に変換できるかは、`int()` で変換を試して判断します（`int()` は前後の空白を無視します。`\"4.5\"` は変換できません）。\n\n## 制約\n\n- `tokens` の長さは 0 以上 1000 以下\n\n## 例\n\n```python\nparse_sum([\"1\", \"x\", \"3\", \"4.5\", \" 7 \"])  # => (11, 2)\nparse_sum([])                              # => (0, 0)\n```\n",
+  "files": [
+    {
+      "name": "main.py",
+      "code": "def parse_sum(tokens: list[str]) -> tuple[int, int]:\n    # ここに書く\n    return (0, 0)\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "parse_sum([\"1\", \"x\", \"3\", \"4.5\", \" 7 \"])",
+        "expected": "(11, 2)"
+      },
+      {
+        "name": "例2: 空",
+        "call": "parse_sum([])",
+        "expected": "(0, 0)"
+      },
+      {
+        "name": "負の数と符号",
+        "call": "parse_sum([\"-5\", \"+2\", \"--1\"])",
+        "expected": "(-3, 1)",
+        "hidden": true
+      },
+      {
+        "name": "空文字列",
+        "call": "parse_sum([\"\", \" \", \"10\"])",
+        "expected": "(10, 2)",
+        "hidden": true
+      },
+      {
+        "name": "全部だめ",
+        "call": "parse_sum([\"a\", \"1e3\", \"0x10\"])",
+        "expected": "(0, 3)",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "int(\"x\") のように変換できない文字列を渡すと、ValueError という例外が起きます。",
+    "try: の中で int(t) を試し、except ValueError: で失敗したときの処理（個数を数える）を書きます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.py",
+        "code": "def parse_sum(tokens: list[str]) -> tuple[int, int]:\n    total = 0\n    invalid = 0\n    for t in tokens:\n        try:\n            total += int(t)\n        except ValueError:\n            invalid += 1\n    return (total, invalid)\n"
+      }
+    ],
+    "explanation": "`int()` は変換できない文字列に `ValueError` を投げます。`try` で試し、`except ValueError` で受け止めると、プログラムを止めずに続けられます。\n\n`except:` や `except Exception:` のように何でも受け止めると、書き間違い（`NameError` など）まで隠してしまいます。受け止める例外はできるだけ具体的に書きます。\n\nPython では「先に確かめてから実行する」より「試して失敗したら対処する」書き方がよく使われます（EAFP と呼ばれます）。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "try / except で特定の例外を受け止める書き方を思い出す",
+    "basedOnReview": null
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "cpp-basic-map",
+  "language": "cpp",
+  "title": "map で果物の個数を数える",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "map",
+    "連想配列"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "N 個の果物の名前が与えられます。果物ごとの個数を、名前の辞書順に出力してください。\n\n## 入力\n\n1行目に N、2行目に N 個の名前が空白区切りで与えられます。\n\n## 出力\n\n果物の名前と個数を空白区切りで、名前の辞書順に1行ずつ出力してください。\n\n## 制約\n\n- 1 ≤ N ≤ 1000\n- 名前は英小文字だけの 1 文字以上 10 文字以下\n\n## 例1\n\n入力:\n\n```\n5\nbanana apple banana cherry apple\n```\n\n出力:\n\n```\napple 2\nbanana 2\ncherry 1\n```\n",
+  "files": [
+    {
+      "name": "main.cpp",
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // ここに書く\n    return 0;\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "5\nbanana apple banana cherry apple\n",
+        "expectedOutput": "apple 2\nbanana 2\ncherry 1\n"
+      },
+      {
+        "name": "1種類",
+        "input": "3\nkiwi kiwi kiwi\n",
+        "expectedOutput": "kiwi 3\n",
+        "hidden": true
+      },
+      {
+        "name": "前に含まれる名前",
+        "input": "3\nfig figs fig\n",
+        "expectedOutput": "fig 2\nfigs 1\n",
+        "hidden": true
+      },
+      {
+        "name": "1000個",
+        "input": "1000\napple plum apple lime fig fig apple plum fig kiwi plum pear plum apple fig fig fig fig plum plum apple lime pear pear apple fig plum lime plum kiwi apple apple apple plum pear apple plum kiwi plum kiwi pear plum lime lime fig fig pear plum fig kiwi kiwi kiwi apple apple kiwi lime plum fig plum pear lime lime plum plum kiwi kiwi fig lime plum lime lime lime apple plum plum pear pear kiwi apple kiwi plum plum apple fig lime kiwi kiwi pear kiwi apple lime kiwi pear fig pear pear fig plum pear lime plum plum lime plum lime fig lime kiwi apple fig apple fig kiwi apple pear kiwi pear kiwi fig plum kiwi kiwi fig pear lime pear fig kiwi fig kiwi apple lime apple apple lime apple plum apple kiwi lime fig kiwi pear plum lime apple apple kiwi kiwi lime kiwi kiwi lime pear kiwi lime plum kiwi kiwi kiwi apple kiwi lime apple apple pear kiwi fig pear apple lime kiwi lime fig kiwi lime lime pear kiwi plum plum fig pear apple apple kiwi kiwi kiwi kiwi plum fig pear lime lime plum fig pear kiwi apple plum plum kiwi plum lime kiwi lime kiwi apple pear lime kiwi plum plum fig kiwi pear apple fig pear plum apple kiwi plum fig pear plum lime fig plum fig kiwi lime pear lime plum pear fig pear fig fig lime plum fig pear plum pear apple kiwi kiwi kiwi fig kiwi fig kiwi lime fig fig plum kiwi lime lime plum apple kiwi apple lime fig plum lime kiwi plum apple fig plum plum lime fig fig fig fig fig lime fig lime lime fig apple kiwi fig kiwi lime pear apple lime apple lime plum plum plum pear apple lime kiwi apple apple apple lime apple plum kiwi lime kiwi pear lime lime lime pear pear lime kiwi pear plum kiwi pear pear plum lime apple lime lime lime fig fig plum pear apple fig pear plum kiwi fig kiwi kiwi pear pear kiwi fig kiwi plum plum plum fig pear fig lime apple lime kiwi fig pear fig kiwi fig fig plum apple lime kiwi plum kiwi lime pear apple fig pear lime lime kiwi fig fig pear fig pear plum lime lime plum apple plum apple kiwi kiwi lime plum pear plum plum plum fig fig kiwi fig apple plum fig kiwi fig apple lime plum fig pear lime apple kiwi apple pear plum kiwi apple pear plum fig apple kiwi kiwi apple fig lime kiwi kiwi lime pear plum apple fig apple lime plum apple kiwi lime fig fig kiwi apple kiwi plum fig fig pear apple fig kiwi kiwi kiwi lime fig pear pear fig kiwi plum plum lime plum kiwi plum pear pear fig lime kiwi apple kiwi fig apple fig plum kiwi plum lime plum fig fig fig plum apple pear apple lime pear fig lime pear pear lime fig plum kiwi fig kiwi kiwi plum pear fig fig fig pear kiwi pear plum apple fig pear apple kiwi kiwi lime pear plum lime pear apple pear pear pear kiwi fig fig plum apple lime apple apple plum lime fig fig kiwi lime kiwi plum apple fig apple apple pear pear pear pear fig fig lime pear fig kiwi fig apple apple lime apple pear kiwi lime pear pear fig fig fig apple apple plum pear kiwi pear fig kiwi fig lime kiwi kiwi apple plum apple kiwi lime apple plum pear fig kiwi apple pear apple pear lime kiwi fig lime kiwi kiwi pear apple pear plum kiwi fig pear apple pear plum pear pear pear pear apple fig pear lime fig apple plum apple apple fig kiwi kiwi lime kiwi kiwi apple apple fig apple apple lime kiwi pear pear apple kiwi apple pear kiwi pear kiwi apple fig plum apple lime lime plum pear kiwi plum kiwi plum fig fig apple kiwi kiwi apple lime lime kiwi apple fig pear lime apple fig kiwi fig kiwi apple pear lime pear plum lime apple apple kiwi fig lime plum fig apple pear plum plum kiwi lime apple plum lime pear pear fig pear pear kiwi lime kiwi pear pear lime pear fig apple lime apple plum plum fig fig plum pear pear kiwi plum plum pear apple kiwi apple plum apple lime kiwi pear fig kiwi plum apple apple kiwi lime fig lime kiwi kiwi fig kiwi pear apple kiwi pear plum fig pear lime kiwi lime lime pear apple plum fig pear lime apple kiwi pear lime lime kiwi kiwi plum apple pear kiwi pear pear pear kiwi plum fig plum lime kiwi fig pear apple apple fig apple kiwi apple pear kiwi kiwi kiwi apple kiwi plum plum kiwi kiwi plum apple fig pear fig lime kiwi pear kiwi kiwi fig kiwi plum kiwi lime lime plum fig pear kiwi lime fig apple lime fig fig kiwi fig fig fig plum plum pear fig kiwi fig apple fig fig apple lime plum plum kiwi plum pear kiwi lime fig fig lime fig lime fig plum plum fig apple lime kiwi pear fig kiwi kiwi kiwi apple apple plum pear pear lime fig fig fig fig pear lime fig fig lime pear plum apple fig apple apple fig plum kiwi kiwi fig lime pear lime plum pear fig pear pear lime pear apple pear fig fig pear kiwi kiwi fig apple lime pear pear pear apple pear pear pear kiwi lime plum fig pear kiwi lime kiwi plum plum pear kiwi apple apple apple pear pear fig fig pear plum apple plum kiwi fig kiwi fig lime pear lime plum plum pear fig plum lime pear fig pear apple apple pear plum lime kiwi lime pear kiwi pear fig pear lime apple kiwi fig apple apple apple pear fig plum fig pear lime pear fig kiwi kiwi lime kiwi pear kiwi kiwi fig kiwi plum apple fig plum kiwi\n",
+        "expectedOutput": "apple 153\nfig 184\nkiwi 194\nlime 150\npear 170\nplum 149\n",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "map<string, int> cnt; で、名前から個数を引く表ができます。cnt[name]++; で、まだない名前は 0 から数え始めます。",
+    "map はキーの順に並んでいるので、for (const auto& [name, c] : cnt) で辞書順に取り出せます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.cpp",
+        "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    map<string, int> cnt;\n    for (int i = 0; i < n; i++) {\n        string name;\n        cin >> name;\n        cnt[name]++;\n    }\n    for (const auto& [name, c] : cnt) {\n        cout << name << ' ' << c << '\\n';\n    }\n    return 0;\n}\n"
+      }
+    ],
+    "explanation": "`map` はキーの順に並んだ連想配列です。`cnt[name]` は、キーがなければ値 0 の要素を作ってから返すので、`cnt[name]++` だけで数えられます。\n\n`for (const auto& [name, c] : cnt)` は構造化束縛（C++17）で、キーと値の組をその場で2つの変数に分けています。\n\n順番がいらないなら `unordered_map`（ハッシュ表）のほうが速いですが、並び順は決まりません。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "map での数え上げと、構造化束縛でのループを思い出す",
+    "basedOnReview": null
+  }
+}

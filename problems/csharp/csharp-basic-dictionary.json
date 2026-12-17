@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-basic-dictionary",
+  "language": "csharp",
+  "title": "Dictionary で電話帳を引く",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "Dictionary",
+    "コレクション"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "電話帳に N 件の名前と番号を登録し、Q 個の名前を引いてください。同じ名前が2回以上登録されたときは、後の番号で上書きします。\n\n## 入力\n\n1行目に N が与えられます。続く N 行に、名前と番号が空白区切りで与えられます。次の行に Q が与えられ、続く Q 行に引く名前が1つずつ与えられます。\n\n## 出力\n\nQ 行に、番号を出力してください。登録されていない名前なら `not found` と出力します。\n\n## 制約\n\n- 1 ≤ N, Q ≤ 1000\n- 名前は英字だけ、番号は数字とハイフンだけからなる\n\n## 例1\n\n入力:\n\n```\n2\nann 090-1111\nbob 080-2222\n3\nbob\ncy\nann\n```\n\n出力:\n\n```\n080-2222\nnot found\n090-1111\n```\n",
+  "files": [
+    {
+      "name": "Program.cs",
+      "code": "class Program\n{\n    static void Main()\n    {\n        int n = int.Parse(Console.ReadLine());\n        // ここに書く\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "2\nann 090-1111\nbob 080-2222\n3\nbob\ncy\nann\n",
+        "expectedOutput": "080-2222\nnot found\n090-1111\n"
+      },
+      {
+        "name": "上書き",
+        "input": "2\nann 1\nann 2\n1\nann\n",
+        "expectedOutput": "2\n",
+        "hidden": true
+      },
+      {
+        "name": "大文字と小文字は別",
+        "input": "1\nAnn 1\n2\nann\nAnn\n",
+        "expectedOutput": "not found\n1\n",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "var book = new Dictionary<string, string>(); で、名前から番号を引く表を作ります。book[name] = number; で登録・上書きできます。",
+    "book.TryGetValue(name, out var number) は、見つかれば true を返して number に値を入れます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Program.cs",
+        "code": "class Program\n{\n    static void Main()\n    {\n        int n = int.Parse(Console.ReadLine());\n        var book = new Dictionary<string, string>();\n        for (int i = 0; i < n; i++)\n        {\n            string[] parts = Console.ReadLine().Split(' ');\n            book[parts[0]] = parts[1];\n        }\n\n        int q = int.Parse(Console.ReadLine());\n        for (int i = 0; i < q; i++)\n        {\n            string name = Console.ReadLine();\n            Console.WriteLine(book.TryGetValue(name, out var number) ? number : \"not found\");\n        }\n    }\n}\n"
+      }
+    ],
+    "explanation": "`Dictionary<TKey, TValue>` はキーから値を引く表です。`book[key] = value` は、キーがなければ追加、あれば上書きします（`Add` はキーがすでにあると例外になります）。\n\n`book[key]` で読むと、キーがないとき `KeyNotFoundException` になります。あるかわからないときは `TryGetValue` か `ContainsKey` を使います。`book.GetValueOrDefault(name, \"not found\")` とも書けます。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "Dictionary の登録・上書き・TryGetValue を思い出す",
+    "basedOnReview": null
+  }
+}

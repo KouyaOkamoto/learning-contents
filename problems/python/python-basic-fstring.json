@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "python-basic-fstring",
+  "language": "python",
+  "title": "f文字列で値段の表示を作る",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "f文字列",
+    "文字列"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "商品名 `name`、単価 `price`、個数 `qty` を受け取り、`\"<商品名>: <合計金額>円\"` という文字列を返す `format_price` を書いてください。\n\n合計金額（単価 × 個数）は、3桁ごとにカンマで区切ります。\n\n## 制約\n\n- `name` は 1 文字以上の文字列\n- 0 ≤ `price` ≤ 10^6、1 ≤ `qty` ≤ 1000（どちらも整数）\n\n## 例\n\n```python\nformat_price(\"りんご\", 120, 3)  # => 'りんご: 360円'\nformat_price(\"PC\", 98000, 2)    # => 'PC: 196,000円'\n```\n",
+  "files": [
+    {
+      "name": "main.py",
+      "code": "def format_price(name: str, price: int, qty: int) -> str:\n    # ここに書く\n    return \"\"\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "format_price(\"りんご\", 120, 3)",
+        "expected": "'りんご: 360円'"
+      },
+      {
+        "name": "例2",
+        "call": "format_price(\"PC\", 98000, 2)",
+        "expected": "'PC: 196,000円'"
+      },
+      {
+        "name": "0円",
+        "call": "format_price(\"ガム\", 0, 5)",
+        "expected": "'ガム: 0円'",
+        "hidden": true
+      },
+      {
+        "name": "ちょうど1000",
+        "call": "format_price(\"本\", 1000, 1)",
+        "expected": "'本: 1,000円'",
+        "hidden": true
+      },
+      {
+        "name": "大きい金額",
+        "call": "format_price(\"車\", 1000000, 1000)",
+        "expected": "'車: 1,000,000,000円'",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "文字列の前に f を付けると、{} の中に式を書けます: f\"{name}: {price}円\"",
+    "{} の中で : の後に書式を指定できます。{x:,} と書くと 3 桁ごとにカンマが入ります。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.py",
+        "code": "def format_price(name: str, price: int, qty: int) -> str:\n    return f\"{name}: {price * qty:,}円\"\n"
+      }
+    ],
+    "explanation": "f文字列（`f\"...\"`）では `{}` の中に変数や式をそのまま書けます。`{式:書式}` の形で書式も指定でき、`:,` は3桁区切りです。\n\nほかによく使う書式:\n\n- `{x:.2f}`: 小数点以下2桁\n- `{x:>5}`: 5文字の幅で右寄せ\n- `{x:05d}`: 5桁になるよう 0 で埋める"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "f文字列の埋め込みと書式指定（3桁区切り）を思い出す",
+    "basedOnReview": null
+  }
+}

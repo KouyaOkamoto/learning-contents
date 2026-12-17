@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-basic-tryparse",
+  "language": "csharp",
+  "title": "int.TryParse で数に変換できる値だけを足す",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "例外処理",
+    "TryParse",
+    "文字列"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "空白区切りの値が1行に並んでいます。`int` に変換できる値の合計と、変換できなかった値の個数を出力してください。\n\n`int.Parse` は変換できないと例外を投げます。代わりに `int.TryParse` を使ってください（採点で確かめます）。\n\n## 入力\n\n1行に、値が空白1つ以上で区切られて与えられます。\n\n## 出力\n\n合計と、変換できなかった個数を空白区切りで1行に出力してください。\n\n## 制約\n\n- 値は 1 個以上 100 個以下\n- 合計は `long` に収まる\n- `int` の範囲（約 ±21 億）を超える数は、変換できない値として数える\n\n## 例1\n\n入力:\n\n```\n10 abc -5 3.5 7\n```\n\n出力:\n\n```\n12 2\n```\n",
+  "files": [
+    {
+      "name": "Program.cs",
+      "code": "class Program\n{\n    static void Main()\n    {\n        string[] tokens = Console.ReadLine().Split(' ', StringSplitOptions.RemoveEmptyEntries);\n        // ここに書く\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "10 abc -5 3.5 7\n",
+        "expectedOutput": "12 2\n"
+      },
+      {
+        "name": "全部だめ",
+        "input": "x y z\n",
+        "expectedOutput": "0 3\n",
+        "hidden": true
+      },
+      {
+        "name": "int を超える",
+        "input": "2147483647 2147483648 -2147483648\n",
+        "expectedOutput": "-1 1\n",
+        "hidden": true
+      },
+      {
+        "name": "符号",
+        "input": "+5 -0 --1\n",
+        "expectedOutput": "5 1\n",
+        "hidden": true
+      }
+    ],
+    "rules": [
+      {
+        "pattern": "\\bTryParse\\b",
+        "min": 1,
+        "message": "TryParse を使う"
+      }
+    ]
+  },
+  "hints": [
+    "int.TryParse(文字列, out int value) は、変換できれば true を返して value に結果を入れます。できなければ false を返し、例外は投げません。",
+    "合計は int を超えることがあるので long にします。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Program.cs",
+        "code": "class Program\n{\n    static void Main()\n    {\n        string[] tokens = Console.ReadLine().Split(' ', StringSplitOptions.RemoveEmptyEntries);\n        long sum = 0;\n        int invalid = 0;\n        foreach (var t in tokens)\n        {\n            if (int.TryParse(t, out int value))\n            {\n                sum += value;\n            }\n            else\n            {\n                invalid++;\n            }\n        }\n        Console.WriteLine($\"{sum} {invalid}\");\n    }\n}\n"
+      }
+    ],
+    "explanation": "`int.TryParse` は、変換の成否を `bool` で返し、結果を `out` 引数で返します。例外は処理が重く、例外的な状況のためのものなので、「変換できないことがよくある」入力には `TryParse` を使うのが C# の定番です。\n\n`out int value` のように、`out` 引数の変数はその場で宣言できます。\n\n`int` の範囲を超える数（`2147483648`）も変換に失敗します。`long.TryParse` や `double.TryParse` も同じ形で使えます。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "TryParse と out 引数で、例外を使わずに変換の成否を扱う方法を思い出す",
+    "basedOnReview": null
+  }
+}

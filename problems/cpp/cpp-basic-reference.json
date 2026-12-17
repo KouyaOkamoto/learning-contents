@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "cpp-basic-reference",
+  "language": "cpp",
+  "title": "参照引数で最小値と最大値を返す",
+  "difficulty": 2,
+  "tags": [
+    "基本",
+    "参照",
+    "関数"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "N 個の整数の最小値と最大値を出力してください。\n\n最小値と最大値の2つを呼び出し元に返す関数 `void minMax(const vector<int>& a, int& mn, int& mx)` を作り、それを使ってください（採点で確かめます）。\n\n## 入力\n\n1行目に N、2行目に N 個の整数が空白区切りで与えられます。\n\n## 出力\n\n最小値と最大値を空白区切りで1行に出力してください。\n\n## 制約\n\n- 1 ≤ N ≤ 1000\n- 各整数は -10^9 以上 10^9 以下\n\n## 例1\n\n入力:\n\n```\n5\n3 -1 4 1 5\n```\n\n出力:\n\n```\n-1 5\n```\n",
+  "files": [
+    {
+      "name": "main.cpp",
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// ここに minMax 関数を書く\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (auto& x : a) cin >> x;\n    // ここに書く\n    return 0;\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "5\n3 -1 4 1 5\n",
+        "expectedOutput": "-1 5\n"
+      },
+      {
+        "name": "1個",
+        "input": "1\n7\n",
+        "expectedOutput": "7 7\n",
+        "hidden": true
+      },
+      {
+        "name": "全部負",
+        "input": "3\n-5 -9 -2\n",
+        "expectedOutput": "-9 -2\n",
+        "hidden": true
+      },
+      {
+        "name": "端の値",
+        "input": "2\n1000000000 -1000000000\n",
+        "expectedOutput": "-1000000000 1000000000\n",
+        "hidden": true
+      }
+    ],
+    "rules": [
+      {
+        "pattern": "const\\s+vector\\s*<\\s*int\\s*>\\s*&",
+        "min": 1,
+        "message": "vector を const 参照で受け取る"
+      },
+      {
+        "pattern": "int\\s*&\\s*\\w+",
+        "min": 2,
+        "message": "最小値と最大値を int& で返す"
+      }
+    ]
+  },
+  "hints": [
+    "引数の型に & を付けると参照渡しになり、関数の中で変えた値が呼び出し元の変数に残ります。",
+    "読むだけの vector は const vector<int>& で受け取ると、コピーせずに済み、書き換えもできなくなります。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.cpp",
+        "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nvoid minMax(const vector<int>& a, int& mn, int& mx) {\n    mn = mx = a[0];\n    for (int x : a) {\n        mn = min(mn, x);\n        mx = max(mx, x);\n    }\n}\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (auto& x : a) cin >> x;\n\n    int mn, mx;\n    minMax(a, mn, mx);\n    cout << mn << ' ' << mx << '\\n';\n    return 0;\n}\n"
+      }
+    ],
+    "explanation": "C++ の参照 `int& mn` は、呼び出し元の変数の別名です。C のポインタと違い、`*` や `&` を付けずに普通の変数のように書けます。\n\n`const vector<int>& a` は「コピーしない・書き換えない」受け取り方で、大きな入れ物を関数に渡すときの定番です（`vector<int> a` だと呼ぶたびに全体がコピーされます）。\n\n2つの値を返すなら、`pair<int, int>` を返して `auto [mn, mx] = minMax(a);` と受け取る書き方もあります。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "参照渡しと const 参照の使い分けを思い出す",
+    "basedOnReview": null
+  }
+}

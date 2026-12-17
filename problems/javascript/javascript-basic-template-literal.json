@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "javascript-basic-template-literal",
+  "language": "javascript",
+  "title": "テンプレートリテラルと引数の既定値であいさつ文を作る",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "テンプレートリテラル",
+    "関数"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "名前 `name` とあいさつ `greeting` を受け取り、`\"<あいさつ>、<名前>さん！\"` という文字列を返す `greet` を書いてください。\n\n`greeting` を省略して呼ばれたときは `\"こんにちは\"` を使います。\n\n## 例\n\n```js\ngreet(\"太郎\")              // => \"こんにちは、太郎さん！\"\ngreet(\"花子\", \"おはよう\")  // => \"おはよう、花子さん！\"\n```\n",
+  "files": [
+    {
+      "name": "main.js",
+      "code": "export function greet(name, greeting) {\n  // ここに書く\n  return \"\";\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1: 省略",
+        "call": "greet(\"太郎\")",
+        "expected": "\"こんにちは、太郎さん！\""
+      },
+      {
+        "name": "例2",
+        "call": "greet(\"花子\", \"おはよう\")",
+        "expected": "\"おはよう、花子さん！\""
+      },
+      {
+        "name": "undefined を渡す",
+        "call": "greet(\"Ann\", undefined)",
+        "expected": "\"こんにちは、Annさん！\"",
+        "hidden": true
+      },
+      {
+        "name": "空文字列はそのまま使う",
+        "call": "greet(\"Bob\", \"\")",
+        "expected": "\"、Bobさん！\"",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "バッククォート ` で囲んだ文字列（テンプレートリテラル）の中では、${式} で値を埋め込めます。",
+    "function greet(name, greeting = \"こんにちは\") のように、引数に既定値を書けます。既定値は引数が undefined のときに使われます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.js",
+        "code": "export function greet(name, greeting = \"こんにちは\") {\n  return `${greeting}、${name}さん！`;\n}\n"
+      }
+    ],
+    "explanation": "テンプレートリテラル（`` `...${式}...` ``）を使うと、`+` でつながずに値を埋め込めます。改行もそのまま書けます。\n\n引数の既定値は、引数が省略されたとき、または `undefined` が渡されたときに使われます。`null` や空文字列 `\"\"` のときは使われません。昔の書き方の `greeting = greeting || \"こんにちは\"` だと空文字列も置き換えてしまう点が違います。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "テンプレートリテラルと、引数の既定値の書き方を思い出す",
+    "basedOnReview": null
+  }
+}

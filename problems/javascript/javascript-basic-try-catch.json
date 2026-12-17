@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "javascript-basic-try-catch",
+  "language": "javascript",
+  "title": "try と catch で JSON を安全に読む",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "例外処理",
+    "JSON"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "文字列 `text` を JSON として読み、その値を返す `safeParse` を書いてください。JSON として正しくないときは、例外を外に出さずに `null` を返します。\n\n## 例\n\n```js\nsafeParse('{\"a\": 1}')   // => {\"a\":1}\nsafeParse(\"{a: 1}\")      // => null（キーに \" がない）\nsafeParse(\"[1, 2]\")      // => [1,2]\n```\n",
+  "files": [
+    {
+      "name": "main.js",
+      "code": "export function safeParse(text) {\n  // ここに書く\n  return null;\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "safeParse('{\"a\": 1}')",
+        "expected": "{\"a\":1}"
+      },
+      {
+        "name": "例2: 正しくない",
+        "call": "safeParse(\"{a: 1}\")",
+        "expected": "null"
+      },
+      {
+        "name": "例3: 配列",
+        "call": "safeParse(\"[1, 2]\")",
+        "expected": "[1,2]"
+      },
+      {
+        "name": "空文字列",
+        "call": "safeParse(\"\")",
+        "expected": "null",
+        "hidden": true
+      },
+      {
+        "name": "数",
+        "call": "safeParse(\" 42 \")",
+        "expected": "42",
+        "hidden": true
+      },
+      {
+        "name": "最後のカンマ",
+        "call": "safeParse(\"[1, 2,]\")",
+        "expected": "null",
+        "hidden": true
+      },
+      {
+        "name": "文字列",
+        "call": "safeParse('\"hi\"')",
+        "expected": "\"hi\"",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "JSON.parse(text) は、正しくない JSON を渡すと SyntaxError を投げます。",
+    "try { ... } catch { ... } で例外を受け止めます。catch の後の (e) は、使わないなら省略できます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.js",
+        "code": "export function safeParse(text) {\n  try {\n    return JSON.parse(text);\n  } catch {\n    return null;\n  }\n}\n"
+      }
+    ],
+    "explanation": "`JSON.parse` は正しくない入力に `SyntaxError` を投げます。`try` の中で呼び、`catch` で受け止めて `null` を返します。\n\nJSON は JavaScript のオブジェクトの書き方より厳しく、キーは `\"` で囲む必要があり、最後の要素の後のカンマも許されません。\n\n例外の内容を使うときは `catch (e) { console.error(e.message); }` のように受け取ります。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "try / catch で例外を受け止める書き方と、JSON.parse の決まりを思い出す",
+    "basedOnReview": null
+  }
+}

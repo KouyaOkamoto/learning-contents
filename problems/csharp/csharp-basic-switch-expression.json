@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-basic-switch-expression",
+  "language": "csharp",
+  "title": "switch 式で点数を評価に変える",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "switch式",
+    "パターンマッチング",
+    "条件分岐"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "N 個の点数を、次の規則で評価に変えて出力してください。\n\n| 点数 | 評価 |\n| --- | --- |\n| 90 以上 | A |\n| 80 以上 | B |\n| 70 以上 | C |\n| 60 以上 | D |\n| それ未満 | F |\n\n`if` を並べる代わりに、**switch 式**と関係パターン（`>= 90 => \"A\"`）を使ってみてください（採点で確かめます）。\n\n## 入力\n\n1行目に N、続く N 行に点数が1つずつ与えられます。\n\n## 出力\n\nN 行に、点数と評価を空白区切りで出力してください。\n\n## 制約\n\n- 1 ≤ N ≤ 100\n- 0 ≤ 点数 ≤ 100\n\n## 例1\n\n入力:\n\n```\n3\n95\n80\n42\n```\n\n出力:\n\n```\n95 A\n80 B\n42 F\n```\n",
+  "files": [
+    {
+      "name": "Program.cs",
+      "code": "class Program\n{\n    static void Main()\n    {\n        int n = int.Parse(Console.ReadLine());\n        // ここに書く\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "3\n95\n80\n42\n",
+        "expectedOutput": "95 A\n80 B\n42 F\n"
+      },
+      {
+        "name": "境目",
+        "input": "5\n90\n89\n70\n60\n59\n",
+        "expectedOutput": "90 A\n89 B\n70 C\n60 D\n59 F\n",
+        "hidden": true
+      },
+      {
+        "name": "両端",
+        "input": "2\n100\n0\n",
+        "expectedOutput": "100 A\n0 F\n",
+        "hidden": true
+      }
+    ],
+    "rules": [
+      {
+        "pattern": "\\bswitch\\b",
+        "min": 1,
+        "message": "switch 式を使う"
+      },
+      {
+        "pattern": "\\bif\\b",
+        "max": 0,
+        "message": "if を使わない"
+      }
+    ]
+  },
+  "hints": [
+    "switch 式は 値 switch { パターン => 結果, ... } の形で、値を返す式です。",
+    "score switch { >= 90 => \"A\", >= 80 => \"B\", ..., _ => \"F\" } のように、上から順に最初に当てはまったものが選ばれます。_ はそれ以外すべてです。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Program.cs",
+        "code": "class Program\n{\n    static string Grade(int score) => score switch\n    {\n        >= 90 => \"A\",\n        >= 80 => \"B\",\n        >= 70 => \"C\",\n        >= 60 => \"D\",\n        _ => \"F\",\n    };\n\n    static void Main()\n    {\n        int n = int.Parse(Console.ReadLine());\n        for (int i = 0; i < n; i++)\n        {\n            int score = int.Parse(Console.ReadLine());\n            Console.WriteLine($\"{score} {Grade(score)}\");\n        }\n    }\n}\n"
+      }
+    ],
+    "explanation": "switch 式（C# 8 以降）は、条件に応じた値を返す式です。上から順に調べ、最初に当てはまったパターンの結果になります。`_` は「それ以外」で、ないと当てはまらないときに例外になります。\n\n`>= 90` のような関係パターン（C# 9 以降）や、`>= 80 and < 90` のような組み合わせも書けます。\n\n`static string Grade(int score) => ...;` は式形式のメソッドで、本体が1つの式なら `{ return ...; }` を省略できます。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "switch 式と関係パターン、式形式のメソッドを思い出す",
+    "basedOnReview": null
+  }
+}

@@ -358,6 +358,617 @@
         "グラフ",
         "ダイクストラ法"
       ]
+    },
+    {
+      "id": "python-basic-fstring",
+      "language": "python",
+      "path": "problems/python/python-basic-fstring.json",
+      "title": "f文字列で値段の表示を作る",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "f文字列",
+        "文字列"
+      ]
+    },
+    {
+      "id": "python-basic-slice",
+      "language": "python",
+      "path": "problems/python/python-basic-slice.json",
+      "title": "スライスで文字列を回転させる",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "スライス",
+        "文字列"
+      ]
+    },
+    {
+      "id": "python-basic-list-comprehension",
+      "language": "python",
+      "path": "problems/python/python-basic-list-comprehension.json",
+      "title": "リスト内包表記で奇数の2乗を集める",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "リスト内包表記",
+        "リスト"
+      ]
+    },
+    {
+      "id": "python-basic-dict-count",
+      "language": "python",
+      "path": "problems/python/python-basic-dict-count.json",
+      "title": "辞書で文字の出現回数を数える",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "辞書",
+        "文字列"
+      ]
+    },
+    {
+      "id": "python-basic-set-ops",
+      "language": "python",
+      "path": "problems/python/python-basic-set-ops.json",
+      "title": "集合で2つのリストを比べる",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "集合",
+        "タプル"
+      ]
+    },
+    {
+      "id": "python-basic-enumerate-zip",
+      "language": "python",
+      "path": "problems/python/python-basic-enumerate-zip.json",
+      "title": "enumerate と zip で順位表を作る",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "enumerate",
+        "zip",
+        "ループ"
+      ]
+    },
+    {
+      "id": "python-basic-sorted-key",
+      "language": "python",
+      "path": "problems/python/python-basic-sorted-key.json",
+      "title": "sorted の key で人を並べる",
+      "difficulty": 2,
+      "tags": [
+        "基本",
+        "ソート",
+        "ラムダ式",
+        "タプル"
+      ]
+    },
+    {
+      "id": "python-basic-try-except",
+      "language": "python",
+      "path": "problems/python/python-basic-try-except.json",
+      "title": "try と except で数に変換できない文字列を数える",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "例外処理",
+        "文字列"
+      ]
+    },
+    {
+      "id": "python-basic-class",
+      "language": "python",
+      "path": "problems/python/python-basic-class.json",
+      "title": "長方形のクラスを作る",
+      "difficulty": 2,
+      "tags": [
+        "基本",
+        "クラス",
+        "特殊メソッド"
+      ]
+    },
+    {
+      "id": "python-basic-string-methods",
+      "language": "python",
+      "path": "problems/python/python-basic-string-methods.json",
+      "title": "名前の表記をそろえる（split・join・capitalize）",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "文字列",
+        "リスト"
+      ]
+    },
+    {
+      "id": "javascript-basic-template-literal",
+      "language": "javascript",
+      "path": "problems/javascript/javascript-basic-template-literal.json",
+      "title": "テンプレートリテラルと引数の既定値であいさつ文を作る",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "テンプレートリテラル",
+        "関数"
+      ]
+    },
+    {
+      "id": "javascript-basic-fizzbuzz",
+      "language": "javascript",
+      "path": "problems/javascript/javascript-basic-fizzbuzz.json",
+      "title": "FizzBuzz の配列を作る",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "ループ",
+        "条件分岐",
+        "配列"
+      ]
+    },
+    {
+      "id": "javascript-basic-array-methods",
+      "language": "javascript",
+      "path": "problems/javascript/javascript-basic-array-methods.json",
+      "title": "filter・map・reduce で偶数の2乗の和を求める",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "配列",
+        "高階関数"
+      ]
+    },
+    {
+      "id": "javascript-basic-spread-merge",
+      "language": "javascript",
+      "path": "problems/javascript/javascript-basic-spread-merge.json",
+      "title": "スプレッド構文で設定を上書きする",
+      "difficulty": 2,
+      "tags": [
+        "基本",
+        "スプレッド構文",
+        "オブジェクト"
+      ]
+    },
+    {
+      "id": "javascript-basic-optional-chaining",
+      "language": "javascript",
+      "path": "problems/javascript/javascript-basic-optional-chaining.json",
+      "title": "オプショナルチェーンと ?? で住所の市を取り出す",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "オプショナルチェーン",
+        "オブジェクト"
+      ]
+    },
+    {
+      "id": "javascript-basic-object-entries",
+      "language": "javascript",
+      "path": "problems/javascript/javascript-basic-object-entries.json",
+      "title": "オブジェクトのキーと値を入れ替える",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "オブジェクト",
+        "分割代入"
+      ]
+    },
+    {
+      "id": "javascript-basic-set",
+      "language": "javascript",
+      "path": "problems/javascript/javascript-basic-set.json",
+      "title": "Set で重複を除いて並べる",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "Set",
+        "配列",
+        "ソート"
+      ]
+    },
+    {
+      "id": "javascript-basic-string-regex",
+      "language": "javascript",
+      "path": "problems/javascript/javascript-basic-string-regex.json",
+      "title": "キャメルケースをスネークケースに変える（正規表現）",
+      "difficulty": 2,
+      "tags": [
+        "基本",
+        "文字列",
+        "正規表現"
+      ]
+    },
+    {
+      "id": "javascript-basic-class",
+      "language": "javascript",
+      "path": "problems/javascript/javascript-basic-class.json",
+      "title": "クラスでスタックを作る（getter と private フィールド）",
+      "difficulty": 2,
+      "tags": [
+        "基本",
+        "クラス",
+        "配列"
+      ]
+    },
+    {
+      "id": "javascript-basic-try-catch",
+      "language": "javascript",
+      "path": "problems/javascript/javascript-basic-try-catch.json",
+      "title": "try と catch で JSON を安全に読む",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "例外処理",
+        "JSON"
+      ]
+    },
+    {
+      "id": "c-basic-arithmetic",
+      "language": "c",
+      "path": "problems/c/c-basic-arithmetic.json",
+      "title": "四則演算と printf の書式",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "printf",
+        "整数",
+        "型変換"
+      ]
+    },
+    {
+      "id": "c-basic-leap-year",
+      "language": "c",
+      "path": "problems/c/c-basic-leap-year.json",
+      "title": "うるう年かどうかを判定する",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "条件分岐",
+        "論理演算子"
+      ]
+    },
+    {
+      "id": "c-basic-multiplication-table",
+      "language": "c",
+      "path": "problems/c/c-basic-multiplication-table.json",
+      "title": "かけ算の表を出力する（2重ループ）",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "ループ",
+        "2重ループ"
+      ]
+    },
+    {
+      "id": "c-basic-array-reverse",
+      "language": "c",
+      "path": "problems/c/c-basic-array-reverse.json",
+      "title": "配列に読み込んで逆順に出力する",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "配列",
+        "ループ"
+      ]
+    },
+    {
+      "id": "c-basic-string-upper",
+      "language": "c",
+      "path": "problems/c/c-basic-string-upper.json",
+      "title": "1行の文字列を大文字にし、母音を数える",
+      "difficulty": 2,
+      "tags": [
+        "基本",
+        "文字列",
+        "ctype.h"
+      ]
+    },
+    {
+      "id": "c-basic-function",
+      "language": "c",
+      "path": "problems/c/c-basic-function.json",
+      "title": "べき乗の関数を作って使う",
+      "difficulty": 2,
+      "tags": [
+        "基本",
+        "関数",
+        "long long"
+      ]
+    },
+    {
+      "id": "c-basic-pointer-swap",
+      "language": "c",
+      "path": "problems/c/c-basic-pointer-swap.json",
+      "title": "ポインタで値を入れ替えて3つの数を並べる",
+      "difficulty": 2,
+      "tags": [
+        "基本",
+        "ポインタ",
+        "関数"
+      ]
+    },
+    {
+      "id": "c-basic-struct",
+      "language": "c",
+      "path": "problems/c/c-basic-struct.json",
+      "title": "構造体で生徒の成績をまとめる",
+      "difficulty": 2,
+      "tags": [
+        "基本",
+        "構造体",
+        "配列"
+      ]
+    },
+    {
+      "id": "c-basic-2d-array",
+      "language": "c",
+      "path": "problems/c/c-basic-2d-array.json",
+      "title": "2次元配列で行列を転置する",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "2次元配列",
+        "2重ループ"
+      ]
+    },
+    {
+      "id": "c-basic-malloc",
+      "language": "c",
+      "path": "problems/c/c-basic-malloc.json",
+      "title": "malloc で必要な大きさの配列を確保する",
+      "difficulty": 2,
+      "tags": [
+        "基本",
+        "動的メモリ",
+        "ポインタ",
+        "配列"
+      ]
+    },
+    {
+      "id": "cpp-basic-cin-cout",
+      "language": "cpp",
+      "path": "problems/cpp/cpp-basic-cin-cout.json",
+      "title": "cin と cout で名前と年齢を読んであいさつする",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "入出力",
+        "string"
+      ]
+    },
+    {
+      "id": "cpp-basic-vector",
+      "language": "cpp",
+      "path": "problems/cpp/cpp-basic-vector.json",
+      "title": "vector に読み込んで合計と平均を求める",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "vector",
+        "入出力"
+      ]
+    },
+    {
+      "id": "cpp-basic-string",
+      "language": "cpp",
+      "path": "problems/cpp/cpp-basic-string.json",
+      "title": "string の長さ・反転・検索・部分文字列",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "string",
+        "文字列"
+      ]
+    },
+    {
+      "id": "cpp-basic-range-for",
+      "language": "cpp",
+      "path": "problems/cpp/cpp-basic-range-for.json",
+      "title": "範囲 for 文で長い単語を選ぶ",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "範囲for",
+        "vector",
+        "string"
+      ]
+    },
+    {
+      "id": "cpp-basic-map",
+      "language": "cpp",
+      "path": "problems/cpp/cpp-basic-map.json",
+      "title": "map で果物の個数を数える",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "map",
+        "連想配列"
+      ]
+    },
+    {
+      "id": "cpp-basic-set",
+      "language": "cpp",
+      "path": "problems/cpp/cpp-basic-set.json",
+      "title": "set で重複を除いて並べる",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "set",
+        "集合"
+      ]
+    },
+    {
+      "id": "cpp-basic-reference",
+      "language": "cpp",
+      "path": "problems/cpp/cpp-basic-reference.json",
+      "title": "参照引数で最小値と最大値を返す",
+      "difficulty": 2,
+      "tags": [
+        "基本",
+        "参照",
+        "関数"
+      ]
+    },
+    {
+      "id": "cpp-basic-class",
+      "language": "cpp",
+      "path": "problems/cpp/cpp-basic-class.json",
+      "title": "クラスで長方形を表す",
+      "difficulty": 2,
+      "tags": [
+        "基本",
+        "クラス",
+        "メンバー関数"
+      ]
+    },
+    {
+      "id": "cpp-basic-algorithm",
+      "language": "cpp",
+      "path": "problems/cpp/cpp-basic-algorithm.json",
+      "title": "algorithm の関数で数列を調べる",
+      "difficulty": 2,
+      "tags": [
+        "基本",
+        "algorithm",
+        "vector",
+        "ラムダ式"
+      ]
+    },
+    {
+      "id": "cpp-basic-getline-split",
+      "language": "cpp",
+      "path": "problems/cpp/cpp-basic-getline-split.json",
+      "title": "getline と stringstream でカンマ区切りの行を分ける",
+      "difficulty": 2,
+      "tags": [
+        "基本",
+        "文字列",
+        "stringstream",
+        "入出力"
+      ]
+    },
+    {
+      "id": "csharp-basic-console-interpolation",
+      "language": "csharp",
+      "path": "problems/csharp/csharp-basic-console-interpolation.json",
+      "title": "Console.ReadLine と文字列補間であいさつする",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "入出力",
+        "文字列補間"
+      ]
+    },
+    {
+      "id": "csharp-basic-switch-expression",
+      "language": "csharp",
+      "path": "problems/csharp/csharp-basic-switch-expression.json",
+      "title": "switch 式で点数を評価に変える",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "switch式",
+        "パターンマッチング",
+        "条件分岐"
+      ]
+    },
+    {
+      "id": "csharp-basic-loops",
+      "language": "csharp",
+      "path": "problems/csharp/csharp-basic-loops.json",
+      "title": "for 文でピラミッドを描く",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "ループ",
+        "文字列"
+      ]
+    },
+    {
+      "id": "csharp-basic-array",
+      "language": "csharp",
+      "path": "problems/csharp/csharp-basic-array.json",
+      "title": "配列を右に K 個ずらす",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "配列",
+        "剰余"
+      ]
+    },
+    {
+      "id": "csharp-basic-list",
+      "language": "csharp",
+      "path": "problems/csharp/csharp-basic-list.json",
+      "title": "List<int> を命令で操作する",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "List",
+        "コレクション"
+      ]
+    },
+    {
+      "id": "csharp-basic-string-methods",
+      "language": "csharp",
+      "path": "problems/csharp/csharp-basic-string-methods.json",
+      "title": "文の単語数・大文字・最長の単語を求める",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "文字列",
+        "LINQ"
+      ]
+    },
+    {
+      "id": "csharp-basic-dictionary",
+      "language": "csharp",
+      "path": "problems/csharp/csharp-basic-dictionary.json",
+      "title": "Dictionary で電話帳を引く",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "Dictionary",
+        "コレクション"
+      ]
+    },
+    {
+      "id": "csharp-basic-class-property",
+      "language": "csharp",
+      "path": "problems/csharp/csharp-basic-class-property.json",
+      "title": "クラスとプロパティで口座を作る",
+      "difficulty": 2,
+      "tags": [
+        "基本",
+        "クラス",
+        "プロパティ"
+      ]
+    },
+    {
+      "id": "csharp-basic-linq",
+      "language": "csharp",
+      "path": "problems/csharp/csharp-basic-linq.json",
+      "title": "LINQ で給与の高い人を選んで並べる",
+      "difficulty": 2,
+      "tags": [
+        "基本",
+        "LINQ",
+        "ラムダ式"
+      ]
+    },
+    {
+      "id": "csharp-basic-tryparse",
+      "language": "csharp",
+      "path": "problems/csharp/csharp-basic-tryparse.json",
+      "title": "int.TryParse で数に変換できる値だけを足す",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "例外処理",
+        "TryParse",
+        "文字列"
+      ]
     }
   ],
   "updatedAt": "2026-12-17T18:00:00+09:00"

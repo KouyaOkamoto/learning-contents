@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "javascript-basic-fizzbuzz",
+  "language": "javascript",
+  "title": "FizzBuzz の配列を作る",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "ループ",
+    "条件分岐",
+    "配列"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "1 から `n` までの数について、次の規則で文字列にした配列を返す `fizzBuzz` を書いてください。\n\n- 3 と 5 の両方で割り切れるなら `\"FizzBuzz\"`\n- 3 で割り切れるなら `\"Fizz\"`\n- 5 で割り切れるなら `\"Buzz\"`\n- それ以外は数をそのまま文字列にしたもの\n\n## 制約\n\n- 0 ≤ `n` ≤ 1000\n\n## 例\n\n```js\nfizzBuzz(5)   // => [\"1\",\"2\",\"Fizz\",\"4\",\"Buzz\"]\n```\n",
+  "files": [
+    {
+      "name": "main.js",
+      "code": "export function fizzBuzz(n) {\n  // ここに書く\n  return [];\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "fizzBuzz(5)",
+        "expected": "[\"1\",\"2\",\"Fizz\",\"4\",\"Buzz\"]"
+      },
+      {
+        "name": "0",
+        "call": "fizzBuzz(0)",
+        "expected": "[]",
+        "hidden": true
+      },
+      {
+        "name": "15",
+        "call": "fizzBuzz(15).slice(9)",
+        "expected": "[\"Buzz\",\"11\",\"Fizz\",\"13\",\"14\",\"FizzBuzz\"]",
+        "hidden": true
+      },
+      {
+        "name": "1000 の最後",
+        "call": "fizzBuzz(1000).slice(-3)",
+        "expected": "[\"998\",\"Fizz\",\"Buzz\"]",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "for (let i = 1; i <= n; i++) で 1 から n まで回し、配列に push します。",
+    "両方で割り切れる場合を先に調べます。15 で割り切れるか（i % 15 === 0）を最初に書くと、順番の間違いを防げます。",
+    "数を文字列にするには String(i) を使います。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.js",
+        "code": "export function fizzBuzz(n) {\n  const result = [];\n  for (let i = 1; i <= n; i++) {\n    if (i % 15 === 0) result.push(\"FizzBuzz\");\n    else if (i % 3 === 0) result.push(\"Fizz\");\n    else if (i % 5 === 0) result.push(\"Buzz\");\n    else result.push(String(i));\n  }\n  return result;\n}\n"
+      }
+    ],
+    "explanation": "条件を調べる順番が大事です。`i % 3 === 0` を先に書くと、15 も `\"Fizz\"` になってしまいます。\n\n比較には `===`（型も含めて等しい）を使います。`==` は型を変換してから比べるので、思わぬ結果になることがあります（`\"0\" == 0` は `true`）。\n\n`Array.from({ length: n }, (_, k) => ...)` を使うと、ループを書かずに配列を作ることもできます。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "for ループ・if / else if・剰余を使った基本の分岐を思い出す",
+    "basedOnReview": null
+  }
+}

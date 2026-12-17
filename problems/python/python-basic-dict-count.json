@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "python-basic-dict-count",
+  "language": "python",
+  "title": "辞書で文字の出現回数を数える",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "辞書",
+    "文字列"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "文字列 `s` に出てくる文字ごとの出現回数を、辞書にして返す `count_chars` を書いてください。\n\n- 空白（`\" \"`）は数えません\n- 辞書のキーは、その文字が**最初に出てきた順**に並べます（Python の辞書は入れた順を保ちます）\n\n## 制約\n\n- `s` は長さ 0 以上 1000 以下\n\n## 例\n\n```python\ncount_chars(\"hello\")    # => {'h': 1, 'e': 1, 'l': 2, 'o': 1}\ncount_chars(\"a b a\")    # => {'a': 2, 'b': 1}\n```\n",
+  "files": [
+    {
+      "name": "main.py",
+      "code": "def count_chars(s: str) -> dict[str, int]:\n    # ここに書く\n    return {}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "count_chars(\"hello\")",
+        "expected": "{'h': 1, 'e': 1, 'l': 2, 'o': 1}"
+      },
+      {
+        "name": "例2: 空白",
+        "call": "count_chars(\"a b a\")",
+        "expected": "{'a': 2, 'b': 1}"
+      },
+      {
+        "name": "空",
+        "call": "count_chars(\"\")",
+        "expected": "{}",
+        "hidden": true
+      },
+      {
+        "name": "空白だけ",
+        "call": "count_chars(\"   \")",
+        "expected": "{}",
+        "hidden": true
+      },
+      {
+        "name": "大文字と小文字は別",
+        "call": "count_chars(\"AaA\")",
+        "expected": "{'A': 2, 'a': 1}",
+        "hidden": true
+      },
+      {
+        "name": "日本語",
+        "call": "count_chars(\"すもももももも\")",
+        "expected": "{'す': 1, 'も': 6}",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "空の辞書 counts = {} を用意し、1文字ずつ見ていきます。",
+    "counts.get(c, 0) は、キー c がなければ 0 を返します。counts[c] = counts.get(c, 0) + 1 で数えられます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.py",
+        "code": "def count_chars(s: str) -> dict[str, int]:\n    counts = {}\n    for c in s:\n        if c == \" \":\n            continue\n        counts[c] = counts.get(c, 0) + 1\n    return counts\n"
+      }
+    ],
+    "explanation": "`dict.get(キー, 既定値)` は、キーがないときに既定値を返すので、初めての文字も同じ1行で数えられます。`counts[c] += 1` と書くと、まだないキーで `KeyError` になります。\n\nPython 3.7 以降、辞書は入れた順を保つので、最初に出てきた順に並びます。\n\n標準ライブラリの `collections.Counter` を使うと `dict(Counter(s.replace(\" \", \"\")))` でも同じ結果になります。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "辞書の get と、キーがない場合の扱いを思い出す",
+    "basedOnReview": null
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "c-basic-leap-year",
+  "language": "c",
+  "title": "うるう年かどうかを判定する",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "条件分岐",
+    "論理演算子"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "西暦 Y 年がうるう年かどうかを判定してください。うるう年の規則は次のとおりです。\n\n- 4 で割り切れる年はうるう年\n- ただし、100 で割り切れる年はうるう年ではない\n- ただし、400 で割り切れる年はうるう年\n\n## 入力\n\n1行に Y が与えられます。\n\n## 出力\n\nうるう年なら `Yes`、そうでなければ `No` を出力してください。\n\n## 制約\n\n- 1 ≤ Y ≤ 9999\n\n## 例1\n\n入力:\n\n```\n2024\n```\n\n出力:\n\n```\nYes\n```\n\n## 例2\n\n入力:\n\n```\n1900\n```\n\n出力:\n\n```\nNo\n```\n\n## 例3\n\n入力:\n\n```\n2000\n```\n\n出力:\n\n```\nYes\n```\n",
+  "files": [
+    {
+      "name": "main.c",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int y;\n    scanf(\"%d\", &y);\n    // ここに書く\n    return 0;\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "2024\n",
+        "expectedOutput": "Yes\n"
+      },
+      {
+        "name": "例2",
+        "input": "1900\n",
+        "expectedOutput": "No\n"
+      },
+      {
+        "name": "例3",
+        "input": "2000\n",
+        "expectedOutput": "Yes\n"
+      },
+      {
+        "name": "平年",
+        "input": "2023\n",
+        "expectedOutput": "No\n",
+        "hidden": true
+      },
+      {
+        "name": "2100",
+        "input": "2100\n",
+        "expectedOutput": "No\n",
+        "hidden": true
+      },
+      {
+        "name": "1",
+        "input": "1\n",
+        "expectedOutput": "No\n",
+        "hidden": true
+      },
+      {
+        "name": "400",
+        "input": "400\n",
+        "expectedOutput": "Yes\n",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "「かつ」は &&、「または」は || で書きます。",
+    "うるう年の条件を1つの式にすると、(y % 4 == 0 && y % 100 != 0) || y % 400 == 0 です。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.c",
+        "code": "#include <stdio.h>\n\nint main(void) {\n    int y;\n    scanf(\"%d\", &y);\n    if ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0) {\n        puts(\"Yes\");\n    } else {\n        puts(\"No\");\n    }\n    return 0;\n}\n"
+      }
+    ],
+    "explanation": "規則を「4 で割り切れて 100 で割り切れない」または「400 で割り切れる」の1つの式にまとめます。`&&` は `||` より優先順位が高いですが、かっこを書いたほうが読みやすくなります。\n\n`puts` は文字列を出力して改行します（`printf(\"Yes\\n\")` と同じ）。\n\nif を入れ子にして「400 で割り切れる → 100 で割り切れる → 4 で割り切れる」の順に調べる書き方もできます。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "if / else と論理演算子 && || を使った条件分岐を思い出す",
+    "basedOnReview": null
+  }
+}

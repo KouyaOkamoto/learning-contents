@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "c-basic-struct",
+  "language": "c",
+  "title": "構造体で生徒の成績をまとめる",
+  "difficulty": 2,
+  "tags": [
+    "基本",
+    "構造体",
+    "配列"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "N 人の生徒の名前と点数が与えられます。最高点の生徒の名前と点数、および全員の平均点を出力してください。最高点の生徒が複数いるときは、先に出てきた生徒を答えます。\n\n名前と点数をまとめた構造体 `struct Student` の配列を使ってください。\n\n## 入力\n\n1行目に N が与えられます。続く N 行に、名前と点数が空白区切りで与えられます。\n\n## 出力\n\n1行目に最高点の生徒の名前と点数を空白区切りで、2行目に平均点を小数点以下1桁に四捨五入して出力してください。\n\n## 制約\n\n- 1 ≤ N ≤ 100\n- 名前は英字だけの 1 文字以上 20 文字以下\n- 点数は 0 以上 100 以下の整数\n\n## 例1\n\n入力:\n\n```\n3\nAnn 80\nBob 95\nCy 70\n```\n\n出力:\n\n```\nBob 95\n81.7\n```\n",
+  "files": [
+    {
+      "name": "main.c",
+      "code": "#include <stdio.h>\n\nstruct Student {\n    char name[21];\n    int score;\n};\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    struct Student students[100];\n    // ここに書く\n    return 0;\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "3\nAnn 80\nBob 95\nCy 70\n",
+        "expectedOutput": "Bob 95\n81.7\n"
+      },
+      {
+        "name": "1人",
+        "input": "1\nZoe 0\n",
+        "expectedOutput": "Zoe 0\n0.0\n",
+        "hidden": true
+      },
+      {
+        "name": "同点は先の人",
+        "input": "3\nAmy 90\nBen 90\nCal 10\n",
+        "expectedOutput": "Amy 90\n63.3\n",
+        "hidden": true
+      },
+      {
+        "name": "割り切れる",
+        "input": "2\nA 100\nB 50\n",
+        "expectedOutput": "A 100\n75.0\n",
+        "hidden": true
+      },
+      {
+        "name": "100人",
+        "input": "100\nS0 45\nS1 26\nS2 85\nS3 34\nS4 89\nS5 87\nS6 82\nS7 9\nS8 77\nS9 81\nS10 21\nS11 68\nS12 93\nS13 31\nS14 20\nS15 59\nS16 48\nS17 34\nS18 81\nS19 88\nS20 71\nS21 28\nS22 87\nS23 41\nS24 98\nS25 99\nS26 7\nS27 29\nS28 4\nS29 40\nS30 51\nS31 34\nS32 8\nS33 27\nS34 72\nS35 91\nS36 40\nS37 27\nS38 83\nS39 63\nS40 50\nS41 82\nS42 58\nS43 18\nS44 33\nS45 17\nS46 31\nS47 95\nS48 71\nS49 68\nS50 33\nS51 95\nS52 74\nS53 54\nS54 74\nS55 51\nS56 46\nS57 28\nS58 17\nS59 65\nS60 63\nS61 11\nS62 96\nS63 6\nS64 14\nS65 19\nS66 80\nS67 20\nS68 87\nS69 54\nS70 76\nS71 8\nS72 49\nS73 48\nS74 76\nS75 59\nS76 67\nS77 32\nS78 70\nS79 1\nS80 87\nS81 92\nS82 14\nS83 87\nS84 68\nS85 96\nS86 34\nS87 98\nS88 82\nS89 43\nS90 14\nS91 37\nS92 55\nS93 20\nS94 58\nS95 0\nS96 92\nS97 92\nS98 33\nS99 64\n",
+        "expectedOutput": "S25 99\n53.2\n",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "scanf(\"%20s %d\", students[i].name, &students[i].score) で、構造体のメンバーに読み込めます。name は配列なので & はいりません。",
+    "最高点の生徒の添字 best を覚えておき、students[i].score > students[best].score のときだけ更新します（>= にすると後の人になります）。",
+    "平均は合計を double に変換して N で割り、%.1f で出力します。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.c",
+        "code": "#include <stdio.h>\n\nstruct Student {\n    char name[21];\n    int score;\n};\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    struct Student students[100];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%20s %d\", students[i].name, &students[i].score);\n    }\n\n    int best = 0;\n    int sum = 0;\n    for (int i = 0; i < n; i++) {\n        if (students[i].score > students[best].score) best = i;\n        sum += students[i].score;\n    }\n\n    printf(\"%s %d\\n\", students[best].name, students[best].score);\n    printf(\"%.1f\\n\", (double)sum / n);\n    return 0;\n}\n"
+      }
+    ],
+    "explanation": "`struct` で関係のある値（名前と点数）を1つにまとめると、配列1つで扱えます。メンバーは `students[i].score` のように `.` で取り出します（ポインタからは `p->score`）。\n\n`name` は `char` の配列で、配列の名前はそのまま先頭のアドレスになるので、`scanf` に `&` を付けずに渡します。`%20s` で、配列の大きさ（20 文字＋`'\\0'`）を超えないようにしています。\n\n`typedef struct { ... } Student;` と書くと、`struct` を付けずに `Student` だけで型を書けます。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "構造体の定義・配列・メンバーへのアクセスを思い出す",
+    "basedOnReview": null
+  }
+}

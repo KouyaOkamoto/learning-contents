@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "javascript-basic-class",
+  "language": "javascript",
+  "title": "クラスでスタックを作る（getter と private フィールド）",
+  "difficulty": 2,
+  "tags": [
+    "基本",
+    "クラス",
+    "配列"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "スタック（後に入れたものを先に取り出す入れ物）のクラス `Stack` を作って `export` してください。\n\n| メンバー | 内容 |\n| --- | --- |\n| `push(x)` | `x` を積む |\n| `pop()` | 一番上を取り出して返す。空なら `undefined` |\n| `peek()` | 一番上を取り出さずに返す。空なら `undefined` |\n| `size` | 積んである個数（getter。`s.size` と、かっこなしで読む） |\n\n中身の配列は、クラスの外から触れないように private フィールド（`#items`）にしてください。\n\n## 例\n\n```js\nconst s = new Stack();\ns.push(1);\ns.push(2);\ns.pop();   // => 2\ns.peek();  // => 1\ns.size;    // => 1\n```\n",
+  "files": [
+    {
+      "name": "main.js",
+      "code": "export class Stack {\n  // ここに書く\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "(() => { const s = new Stack(); s.push(1); s.push(2); return [s.pop(), s.peek(), s.size]; })()",
+        "expected": "[2,1,1]"
+      },
+      {
+        "name": "空のとき",
+        "call": "(() => { const s = new Stack(); return [s.pop(), s.peek(), s.size]; })()",
+        "expected": "[null,null,0]"
+      },
+      {
+        "name": "積んだ順と逆に出る",
+        "call": "(() => { const s = new Stack(); for (const x of [\"a\", \"b\", \"c\"]) s.push(x); return [s.pop(), s.pop(), s.pop(), s.size]; })()",
+        "expected": "[\"c\",\"b\",\"a\",0]",
+        "hidden": true
+      },
+      {
+        "name": "中身は外から見えない",
+        "call": "(() => { const s = new Stack(); s.push(1); return Object.keys(s); })()",
+        "expected": "[]",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "class Stack { #items = []; ... } のように、# で始まるフィールドはクラスの中からしか使えません。",
+    "get size() { return this.#items.length; } と書くと、s.size でメソッドが呼ばれます。",
+    "配列の push・pop がそのまま使えます。一番上は this.#items.at(-1) で取り出さずに読めます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.js",
+        "code": "export class Stack {\n  #items = [];\n\n  push(x) {\n    this.#items.push(x);\n  }\n\n  pop() {\n    return this.#items.pop();\n  }\n\n  peek() {\n    return this.#items.at(-1);\n  }\n\n  get size() {\n    return this.#items.length;\n  }\n}\n"
+      }
+    ],
+    "explanation": "`#` で始まる private フィールドは、クラスの外から読み書きできず、`Object.keys` にも出てきません。\n\n`get size()` は getter で、`s.size` のようにプロパティとして読むと関数が呼ばれます。\n\n配列の `pop()` や `at(-1)` は、空の配列では `undefined` を返すので、空の場合の処理を別に書かずに済みます。（採点の表示は `JSON.stringify` なので、配列の中の `undefined` は `null` と表示されます。）"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "class 構文・private フィールド・getter を思い出す",
+    "basedOnReview": null
+  }
+}

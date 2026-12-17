@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "javascript-basic-optional-chaining",
+  "language": "javascript",
+  "title": "オプショナルチェーンと ?? で住所の市を取り出す",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "オプショナルチェーン",
+    "オブジェクト"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "ユーザを表すオブジェクト `user` から、住所の市 `user.address.city` を取り出して返す `cityOf` を書いてください。\n\n`user` が `null`・`undefined` のとき、`address` がないとき、`city` が `null`・`undefined` のときは `\"不明\"` を返します。空文字列 `\"\"` はそのまま返します。\n\n## 例\n\n```js\ncityOf({ name: \"Ann\", address: { city: \"Osaka\" } })  // => \"Osaka\"\ncityOf({ name: \"Bob\" })                               // => \"不明\"\ncityOf(null)                                          // => \"不明\"\n```\n",
+  "files": [
+    {
+      "name": "main.js",
+      "code": "export function cityOf(user) {\n  // ここに書く\n  return \"\";\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "cityOf({ name: \"Ann\", address: { city: \"Osaka\" } })",
+        "expected": "\"Osaka\""
+      },
+      {
+        "name": "例2: 住所なし",
+        "call": "cityOf({ name: \"Bob\" })",
+        "expected": "\"不明\""
+      },
+      {
+        "name": "例3: null",
+        "call": "cityOf(null)",
+        "expected": "\"不明\""
+      },
+      {
+        "name": "undefined",
+        "call": "cityOf(undefined)",
+        "expected": "\"不明\"",
+        "hidden": true
+      },
+      {
+        "name": "city が null",
+        "call": "cityOf({ address: { city: null } })",
+        "expected": "\"不明\"",
+        "hidden": true
+      },
+      {
+        "name": "空文字列はそのまま",
+        "call": "cityOf({ address: { city: \"\" } })",
+        "expected": "\"\"",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "a?.b は、a が null か undefined なら（エラーにせず）undefined になり、そうでなければ a.b になります。",
+    "x ?? y は、x が null か undefined のときだけ y になります。|| と違い、空文字列や 0 はそのまま残します。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.js",
+        "code": "export function cityOf(user) {\n  return user?.address?.city ?? \"不明\";\n}\n"
+      }
+    ],
+    "explanation": "オプショナルチェーン `?.` は、途中が `null` か `undefined` ならそこで止まって `undefined` を返します。`user && user.address && user.address.city` のような長い書き方が不要になります。\n\nNull 合体演算子 `??` は `null` と `undefined` のときだけ右側を使います。`||` は空文字列・`0`・`false` も「偽」として置き換えるので、`\"\"` を残したいこの問題では `??` を使います。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "オプショナルチェーン ?. と Null 合体演算子 ?? を思い出す",
+    "basedOnReview": null
+  }
+}

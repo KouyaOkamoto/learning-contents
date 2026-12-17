@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-basic-console-interpolation",
+  "language": "csharp",
+  "title": "Console.ReadLine と文字列補間であいさつする",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "入出力",
+    "文字列補間"
+  ],
+  "estimatedMinutes": 5,
+  "statement": "名前と年齢を読み、`<名前>さんは来年<年齢 + 1>歳です` と出力してください。\n\n## 入力\n\n1行目に名前（空白を含むこともある）、2行目に年齢が与えられます。\n\n## 出力\n\n1行で出力してください。\n\n## 制約\n\n- 0 ≤ 年齢 ≤ 150\n\n## 例1\n\n入力:\n\n```\n山田 太郎\n20\n```\n\n出力:\n\n```\n山田 太郎さんは来年21歳です\n```\n",
+  "files": [
+    {
+      "name": "Program.cs",
+      "code": "class Program\n{\n    static void Main()\n    {\n        string name = Console.ReadLine();\n        // ここに書く\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "山田 太郎\n20\n",
+        "expectedOutput": "山田 太郎さんは来年21歳です\n"
+      },
+      {
+        "name": "0歳",
+        "input": "Ann\n0\n",
+        "expectedOutput": "Annさんは来年1歳です\n",
+        "hidden": true
+      },
+      {
+        "name": "150歳",
+        "input": "Old Man\n150\n",
+        "expectedOutput": "Old Manさんは来年151歳です\n",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "Console.ReadLine() は1行を文字列で返します。数にするには int.Parse(…) を使います。",
+    "文字列の前に $ を付けると、{} の中に式を書けます: $\"{name}さんは来年{age + 1}歳です\""
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Program.cs",
+        "code": "class Program\n{\n    static void Main()\n    {\n        string name = Console.ReadLine();\n        int age = int.Parse(Console.ReadLine());\n        Console.WriteLine($\"{name}さんは来年{age + 1}歳です\");\n    }\n}\n"
+      }
+    ],
+    "explanation": "`Console.ReadLine()` は1行を `string` で返します。数として使うには `int.Parse` で変換します。\n\n`$\"...\"` は文字列補間で、`{}` の中に変数や式を書けます。`{price:N0}`（3桁区切り）や `{x:F2}`（小数点以下2桁）のように書式も指定できます。\n\nこの道場の C# は、`using System;` などのよく使う名前空間が最初から読み込まれています（ImplicitUsings）。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "Console.ReadLine・int.Parse・文字列補間を思い出す",
+    "basedOnReview": null
+  }
+}

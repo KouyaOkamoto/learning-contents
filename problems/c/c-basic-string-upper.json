@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "c-basic-string-upper",
+  "language": "c",
+  "title": "1行の文字列を大文字にし、母音を数える",
+  "difficulty": 2,
+  "tags": [
+    "基本",
+    "文字列",
+    "ctype.h"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "空白を含む1行の英文が与えられます。英小文字を大文字に変えた文字列と、母音（a, e, i, o, u。大文字も含む）の個数を出力してください。\n\n## 入力\n\n1行に英文 S が与えられます。S には英字・数字・空白・記号が含まれます。\n\n## 出力\n\n1行目に大文字にした S を、2行目に母音の個数を出力してください。\n\n## 制約\n\n- S の長さは 1 以上 100 以下\n\n## 例1\n\n入力:\n\n```\nHello, World!\n```\n\n出力:\n\n```\nHELLO, WORLD!\n3\n```\n",
+  "files": [
+    {
+      "name": "main.c",
+      "code": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    char s[128];\n    fgets(s, sizeof s, stdin);\n    // ここに書く\n    return 0;\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "Hello, World!\n",
+        "expectedOutput": "HELLO, WORLD!\n3\n"
+      },
+      {
+        "name": "空白が続く",
+        "input": "a  b   c\n",
+        "expectedOutput": "A  B   C\n1\n",
+        "hidden": true
+      },
+      {
+        "name": "母音なし",
+        "input": "xyz 123\n",
+        "expectedOutput": "XYZ 123\n0\n",
+        "hidden": true
+      },
+      {
+        "name": "大文字の母音",
+        "input": "AEIOU aeiou\n",
+        "expectedOutput": "AEIOU AEIOU\n10\n",
+        "hidden": true
+      },
+      {
+        "name": "記号",
+        "input": "C is fun; isn't it?\n",
+        "expectedOutput": "C IS FUN; ISN'T IT?\n4\n",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "fgets は改行まで（改行も含めて）読み込みます。空白で止まる scanf(\"%s\") と違い、1行まるごと読めます。",
+    "ctype.h の toupper(c) は小文字を大文字にし、それ以外はそのまま返します。",
+    "文字列の終わりは '\\0' です。for (int i = 0; s[i] != '\\0'; i++) で1文字ずつ見られます。最後の改行 '\\n' は出力に使えます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.c",
+        "code": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    char s[128];\n    fgets(s, sizeof s, stdin);\n    s[strcspn(s, \"\\n\")] = '\\0'; // 末尾の改行を取る\n\n    int vowels = 0;\n    for (int i = 0; s[i] != '\\0'; i++) {\n        if (strchr(\"aeiouAEIOU\", s[i]) != NULL) vowels++;\n        s[i] = (char)toupper((unsigned char)s[i]);\n    }\n    printf(\"%s\\n%d\\n\", s, vowels);\n    return 0;\n}\n"
+      }
+    ],
+    "explanation": "C の文字列は `char` の配列で、終わりに `'\\0'` が入っています。`fgets` は改行まで読み、改行も文字列に含めるので、`strcspn(s, \"\\n\")`（改行の位置）に `'\\0'` を入れて取り除いています。\n\n`strchr(\"aeiouAEIOU\", c)` は、c が母音の文字列の中にあればその場所、なければ `NULL` を返します。\n\n`toupper` などの `ctype.h` の関数は、負の値を渡すと動きが決まっていないので、`(unsigned char)` に変換してから渡すのが安全です。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "fgets で1行読む方法、'\\0' で終わる文字列の扱い、ctype.h の関数を思い出す",
+    "basedOnReview": null
+  }
+}

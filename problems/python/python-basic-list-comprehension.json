@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "python-basic-list-comprehension",
+  "language": "python",
+  "title": "リスト内包表記で奇数の2乗を集める",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "リスト内包表記",
+    "リスト"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "整数のリスト `nums` から奇数だけを取り出し、それぞれを2乗したリストを返す `squares_of_odds` を書いてください。順番は元のリストの順です。\n\n`for` 文と `append` ではなく、**リスト内包表記**を使って1行で書いてみてください。\n\n## 制約\n\n- `nums` の長さは 0 以上 1000 以下\n- 各要素は -1000 以上 1000 以下（負の奇数も奇数です）\n\n## 例\n\n```python\nsquares_of_odds([1, 2, 3, 4, 5])  # => [1, 9, 25]\nsquares_of_odds([-3, -2])         # => [9]\n```\n",
+  "files": [
+    {
+      "name": "main.py",
+      "code": "def squares_of_odds(nums: list[int]) -> list[int]:\n    # ここに書く\n    return []\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "squares_of_odds([1, 2, 3, 4, 5])",
+        "expected": "[1, 9, 25]"
+      },
+      {
+        "name": "例2: 負の数",
+        "call": "squares_of_odds([-3, -2])",
+        "expected": "[9]"
+      },
+      {
+        "name": "空",
+        "call": "squares_of_odds([])",
+        "expected": "[]",
+        "hidden": true
+      },
+      {
+        "name": "偶数だけ",
+        "call": "squares_of_odds([2, 4, 0])",
+        "expected": "[]",
+        "hidden": true
+      },
+      {
+        "name": "順番を保つ",
+        "call": "squares_of_odds([7, 1, -1, 3])",
+        "expected": "[49, 1, 1, 9]",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "[式 for x in リスト if 条件] の形で、条件を満たす要素だけを式で変換したリストが作れます。",
+    "奇数かどうかは x % 2 == 1 で調べられます。Python の % は負の数でも 0 か 1 を返すので、-3 % 2 は 1 です。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.py",
+        "code": "def squares_of_odds(nums: list[int]) -> list[int]:\n    return [x * x for x in nums if x % 2 == 1]\n"
+      }
+    ],
+    "explanation": "`[式 for 変数 in 元 if 条件]` がリスト内包表記です。`for` 文で空のリストに `append` していく処理を1行で書けます。\n\nPython の `%` は、割る数が正なら結果も 0 以上になります（`-3 % 2 == 1`）。C や Java では `-3 % 2` が `-1` になるので、`x % 2 != 0` と書くほうがどの言語でも安全です。\n\n`{}` で囲めば集合や辞書の内包表記、`()` で囲めばジェネレータ式になります。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "リスト内包表記で、絞り込みと変換を1行で書けるようにする",
+    "basedOnReview": null
+  }
+}

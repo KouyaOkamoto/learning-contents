@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "javascript-basic-spread-merge",
+  "language": "javascript",
+  "title": "スプレッド構文で設定を上書きする",
+  "difficulty": 2,
+  "tags": [
+    "基本",
+    "スプレッド構文",
+    "オブジェクト"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "既定の設定 `defaults` と、ユーザが変えた設定 `overrides`（どちらもオブジェクト）を受け取り、`defaults` を `overrides` で上書きした**新しい**オブジェクトを返す `mergeSettings` を書いてください。\n\n- 引数のオブジェクトは書き換えません\n- `overrides` の値が `undefined` のキーは、上書きしません\n\n## 例\n\n```js\nmergeSettings({ theme: \"light\", size: 12 }, { size: 14 })\n// => {\"theme\":\"light\",\"size\":14}\nmergeSettings({ theme: \"light\" }, { theme: undefined, lang: \"ja\" })\n// => {\"theme\":\"light\",\"lang\":\"ja\"}\n```\n",
+  "files": [
+    {
+      "name": "main.js",
+      "code": "export function mergeSettings(defaults, overrides) {\n  // ここに書く\n  return {};\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "mergeSettings({ theme: \"light\", size: 12 }, { size: 14 })",
+        "expected": "{\"theme\":\"light\",\"size\":14}"
+      },
+      {
+        "name": "例2: undefined",
+        "call": "mergeSettings({ theme: \"light\" }, { theme: undefined, lang: \"ja\" })",
+        "expected": "{\"theme\":\"light\",\"lang\":\"ja\"}"
+      },
+      {
+        "name": "上書きなし",
+        "call": "mergeSettings({ a: 1 }, {})",
+        "expected": "{\"a\":1}",
+        "hidden": true
+      },
+      {
+        "name": "null と false は上書きする",
+        "call": "mergeSettings({ a: 1, b: true }, { a: null, b: false })",
+        "expected": "{\"a\":null,\"b\":false}",
+        "hidden": true
+      },
+      {
+        "name": "元を変えない",
+        "call": "(() => { const d = { a: 1 }; mergeSettings(d, { a: 2 }); return d; })()",
+        "expected": "{\"a\":1}",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "{ ...a, ...b } と書くと、a の中身をコピーしてから b の中身で上書きした新しいオブジェクトになります。",
+    "undefined の値を除くには、Object.entries(overrides).filter(([k, v]) => v !== undefined) で絞り込み、Object.fromEntries でオブジェクトに戻します。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.js",
+        "code": "export function mergeSettings(defaults, overrides) {\n  const defined = Object.fromEntries(\n    Object.entries(overrides).filter(([, value]) => value !== undefined),\n  );\n  return { ...defaults, ...defined };\n}\n"
+      }
+    ],
+    "explanation": "スプレッド構文 `{ ...a, ...b }` は、後に書いたほうのキーが勝つ浅いコピーを作ります。引数を書き換えないので安全です。\n\nただし `{ ...a, ...b }` だけだと、`b` の `undefined` の値でも上書きしてしまいます。そこで `Object.entries`（キーと値の組の配列）で `undefined` を除き、`Object.fromEntries` でオブジェクトに戻しています。\n\n`[, value]` は分割代入で、配列の1つ目（キー）を飛ばして2つ目だけを受け取る書き方です。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "スプレッド構文と Object.entries / Object.fromEntries でオブジェクトを扱えるようにする",
+    "basedOnReview": null
+  }
+}

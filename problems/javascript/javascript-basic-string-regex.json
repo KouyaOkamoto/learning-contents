@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "javascript-basic-string-regex",
+  "language": "javascript",
+  "title": "キャメルケースをスネークケースに変える（正規表現）",
+  "difficulty": 2,
+  "tags": [
+    "基本",
+    "文字列",
+    "正規表現"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "キャメルケースの名前（`helloWorld`）を、スネークケース（`hello_world`）に変えて返す `toSnakeCase` を書いてください。大文字の前に `_` を入れ、その大文字を小文字にします。\n\n## 制約\n\n- `name` は英字と数字だけからなり、先頭は小文字（または空文字列）\n\n## 例\n\n```js\ntoSnakeCase(\"helloWorld\")      // => \"hello_world\"\ntoSnakeCase(\"getHTTPResponse\") // => \"get_h_t_t_p_response\"\n```\n",
+  "files": [
+    {
+      "name": "main.js",
+      "code": "export function toSnakeCase(name) {\n  // ここに書く\n  return name;\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "toSnakeCase(\"helloWorld\")",
+        "expected": "\"hello_world\""
+      },
+      {
+        "name": "例2: 大文字が続く",
+        "call": "toSnakeCase(\"getHTTPResponse\")",
+        "expected": "\"get_h_t_t_p_response\""
+      },
+      {
+        "name": "空",
+        "call": "toSnakeCase(\"\")",
+        "expected": "\"\"",
+        "hidden": true
+      },
+      {
+        "name": "小文字だけ",
+        "call": "toSnakeCase(\"name\")",
+        "expected": "\"name\"",
+        "hidden": true
+      },
+      {
+        "name": "数字",
+        "call": "toSnakeCase(\"version2Name\")",
+        "expected": "\"version2_name\"",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "文字列の replace に、g フラグを付けた正規表現 /[A-Z]/g を渡すと、すべての大文字が置き換えの対象になります。",
+    "replace の第2引数に関数を渡すと、見つかった文字を受け取って置き換え後の文字列を返せます: (c) => \"_\" + c.toLowerCase()"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.js",
+        "code": "export function toSnakeCase(name) {\n  return name.replace(/[A-Z]/g, (c) => \"_\" + c.toLowerCase());\n}\n"
+      }
+    ],
+    "explanation": "`replace(/[A-Z]/g, 関数)` は、大文字が見つかるたびに関数を呼び、その戻り値で置き換えます。`g`（global）フラグがないと、最初の1つしか置き換えません。\n\n同じことは `replaceAll(/[A-Z]/g, ...)` でも書けます（`replaceAll` に正規表現を渡すときは `g` が必須）。\n\n逆に、スネークケースをキャメルケースにするなら `name.replace(/_([a-z])/g, (_, c) => c.toUpperCase())` のように、かっこで囲んだ部分を引数で受け取ります。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "正規表現を使った replace と、置き換えに関数を渡す書き方を思い出す",
+    "basedOnReview": null
+  }
+}

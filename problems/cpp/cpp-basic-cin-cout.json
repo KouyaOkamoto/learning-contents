@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "cpp-basic-cin-cout",
+  "language": "cpp",
+  "title": "cin と cout で名前と年齢を読んであいさつする",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "入出力",
+    "string"
+  ],
+  "estimatedMinutes": 5,
+  "statement": "名前と年齢を読み、`Hello, <名前>! Next year you will be <年齢 + 1>.` と出力してください。\n\n## 入力\n\n1行に名前（英字だけ、空白なし）と年齢が空白区切りで与えられます。\n\n## 出力\n\nあいさつを1行で出力してください。\n\n## 制約\n\n- 名前は 1 文字以上 20 文字以下\n- 0 ≤ 年齢 ≤ 150\n\n## 例1\n\n入力:\n\n```\nAlice 20\n```\n\n出力:\n\n```\nHello, Alice! Next year you will be 21.\n```\n",
+  "files": [
+    {
+      "name": "main.cpp",
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    // ここに書く\n    return 0;\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "Alice 20\n",
+        "expectedOutput": "Hello, Alice! Next year you will be 21.\n"
+      },
+      {
+        "name": "0歳",
+        "input": "Bo 0\n",
+        "expectedOutput": "Hello, Bo! Next year you will be 1.\n",
+        "hidden": true
+      },
+      {
+        "name": "長い名前",
+        "input": "Maximilianus 150\n",
+        "expectedOutput": "Hello, Maximilianus! Next year you will be 151.\n",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "string name; int age; cin >> name >> age; で、空白で区切られた値を順に読めます。",
+    "cout << \"Hello, \" << name << ... << '\\n'; のように << でつないで出力します。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.cpp",
+        "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string name;\n    int age;\n    cin >> name >> age;\n    cout << \"Hello, \" << name << \"! Next year you will be \" << age + 1 << \".\\n\";\n    return 0;\n}\n"
+      }
+    ],
+    "explanation": "`cin >> 変数` は、変数の型に合わせて空白区切りの値を読みます。`string` は C の `char` 配列と違い、長さを気にせず使えます。\n\n`cout << ...` は左から順に出力します。式 `age + 1` もそのまま書けます。改行は `'\\n'` か `endl` です（`endl` は出力をはき出すぶん遅くなります）。\n\n`#include <bits/stdc++.h>` は標準ライブラリをまとめて読み込む GCC の書き方で、練習ではよく使われます。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "cin・cout と string を使った基本の入出力を思い出す",
+    "basedOnReview": null
+  }
+}

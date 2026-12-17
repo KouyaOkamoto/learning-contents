@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "cpp-basic-getline-split",
+  "language": "cpp",
+  "title": "getline と stringstream でカンマ区切りの行を分ける",
+  "difficulty": 2,
+  "tags": [
+    "基本",
+    "文字列",
+    "stringstream",
+    "入出力"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "「名前,年齢,都市」のカンマ区切りの行が N 行与えられます。各行を `<都市>: <名前> (<年齢>)` の形にして出力してください。\n\n## 入力\n\n1行目に N が与えられます。続く N 行に、名前・年齢・都市がカンマ区切りで与えられます。名前と都市には空白が含まれることがあります。\n\n## 出力\n\nN 行に、変換した文字列を出力してください。\n\n## 制約\n\n- 1 ≤ N ≤ 100\n- 各項目はカンマを含まない 1 文字以上 30 文字以下の文字列\n\n## 例1\n\n入力:\n\n```\n2\nAnn Lee,30,New York\nBob,25,Tokyo\n```\n\n出力:\n\n```\nNew York: Ann Lee (30)\nTokyo: Bob (25)\n```\n",
+  "files": [
+    {
+      "name": "main.cpp",
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    cin.ignore(); // 1行目の改行を読み飛ばす\n    // ここに書く\n    return 0;\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "2\nAnn Lee,30,New York\nBob,25,Tokyo\n",
+        "expectedOutput": "New York: Ann Lee (30)\nTokyo: Bob (25)\n"
+      },
+      {
+        "name": "1行",
+        "input": "1\nX,1,Y\n",
+        "expectedOutput": "Y: X (1)\n",
+        "hidden": true
+      },
+      {
+        "name": "空白の多い名前",
+        "input": "2\nMary Ann Smith,41,San Francisco\nLi,9,Rio de Janeiro\n",
+        "expectedOutput": "San Francisco: Mary Ann Smith (41)\nRio de Janeiro: Li (9)\n",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "getline(cin, line) で、空白を含む1行をまるごと読めます。cin >> n の後には改行が残っているので、cin.ignore() で読み飛ばしておきます。",
+    "stringstream ss(line); を作り、getline(ss, name, ',') のように第3引数に区切り文字を渡すと、カンマまでを読めます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.cpp",
+        "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    cin.ignore(); // 1行目の改行を読み飛ばす\n    for (int i = 0; i < n; i++) {\n        string line;\n        getline(cin, line);\n        stringstream ss(line);\n        string name, age, city;\n        getline(ss, name, ',');\n        getline(ss, age, ',');\n        getline(ss, city);\n        cout << city << \": \" << name << \" (\" << age << \")\\n\";\n    }\n    return 0;\n}\n"
+      }
+    ],
+    "explanation": "`cin >> x` は空白で区切って読み、`getline(cin, line)` は改行まで1行を読みます。混ぜて使うと、`cin >> n` が残した改行を `getline` が空行として読んでしまうので、`cin.ignore()` で読み飛ばします。\n\n`stringstream` は文字列を入力のように扱えるクラスです。`getline(ss, item, ',')` で、区切り文字までを1つずつ取り出せます。\n\n年齢を数として使うなら `stoi(age)` で `int` に変換します。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "getline・cin.ignore・stringstream で1行を区切って読む方法を思い出す",
+    "basedOnReview": null
+  }
+}

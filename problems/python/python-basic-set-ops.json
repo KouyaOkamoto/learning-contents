@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "python-basic-set-ops",
+  "language": "python",
+  "title": "集合で2つのリストを比べる",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "集合",
+    "タプル"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "整数のリスト `a` と `b` を比べ、次の3つのリストをタプルにして返す `compare` を書いてください。どのリストも小さい順に並べ、重複は除きます。\n\n1. 両方に含まれる数\n2. `a` だけに含まれる数\n3. `b` だけに含まれる数\n\n## 制約\n\n- `a`、`b` の長さは 0 以上 1000 以下\n- 同じ数が何度出てくることもある\n\n## 例\n\n```python\ncompare([1, 2, 3, 4], [3, 4, 5])  # => ([3, 4], [1, 2], [5])\ncompare([1, 1], [1])               # => ([1], [], [])\n```\n",
+  "files": [
+    {
+      "name": "main.py",
+      "code": "def compare(a: list[int], b: list[int]) -> tuple[list[int], list[int], list[int]]:\n    # ここに書く\n    return ([], [], [])\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "compare([1, 2, 3, 4], [3, 4, 5])",
+        "expected": "([3, 4], [1, 2], [5])"
+      },
+      {
+        "name": "例2: 重複",
+        "call": "compare([1, 1], [1])",
+        "expected": "([1], [], [])"
+      },
+      {
+        "name": "両方空",
+        "call": "compare([], [])",
+        "expected": "([], [], [])",
+        "hidden": true
+      },
+      {
+        "name": "共通なし",
+        "call": "compare([5, 3], [4, 2])",
+        "expected": "([], [3, 5], [2, 4])",
+        "hidden": true
+      },
+      {
+        "name": "負の数と並び",
+        "call": "compare([3, -1, 2, 2], [2, 9, -1, -7])",
+        "expected": "([-1, 2], [3], [-7, 9])",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "set(a) でリストを集合にすると、重複が消えます。",
+    "集合どうしは & で共通部分、- で差、| で和集合が求められます。sorted(集合) で小さい順のリストになります。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.py",
+        "code": "def compare(a: list[int], b: list[int]) -> tuple[list[int], list[int], list[int]]:\n    sa, sb = set(a), set(b)\n    return (sorted(sa & sb), sorted(sa - sb), sorted(sb - sa))\n"
+      }
+    ],
+    "explanation": "リストを `set` にすると重複が消え、集合の演算が使えます。\n\n- `sa & sb`: 両方にある（共通部分）\n- `sa - sb`: `sa` にだけある（差）\n- `sa | sb`: どちらかにある（和）\n- `sa ^ sb`: 片方にだけある（対称差）\n\n集合には順番がないので、`sorted` で小さい順のリストに戻しています。要素が含まれるかの判定（`x in sa`）がリストより速いのも集合の利点です。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "集合の作り方と、共通部分・差の演算を思い出す",
+    "basedOnReview": null
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "python-basic-class",
+  "language": "python",
+  "title": "長方形のクラスを作る",
+  "difficulty": 2,
+  "tags": [
+    "基本",
+    "クラス",
+    "特殊メソッド"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "幅 `width` と高さ `height` を持つ長方形のクラス `Rectangle` を作ってください。次のメソッドを持たせます。\n\n| メソッド | 返す値 |\n| --- | --- |\n| `area()` | 面積 |\n| `perimeter()` | 周の長さ |\n| `is_square()` | 正方形なら `True` |\n| `scaled(k)` | 幅と高さを `k` 倍した**新しい** `Rectangle` |\n| `__repr__()` | `\"Rectangle(幅, 高さ)\"` という文字列 |\n\n## 制約\n\n- 幅・高さ・`k` は 1 以上 1000 以下の整数\n\n## 例\n\n```python\nRectangle(3, 4).area()       # => 12\nRectangle(3, 4).perimeter()  # => 14\nRectangle(2, 5).scaled(2)    # => Rectangle(4, 10)\n```\n",
+  "files": [
+    {
+      "name": "main.py",
+      "code": "class Rectangle:\n    def __init__(self, width: int, height: int):\n        # ここに書く\n        pass\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "面積",
+        "call": "Rectangle(3, 4).area()",
+        "expected": "12"
+      },
+      {
+        "name": "周の長さ",
+        "call": "Rectangle(3, 4).perimeter()",
+        "expected": "14"
+      },
+      {
+        "name": "表示",
+        "call": "Rectangle(3, 4)",
+        "expected": "Rectangle(3, 4)"
+      },
+      {
+        "name": "拡大",
+        "call": "Rectangle(2, 5).scaled(2)",
+        "expected": "Rectangle(4, 10)"
+      },
+      {
+        "name": "正方形",
+        "call": "Rectangle(7, 7).is_square()",
+        "expected": "True",
+        "hidden": true
+      },
+      {
+        "name": "正方形でない",
+        "call": "Rectangle(7, 8).is_square()",
+        "expected": "False",
+        "hidden": true
+      },
+      {
+        "name": "拡大しても元は変わらない",
+        "call": "(lambda r: (r.scaled(3), r)[1])(Rectangle(1, 2))",
+        "expected": "Rectangle(1, 2)",
+        "hidden": true
+      },
+      {
+        "name": "リストの中の表示",
+        "call": "[Rectangle(1, 1), Rectangle(2, 3)]",
+        "expected": "[Rectangle(1, 1), Rectangle(2, 3)]",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "__init__ で self.width = width のように、引数をインスタンスの属性にしまいます。メソッドの最初の引数は self です。",
+    "scaled は self を書き換えず、return Rectangle(self.width * k, self.height * k) のように新しいインスタンスを作って返します。",
+    "__repr__ はインスタンスを表示するときの文字列を返す特殊メソッドです。f\"Rectangle({self.width}, {self.height})\" を返します。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.py",
+        "code": "class Rectangle:\n    def __init__(self, width: int, height: int):\n        self.width = width\n        self.height = height\n\n    def area(self) -> int:\n        return self.width * self.height\n\n    def perimeter(self) -> int:\n        return 2 * (self.width + self.height)\n\n    def is_square(self) -> bool:\n        return self.width == self.height\n\n    def scaled(self, k: int) -> \"Rectangle\":\n        return Rectangle(self.width * k, self.height * k)\n\n    def __repr__(self) -> str:\n        return f\"Rectangle({self.width}, {self.height})\"\n"
+      }
+    ],
+    "explanation": "`__init__` で受け取った値を `self.属性` にしまい、ほかのメソッドから `self` 経由で使います。\n\n`__repr__` は `repr()` や対話モード、リストの表示で使われる文字列を返す特殊メソッドです。定義しないと `<__main__.Rectangle object at 0x...>` のような表示になります。\n\n標準ライブラリの `dataclasses` を使うと、`__init__` と `__repr__` を自動で作れます。\n\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Rectangle:\n    width: int\n    height: int\n```\n"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "クラスの定義、self と属性、__repr__ の書き方を思い出す",
+    "basedOnReview": null
+  }
+}

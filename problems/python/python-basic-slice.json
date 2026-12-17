@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "python-basic-slice",
+  "language": "python",
+  "title": "スライスで文字列を回転させる",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "スライス",
+    "文字列"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "文字列 `s` を左に `k` 文字回転させた文字列を返す `rotate` を書いてください。左に1文字回転させると、先頭の文字が末尾に移ります。\n\n`k` が文字列の長さ以上のときは、長さで割った余りの分だけ回転させます。\n\n## 制約\n\n- `s` は長さ 0 以上 100 以下の文字列\n- 0 ≤ `k` ≤ 10^9\n\n## 例\n\n```python\nrotate(\"abcdef\", 2)  # => 'cdefab'\nrotate(\"abc\", 4)     # => 'bca'\nrotate(\"\", 3)        # => ''\n```\n",
+  "files": [
+    {
+      "name": "main.py",
+      "code": "def rotate(s: str, k: int) -> str:\n    # ここに書く\n    return s\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "rotate(\"abcdef\", 2)",
+        "expected": "'cdefab'"
+      },
+      {
+        "name": "例2: 長さ以上",
+        "call": "rotate(\"abc\", 4)",
+        "expected": "'bca'"
+      },
+      {
+        "name": "例3: 空文字列",
+        "call": "rotate(\"\", 3)",
+        "expected": "''"
+      },
+      {
+        "name": "回転なし",
+        "call": "rotate(\"hello\", 0)",
+        "expected": "'hello'",
+        "hidden": true
+      },
+      {
+        "name": "ちょうど1周",
+        "call": "rotate(\"hello\", 5)",
+        "expected": "'hello'",
+        "hidden": true
+      },
+      {
+        "name": "大きい k",
+        "call": "rotate(\"python\", 1000000000)",
+        "expected": "'onpyth'",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "s[i:j] で i 文字目から j − 1 文字目までを取り出せます。s[k:] は k 文字目から最後まで、s[:k] は最初から k − 1 文字目までです。",
+    "k を len(s) で割った余りにしてから、s[k:] + s[:k] を返します。空文字列で 0 で割らないように注意します。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.py",
+        "code": "def rotate(s: str, k: int) -> str:\n    if not s:\n        return s\n    k %= len(s)\n    return s[k:] + s[:k]\n"
+      }
+    ],
+    "explanation": "スライス `s[k:]`（k 文字目から最後まで）と `s[:k]`（最初から k 文字の手前まで）をつなげると、左に k 文字回転した文字列になります。\n\n`k` が長さ以上なら、長さで割った余り `k % len(s)` だけ回転すれば同じ結果です。空文字列は `len(s)` が 0 で割り算ができないので、先に返します。\n\nスライスでは範囲外を指定してもエラーにならず、`s[::-1]` で逆順にもできます。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "文字列のスライスと、剰余で回転量をまとめる書き方を思い出す",
+    "basedOnReview": null
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-basic-class-property",
+  "language": "csharp",
+  "title": "クラスとプロパティで口座を作る",
+  "difficulty": 2,
+  "tags": [
+    "基本",
+    "クラス",
+    "プロパティ"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "残高 0 の銀行口座に、Q 個の操作を順に行ってください。各操作の後の残高を出力します。\n\n- `deposit x`: x 円を預ける\n- `withdraw x`: x 円を引き出す。残高が足りないときは引き出さず、`残高不足 <残高>` と出力する\n\n残高を読み取り専用のプロパティ `Balance`（外から書き換えられない）として持つクラス `BankAccount` を作り、`Deposit`・`Withdraw` メソッドで操作してください。\n\n## 入力\n\n1行目に Q、続く Q 行に操作が1つずつ与えられます。\n\n## 出力\n\nQ 行に、各操作の後の残高（または `残高不足 <残高>`）を出力してください。\n\n## 制約\n\n- 1 ≤ Q ≤ 100\n- 1 ≤ x ≤ 10^6\n\n## 例1\n\n入力:\n\n```\n4\ndeposit 100\nwithdraw 30\nwithdraw 100\ndeposit 5\n```\n\n出力:\n\n```\n100\n70\n残高不足 70\n75\n```\n",
+  "files": [
+    {
+      "name": "Program.cs",
+      "code": "// ここに BankAccount クラスを書く\n\nclass Program\n{\n    static void Main()\n    {\n        int q = int.Parse(Console.ReadLine());\n        // ここに書く\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "4\ndeposit 100\nwithdraw 30\nwithdraw 100\ndeposit 5\n",
+        "expectedOutput": "100\n70\n残高不足 70\n75\n"
+      },
+      {
+        "name": "ちょうど全部",
+        "input": "2\ndeposit 50\nwithdraw 50\n",
+        "expectedOutput": "50\n0\n",
+        "hidden": true
+      },
+      {
+        "name": "最初から足りない",
+        "input": "1\nwithdraw 1\n",
+        "expectedOutput": "残高不足 0\n",
+        "hidden": true
+      },
+      {
+        "name": "大きい額",
+        "input": "3\ndeposit 1000000\ndeposit 1000000\nwithdraw 1999999\n",
+        "expectedOutput": "1000000\n2000000\n1\n",
+        "hidden": true
+      }
+    ],
+    "rules": [
+      {
+        "pattern": "class\\s+BankAccount",
+        "min": 1,
+        "message": "BankAccount クラスを作る"
+      },
+      {
+        "pattern": "private\\s+set\\s*;",
+        "min": 1,
+        "message": "Balance を { get; private set; } にする"
+      }
+    ]
+  },
+  "hints": [
+    "public long Balance { get; private set; } と書くと、外からは読むだけ、クラスの中からは書き換えられるプロパティになります。",
+    "Withdraw は bool を返すようにし、残高が足りなければ false を返します。呼び出し側で結果を見て出力を変えます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Program.cs",
+        "code": "class BankAccount\n{\n    public long Balance { get; private set; }\n\n    public void Deposit(long amount)\n    {\n        Balance += amount;\n    }\n\n    public bool Withdraw(long amount)\n    {\n        if (amount > Balance) return false;\n        Balance -= amount;\n        return true;\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        int q = int.Parse(Console.ReadLine());\n        var account = new BankAccount();\n        for (int i = 0; i < q; i++)\n        {\n            string[] parts = Console.ReadLine().Split(' ');\n            long amount = long.Parse(parts[1]);\n            if (parts[0] == \"deposit\")\n            {\n                account.Deposit(amount);\n                Console.WriteLine(account.Balance);\n            }\n            else if (account.Withdraw(amount))\n            {\n                Console.WriteLine(account.Balance);\n            }\n            else\n            {\n                Console.WriteLine($\"残高不足 {account.Balance}\");\n            }\n        }\n    }\n}\n"
+      }
+    ],
+    "explanation": "`{ get; private set; }` は自動実装プロパティで、読むのは誰でもでき、書き換えはクラスの中からだけできます。残高を勝手に変えられないようにし、`Deposit`・`Withdraw` だけで変えるようにしています。\n\n`Withdraw` が成功したかを `bool` で返すと、呼び出し側が結果に応じて処理を変えられます（失敗を例外で知らせる設計もあります）。\n\nクラスの中で `Balance` と書くと、`this.Balance` のことです。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-17",
+    "purpose": "クラスの定義、自動実装プロパティとアクセス修飾子を思い出す",
+    "basedOnReview": null
+  }
+}
