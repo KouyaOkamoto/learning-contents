@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "python-algo-longest-run",
+  "language": "python",
+  "title": "いちばん長く続く同じ文字とその長さを求める",
+  "difficulty": 2,
+  "tags": [
+    "アルゴリズム",
+    "文字列",
+    "ループ"
+  ],
+  "estimatedMinutes": 20,
+  "statement": "文字列 `s` の中で、同じ文字がいちばん長く続いている部分を探し、`(その文字, 続いた長さ)` のタプルを返す `longest_run` を書いてください。\n\n- いちばん長い部分が複数あるときは、最も前にあるものを返す\n- `s` が空文字列なら `('', 0)` を返す\n\nランレングス圧縮と同じく「直前の文字と比べて、同じなら続きを数える」考え方を使います。\n\n## 制約\n\n- `s` は英小文字だけからなる、長さ 0 以上 1000 以下の文字列\n\n## 例\n\n```python\nlongest_run(\"aabbbcc\")  # => ('b', 3)\nlongest_run(\"abc\")      # => ('a', 1)\nlongest_run(\"\")         # => ('', 0)\n```\n",
+  "files": [
+    {
+      "name": "main.py",
+      "code": "def longest_run(s: str) -> tuple[str, int]:\n    # ここに書く\n    return (\"\", 0)\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "longest_run(\"aabbbcc\")",
+        "expected": "('b', 3)"
+      },
+      {
+        "name": "例2: すべて1文字ずつ",
+        "call": "longest_run(\"abc\")",
+        "expected": "('a', 1)"
+      },
+      {
+        "name": "例3: 空文字列",
+        "call": "longest_run(\"\")",
+        "expected": "('', 0)"
+      },
+      {
+        "name": "同じ長さは前のもの",
+        "call": "longest_run(\"aaabbb\")",
+        "expected": "('a', 3)",
+        "hidden": true
+      },
+      {
+        "name": "末尾が最長",
+        "call": "longest_run(\"abbbbcccccc\")",
+        "expected": "('c', 6)",
+        "hidden": true
+      },
+      {
+        "name": "離れた同じ文字",
+        "call": "longest_run(\"aabaa\")",
+        "expected": "('a', 2)",
+        "hidden": true
+      },
+      {
+        "name": "1文字",
+        "call": "longest_run(\"z\")",
+        "expected": "('z', 1)",
+        "hidden": true
+      },
+      {
+        "name": "長い",
+        "call": "longest_run(\"ab\" * 400 + \"c\" * 150 + \"d\" * 50)",
+        "expected": "('c', 150)",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "「いま続いている長さ」と「これまでの最長（文字と長さ）」の2つを変数に持ちます。",
+    "i 番目の文字が i-1 番目と同じなら、いまの長さを1増やします。違えば（または先頭なら）1に戻します。",
+    "いまの長さを更新するたびに最長と比べ、**より長いときだけ**（`>` で）最長を更新すると、同じ長さのときに前のものが残ります。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.py",
+        "code": "def longest_run(s: str) -> tuple[str, int]:\n    best_char, best_len = \"\", 0\n    run_len = 0\n    for i, ch in enumerate(s):\n        if i > 0 and ch == s[i - 1]:\n            run_len += 1\n        else:\n            run_len = 1\n        if run_len > best_len:\n            best_char, best_len = ch, run_len\n    return (best_char, best_len)\n"
+      }
+    ],
+    "explanation": "1文字ずつ見ながら、直前の文字と同じなら `run_len` を増やし、違えば 1 からやり直します。そのたびに最長と比べるので、ループが終わったあとに「最後の連続」を処理し忘れる心配がありません。\n\nランレングス圧縮でよくあるつまずきは、「文字が変わったときに記録する」書き方にして、最後の連続を記録し忘れることです。この解答のように「毎回いまの状態で答えを更新する」形にすると、ループの後の後始末が要らなくなります。\n\n`itertools.groupby` を使うと次のようにも書けます。`max` は同じ値なら最初のものを返します。\n\n```python\nfrom itertools import groupby\n\ndef longest_run(s):\n    runs = [(ch, len(list(g))) for ch, g in groupby(s)]\n    return max(runs, key=lambda r: r[1], default=(\"\", 0))\n```\n"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-20",
+    "purpose": "直前の要素と比べて連続の長さを数え、ループの中で答えを更新する形で、後始末のいらないすっきりした書き方を身につける",
+    "basedOnReview": "2026-W51"
+  }
+}

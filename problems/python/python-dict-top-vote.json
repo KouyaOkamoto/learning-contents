@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "python-dict-top-vote",
+  "language": "python",
+  "title": "投票を集計して最多得票の名前を求める",
+  "difficulty": 1,
+  "tags": [
+    "配列",
+    "辞書",
+    "ループ"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "投票された名前のリスト `votes` が与えられます。最も多く票を集めた名前を返す `top_vote` を書いてください。\n\n最多の票数の名前が複数あるときは、そのうち辞書順（アルファベット順）で最も前の名前を返します。\n\n## 制約\n\n- `votes` の長さは 1 以上 1000 以下\n- 名前は英小文字だけからなる、長さ 1 以上 10 以下の文字列\n\n## 例\n\n```python\ntop_vote([\"alice\", \"bob\", \"alice\"])  # => 'alice'\ntop_vote([\"bob\", \"alice\"])           # => 'alice'（1票ずつで同数なので辞書順で前の alice）\n```\n",
+  "files": [
+    {
+      "name": "main.py",
+      "code": "def top_vote(votes: list[str]) -> str:\n    # ここに書く\n    return \"\"\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "top_vote([\"alice\", \"bob\", \"alice\"])",
+        "expected": "'alice'"
+      },
+      {
+        "name": "例2: 同数",
+        "call": "top_vote([\"bob\", \"alice\"])",
+        "expected": "'alice'"
+      },
+      {
+        "name": "1票",
+        "call": "top_vote([\"carol\"])",
+        "expected": "'carol'",
+        "hidden": true
+      },
+      {
+        "name": "同数が3人",
+        "call": "top_vote([\"b\", \"b\", \"c\", \"c\", \"a\", \"a\"])",
+        "expected": "'a'",
+        "hidden": true
+      },
+      {
+        "name": "後から逆転",
+        "call": "top_vote([\"x\", \"y\", \"y\", \"z\", \"z\", \"z\"])",
+        "expected": "'z'",
+        "hidden": true
+      },
+      {
+        "name": "同数だが辞書順で後",
+        "call": "top_vote([\"dan\", \"dan\", \"eve\", \"eve\", \"eve\", \"ann\", \"ann\", \"ann\"])",
+        "expected": "'ann'",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "まず辞書で「名前 → 票数」を数えます。`counts[name] = counts.get(name, 0) + 1` と書くと、初めての名前でもエラーになりません。",
+    "数え終わったら最大の票数を `max(counts.values())` で求め、その票数の名前のうち最小のもの（辞書順で前）を選びます。",
+    "`collections.Counter(votes)` を使うと、数える部分を1行で書けます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.py",
+        "code": "def top_vote(votes: list[str]) -> str:\n    counts = {}\n    for name in votes:\n        counts[name] = counts.get(name, 0) + 1\n\n    best = max(counts.values())\n    winners = [name for name, n in counts.items() if n == best]\n    return min(winners)\n"
+      }
+    ],
+    "explanation": "集計と選び出しの2段階に分けると、すっきり書けます。\n\n1. `dict.get(キー, 既定値)` で、まだ無い名前は 0 として票数を数える\n2. 最大の票数 `best` を求め、その票数の名前を集めて `min` で辞書順の先頭を選ぶ\n\n`Counter` を使うと次のようにも書けます。`max` の `key` に `(票数, 名前の逆順)` を渡す方法もありますが、2段階に分けたほうが読みやすいでしょう。\n\n```python\nfrom collections import Counter\n\ndef top_vote(votes):\n    counts = Counter(votes)\n    best = max(counts.values())\n    return min(name for name in counts if counts[name] == best)\n```\n"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-20",
+    "purpose": "dict.get や Counter で件数を集計し、集計結果から条件に合うものを選び出せるようにする",
+    "basedOnReview": "2026-W51"
+  }
+}

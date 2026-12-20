@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "python-dict-total-by-name",
+  "language": "python",
+  "title": "名前と点数の組から、名前ごとの合計を求める",
+  "difficulty": 1,
+  "tags": [
+    "配列",
+    "辞書",
+    "ループ"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "`(名前, 点数)` のタプルのリスト `records` が与えられます。名前ごとに点数を合計した辞書を返す `total_by_name` を書いてください。\n\n辞書のキーは、`records` に**初めて出てきた順**に並べます。\n\n## 制約\n\n- `records` の長さは 0 以上 1000 以下\n- 名前は英小文字だけからなる文字列、点数は 0 以上 100 以下の整数\n\n## 例\n\n```python\ntotal_by_name([(\"ann\", 3), (\"bob\", 5), (\"ann\", 4)])\n# => {'ann': 7, 'bob': 5}\n\ntotal_by_name([])  # => {}\n```\n",
+  "files": [
+    {
+      "name": "main.py",
+      "code": "def total_by_name(records: list[tuple[str, int]]) -> dict[str, int]:\n    # ここに書く\n    return {}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "total_by_name([(\"ann\", 3), (\"bob\", 5), (\"ann\", 4)])",
+        "expected": "{'ann': 7, 'bob': 5}"
+      },
+      {
+        "name": "例2: 空",
+        "call": "total_by_name([])",
+        "expected": "{}"
+      },
+      {
+        "name": "初めて出てきた順",
+        "call": "total_by_name([(\"cy\", 1), (\"ann\", 2), (\"cy\", 3), (\"bob\", 4)])",
+        "expected": "{'cy': 4, 'ann': 2, 'bob': 4}",
+        "hidden": true
+      },
+      {
+        "name": "点数 0",
+        "call": "total_by_name([(\"dan\", 0), (\"dan\", 0)])",
+        "expected": "{'dan': 0}",
+        "hidden": true
+      },
+      {
+        "name": "1人",
+        "call": "total_by_name([(\"eve\", 100)])",
+        "expected": "{'eve': 100}",
+        "hidden": true
+      },
+      {
+        "name": "たくさん",
+        "call": "total_by_name([(\"a\", 10)] * 50 + [(\"b\", 1)] * 3)",
+        "expected": "{'a': 500, 'b': 3}",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "`for name, score in records:` と書くと、タプルの中身を2つの変数に分けて受け取れます。",
+    "`totals[name] = totals.get(name, 0) + score` で、初めての名前でも足し込めます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.py",
+        "code": "def total_by_name(records: list[tuple[str, int]]) -> dict[str, int]:\n    totals = {}\n    for name, score in records:\n        totals[name] = totals.get(name, 0) + score\n    return totals\n"
+      }
+    ],
+    "explanation": "`for name, score in records:` で、タプルを名前と点数に分けて取り出します（アンパック）。\n\n`totals.get(name, 0)` は、キーがあればその値を、無ければ 0 を返します。そこに `score` を足して入れ直せば、初めての名前とすでにある名前を同じ1行で扱えます。\n\nPython の辞書はキーを入れた順を覚えているので、何もしなくても「初めて出てきた順」になります。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-20",
+    "purpose": "タプルのアンパックと dict.get を使って、キーごとに値を足し込む集計を書けるようにする",
+    "basedOnReview": "2026-W51"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "python-str-count-char",
+  "language": "python",
+  "title": "文字列の中にある指定の文字を for 文で数える",
+  "difficulty": 1,
+  "tags": [
+    "文字列",
+    "ループ",
+    "基本"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "文字列 `s` の中に、文字 `c` が何回出てくるかを返す `count_char` を書いてください。\n\n`str.count` メソッドは使わず、`for` 文で1文字ずつ見て数えてください。\n\n## 制約\n\n- `s` は長さ 0 以上 1000 以下の文字列\n- `c` は1文字の文字列\n- 大文字と小文字は区別する（`'A'` と `'a'` は別の文字）\n\n## 例\n\n```python\ncount_char(\"banana\", \"a\")  # => 3\ncount_char(\"hello\", \"z\")   # => 0\ncount_char(\"\", \"a\")        # => 0\n```\n",
+  "files": [
+    {
+      "name": "main.py",
+      "code": "def count_char(s: str, c: str) -> int:\n    # ここに書く\n    return 0\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "count_char(\"banana\", \"a\")",
+        "expected": "3"
+      },
+      {
+        "name": "例2: 出てこない",
+        "call": "count_char(\"hello\", \"z\")",
+        "expected": "0"
+      },
+      {
+        "name": "例3: 空文字列",
+        "call": "count_char(\"\", \"a\")",
+        "expected": "0"
+      },
+      {
+        "name": "大文字と小文字",
+        "call": "count_char(\"AaAa\", \"a\")",
+        "expected": "2",
+        "hidden": true
+      },
+      {
+        "name": "全部同じ",
+        "call": "count_char(\"aaaa\", \"a\")",
+        "expected": "4",
+        "hidden": true
+      },
+      {
+        "name": "空白を数える",
+        "call": "count_char(\"a b c d\", \" \")",
+        "expected": "3",
+        "hidden": true
+      },
+      {
+        "name": "mississippi",
+        "call": "count_char(\"mississippi\", \"s\")",
+        "expected": "4",
+        "hidden": true
+      }
+    ],
+    "rules": [
+      {
+        "pattern": "\\.count\\(",
+        "max": 0,
+        "message": "count メソッドを使わず、for 文で数える"
+      }
+    ]
+  },
+  "hints": [
+    "数を入れておく変数を 0 で用意します。",
+    "`for ch in s:` と書くと、`ch` に1文字ずつ入ります。`ch == c` のときに変数を1増やします。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.py",
+        "code": "def count_char(s: str, c: str) -> int:\n    count = 0\n    for ch in s:\n        if ch == c:\n            count += 1\n    return count\n"
+      }
+    ],
+    "explanation": "`for ch in s:` で文字列を先頭から1文字ずつ取り出し、`c` と等しいときだけ `count` を増やします。\n\n「数える変数を 0 で用意 → ループで条件に合うたびに +1 → 最後に返す」は、数える処理の基本の形です。\n\n実際の開発では `s.count(c)` と書けば1行で済みますが、同じ形で「母音を数える」「数字を数える」など条件を変えられるよう、ループの形を覚えておきましょう。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-20",
+    "purpose": "for 文で文字列を1文字ずつ取り出し、条件に合うものを数える基本の形を思い出す",
+    "basedOnReview": "2026-W51"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "javascript-array-passing-labels",
+  "language": "javascript",
+  "title": "合格した人だけを選んで「名前(点数)」の配列にする",
+  "difficulty": 2,
+  "tags": [
+    "配列",
+    "ループ"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "生徒の配列 `students`（各要素は `{ name, score }` のオブジェクト）と合格点 `border` が与えられます。点数が `border` 以上の生徒だけを選び、`\"名前(点数)\"` の形の文字列の配列にして返す `passingLabels` を書いてください。\n\n`for` 文・`while` 文は使わず、`filter` で選び、`map` で文字列に変換してください。\n\n- 並び順は `students` と同じ\n- 合格者がいなければ空の配列を返す\n\n## 制約\n\n- `students` の長さは 0 以上 1000 以下\n- `score` と `border` は 0 以上 100 以下の整数\n\n## 例\n\n```js\npassingLabels([\n  { name: \"Ann\", score: 80 },\n  { name: \"Bob\", score: 55 },\n  { name: \"Cy\", score: 60 },\n], 60)\n// => [\"Ann(80)\",\"Cy(60)\"]\n```\n",
+  "files": [
+    {
+      "name": "main.js",
+      "code": "export function passingLabels(students, border) {\n  // ここに書く\n  return [];\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "passingLabels([{ name: \"Ann\", score: 80 }, { name: \"Bob\", score: 55 }, { name: \"Cy\", score: 60 }], 60)",
+        "expected": "[\"Ann(80)\",\"Cy(60)\"]"
+      },
+      {
+        "name": "空の配列",
+        "call": "passingLabels([], 50)",
+        "expected": "[]",
+        "hidden": true
+      },
+      {
+        "name": "全員不合格",
+        "call": "passingLabels([{ name: \"Dan\", score: 10 }, { name: \"Eve\", score: 49 }], 50)",
+        "expected": "[]",
+        "hidden": true
+      },
+      {
+        "name": "合格点 0",
+        "call": "passingLabels([{ name: \"Fay\", score: 0 }, { name: \"Gus\", score: 100 }], 0)",
+        "expected": "[\"Fay(0)\",\"Gus(100)\"]",
+        "hidden": true
+      },
+      {
+        "name": "順番を保つ",
+        "call": "passingLabels([{ name: \"Zed\", score: 90 }, { name: \"Amy\", score: 70 }, { name: \"Max\", score: 30 }], 70)",
+        "expected": "[\"Zed(90)\",\"Amy(70)\"]",
+        "hidden": true
+      }
+    ],
+    "rules": [
+      {
+        "pattern": "\\bfor\\b",
+        "max": 0,
+        "message": "for 文を使わない"
+      },
+      {
+        "pattern": "\\bwhile\\b",
+        "max": 0,
+        "message": "while 文を使わない"
+      },
+      {
+        "pattern": "\\.filter\\(",
+        "min": 1,
+        "message": "filter を使う"
+      },
+      {
+        "pattern": "\\.map\\(",
+        "min": 1,
+        "message": "map を使う"
+      }
+    ]
+  },
+  "hints": [
+    "`students.filter(s => s.score >= border)` で、条件に合う要素だけの新しい配列ができます。",
+    "その結果に続けて `.map(s => ...)` と書くと、各要素を変換した配列になります。文字列はテンプレートリテラル `` `${s.name}(${s.score})` `` で作れます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.js",
+        "code": "export function passingLabels(students, border) {\n  return students\n    .filter((s) => s.score >= border)\n    .map((s) => `${s.name}(${s.score})`);\n}\n"
+      }
+    ],
+    "explanation": "`filter` は「条件が真の要素だけを残した新しい配列」、`map` は「各要素を変換した新しい配列」を返します。どちらも配列を返すので、`.filter(...).map(...)` とつなげて書けます（メソッドチェーン）。\n\nループで書くと「空の配列を用意 → `if` で判定 → `push`」の3つを自分で書く必要がありますが、`filter` と `map` を使うと「何を選ぶか」「どう変換するか」だけを書けばよくなります。\n\n1行ずつ改行して `.filter` `.map` を並べると、処理の流れが上から順に読めます。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-20",
+    "purpose": "filter で選び map で変換するメソッドチェーンで、ループと if と push で書いていた処理を書けるようにする",
+    "basedOnReview": "2026-W51"
+  }
+}

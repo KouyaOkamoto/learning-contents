@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "python-dict-group-by-length",
+  "language": "python",
+  "title": "単語を文字数ごとに辞書にまとめる",
+  "difficulty": 1,
+  "tags": [
+    "配列",
+    "辞書",
+    "ループ"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "単語のリスト `words` を、文字数ごとにまとめた辞書を返す `group_by_length` を書いてください。\n\n- 辞書のキーは文字数、値はその文字数の単語のリスト\n- リストの中の単語は、`words` に出てきた順に並べる（同じ単語が何度出てきても、その回数だけ入れる）\n- 辞書のキーは小さい順に並べる\n\n## 制約\n\n- `words` の長さは 0 以上 1000 以下\n- 各単語は英小文字だけからなる、長さ 1 以上 20 以下の文字列\n\n## 例\n\n```python\ngroup_by_length([\"apple\", \"kiwi\", \"fig\", \"pear\", \"banana\"])\n# => {3: ['fig'], 4: ['kiwi', 'pear'], 5: ['apple'], 6: ['banana']}\n\ngroup_by_length([])  # => {}\n```\n",
+  "files": [
+    {
+      "name": "main.py",
+      "code": "def group_by_length(words: list[str]) -> dict[int, list[str]]:\n    # ここに書く\n    return {}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "group_by_length([\"apple\", \"kiwi\", \"fig\", \"pear\", \"banana\"])",
+        "expected": "{3: ['fig'], 4: ['kiwi', 'pear'], 5: ['apple'], 6: ['banana']}"
+      },
+      {
+        "name": "例2: 空",
+        "call": "group_by_length([])",
+        "expected": "{}"
+      },
+      {
+        "name": "キーを小さい順に",
+        "call": "group_by_length([\"ccc\", \"a\", \"bb\"])",
+        "expected": "{1: ['a'], 2: ['bb'], 3: ['ccc']}",
+        "hidden": true
+      },
+      {
+        "name": "同じ単語",
+        "call": "group_by_length([\"go\", \"go\", \"py\"])",
+        "expected": "{2: ['go', 'go', 'py']}",
+        "hidden": true
+      },
+      {
+        "name": "1語",
+        "call": "group_by_length([\"hello\"])",
+        "expected": "{5: ['hello']}",
+        "hidden": true
+      },
+      {
+        "name": "出てきた順",
+        "call": "group_by_length([\"dog\", \"a\", \"cat\", \"b\", \"ant\"])",
+        "expected": "{1: ['a', 'b'], 3: ['dog', 'cat', 'ant']}",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "空の辞書を用意し、単語ごとに `len(word)` をキーにしてリストに `append` します。",
+    "キーがまだ無いときは、先に空のリストを入れる必要があります。`if n not in groups:` で調べるか、`groups.setdefault(n, [])` を使います。",
+    "最後に `sorted(groups.items())` でキーの順に並べ替え、`dict(...)` で辞書に戻します。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.py",
+        "code": "def group_by_length(words: list[str]) -> dict[int, list[str]]:\n    groups = {}\n    for word in words:\n        groups.setdefault(len(word), []).append(word)\n    return dict(sorted(groups.items()))\n"
+      }
+    ],
+    "explanation": "`groups.setdefault(キー, [])` は、キーが無ければ空のリストを入れてからそのリストを返し、あればいまのリストを返します。そのまま `.append(word)` できるので、「無ければ作ってから追加」が1行で書けます。\n\nPython の辞書は、キーを入れた順番を覚えています。最後に `sorted(groups.items())` でキーの小さい順の `(キー, 値)` の組にして `dict` に戻すと、キーが小さい順の辞書になります。\n\n`collections.defaultdict(list)` を使う書き方もありますが、返すときに `dict(...)` に変換しないと表示が `defaultdict(...)` になります。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-20",
+    "purpose": "辞書の値にリストを持たせ、キーごとに要素をまとめる（グループ化する）書き方を身につける",
+    "basedOnReview": "2026-W51"
+  }
+}
