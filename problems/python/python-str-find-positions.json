@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "python-str-find-positions",
+  "language": "python",
+  "title": "指定の文字が現れる位置（インデックス）をすべて求める",
+  "difficulty": 1,
+  "tags": [
+    "文字列",
+    "ループ",
+    "基本"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "文字列 `s` の中で、文字 `c` が現れる位置（インデックス）をすべて、小さい順のリストにして返す `find_positions` を書いてください。インデックスは 0 から数えます。\n\n## 制約\n\n- `s` は長さ 0 以上 1000 以下の文字列\n- `c` は1文字の文字列\n- 1つも現れなければ空のリスト `[]` を返す\n\n## 例\n\n```python\nfind_positions(\"banana\", \"a\")  # => [1, 3, 5]\nfind_positions(\"hello\", \"l\")   # => [2, 3]\nfind_positions(\"abc\", \"z\")     # => []\n```\n",
+  "files": [
+    {
+      "name": "main.py",
+      "code": "def find_positions(s: str, c: str) -> list[int]:\n    # ここに書く\n    return []\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "find_positions(\"banana\", \"a\")",
+        "expected": "[1, 3, 5]"
+      },
+      {
+        "name": "例2",
+        "call": "find_positions(\"hello\", \"l\")",
+        "expected": "[2, 3]"
+      },
+      {
+        "name": "例3: 出てこない",
+        "call": "find_positions(\"abc\", \"z\")",
+        "expected": "[]"
+      },
+      {
+        "name": "空文字列",
+        "call": "find_positions(\"\", \"a\")",
+        "expected": "[]",
+        "hidden": true
+      },
+      {
+        "name": "全部同じ",
+        "call": "find_positions(\"aaa\", \"a\")",
+        "expected": "[0, 1, 2]",
+        "hidden": true
+      },
+      {
+        "name": "先頭と末尾",
+        "call": "find_positions(\"xyzzyx\", \"x\")",
+        "expected": "[0, 5]",
+        "hidden": true
+      },
+      {
+        "name": "大文字と小文字",
+        "call": "find_positions(\"Banana\", \"B\")",
+        "expected": "[0]",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "`for i in range(len(s)):` と書くと、`i` に 0, 1, 2, … とインデックスが入り、`s[i]` でその位置の文字が取れます。",
+    "空のリストを用意し、`s[i] == c` のときに `append(i)` します。",
+    "`for i, ch in enumerate(s):` と書くと、インデックスと文字を同時に取り出せます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.py",
+        "code": "def find_positions(s: str, c: str) -> list[int]:\n    positions = []\n    for i, ch in enumerate(s):\n        if ch == c:\n            positions.append(i)\n    return positions\n"
+      }
+    ],
+    "explanation": "位置が必要なときは、文字だけでなくインデックスも取り出しながらループします。`enumerate(s)` は `(0, 's[0]'), (1, 's[1]'), …` の組を順に返すので、`for i, ch in enumerate(s):` で両方を受け取れます。\n\n`for i in range(len(s)):` と書いて `s[i]` を見る書き方でも正解です。\n\nリスト内包表記を使うと `return [i for i, ch in enumerate(s) if ch == c]` と1行でも書けます。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-20",
+    "purpose": "range(len(s)) や enumerate でインデックスと文字を同時に扱い、結果をリストに集める",
+    "basedOnReview": "2026-W51"
+  }
+}

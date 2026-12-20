@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "java-algo-recursive-lcm",
+  "language": "java",
+  "title": "配列のすべての数の最小公倍数を再帰で求める",
+  "difficulty": 2,
+  "tags": [
+    "アルゴリズム",
+    "再帰"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "正の整数の配列 `nums` のすべての数の最小公倍数を返す `Solution.lcmAll` を、**再帰**で書いてください（`for` 文・`while` 文は使えません）。\n\n次の2つの性質を使います。\n\n- 2つの数の最小公倍数: lcm(a, b) = a / gcd(a, b) × b（gcd は最大公約数。ユークリッドの互除法で求めます）\n- 3つ以上の数の最小公倍数: lcm(a, b, c, …) = lcm(a, lcm(b, c, …))\n\n`gcd` も、配列をたどる部分も、ループを使わずに再帰で書きます。必要なら、`Solution` の中に補助のメソッドを追加してかまいません。\n\n## 制約\n\n- `nums` の長さは 1 以上 20 以下\n- 各要素は 1 以上 10^6 以下\n- 答えは 10^18 以下になる\n\n## 例\n\n```java\nSolution.lcmAll(new long[]{4, 6})           // => 12\nSolution.lcmAll(new long[]{2, 3, 4, 5, 6})  // => 60\nSolution.lcmAll(new long[]{5})              // => 5\n```\n",
+  "files": [
+    {
+      "name": "Solution.java",
+      "code": "public class Solution {\n\n    static long lcmAll(long[] nums) {\n        // ここに書く\n        return 0;\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "Solution.lcmAll(new long[]{4, 6})",
+        "expected": "12"
+      },
+      {
+        "name": "例2",
+        "call": "Solution.lcmAll(new long[]{2, 3, 4, 5, 6})",
+        "expected": "60"
+      },
+      {
+        "name": "例3: 1個",
+        "call": "Solution.lcmAll(new long[]{5})",
+        "expected": "5"
+      },
+      {
+        "name": "1 から 10",
+        "call": "Solution.lcmAll(new long[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10})",
+        "expected": "2520",
+        "hidden": true
+      },
+      {
+        "name": "同じ数",
+        "call": "Solution.lcmAll(new long[]{7, 7})",
+        "expected": "7",
+        "hidden": true
+      },
+      {
+        "name": "片方が倍数",
+        "call": "Solution.lcmAll(new long[]{3, 12, 6})",
+        "expected": "12",
+        "hidden": true
+      },
+      {
+        "name": "大きい数",
+        "call": "Solution.lcmAll(new long[]{1000000, 999999, 999998})",
+        "expected": "499998500001000000",
+        "hidden": true
+      }
+    ],
+    "rules": [
+      {
+        "pattern": "\\bfor\\b",
+        "max": 0,
+        "message": "for 文を使わず、再帰で書く"
+      },
+      {
+        "pattern": "\\bwhile\\b",
+        "max": 0,
+        "message": "while 文を使わず、再帰で書く"
+      }
+    ]
+  },
+  "hints": [
+    "まず `static long gcd(long a, long b)` を再帰で書きます。`b == 0` なら `a`、そうでなければ `gcd(b, a % b)` です。",
+    "配列を再帰でたどるには、「いま何番目から見ているか」を引数に持つ補助メソッド `lcmFrom(long[] nums, int i)` を作ります。終わりの条件は `i == nums.length - 1`（最後の1個）です。",
+    "`a * b / gcd(a, b)` の順で計算すると、途中で `long` の範囲を超えることがあります。先に割って `a / gcd(a, b) * b` とします。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Solution.java",
+        "code": "public class Solution {\n\n    static long lcmAll(long[] nums) {\n        return lcmFrom(nums, 0);\n    }\n\n    /** nums[i] から最後までの最小公倍数 */\n    static long lcmFrom(long[] nums, int i) {\n        if (i == nums.length - 1) {\n            return nums[i];\n        }\n        return lcm(nums[i], lcmFrom(nums, i + 1));\n    }\n\n    static long lcm(long a, long b) {\n        return a / gcd(a, b) * b;\n    }\n\n    static long gcd(long a, long b) {\n        return b == 0 ? a : gcd(b, a % b);\n    }\n}\n"
+      }
+    ],
+    "explanation": "配列を再帰でたどるときは、「どこから先を処理するか」を表す添え字 `i` を引数にした補助メソッドを作るのが定番です。`lcmFrom(nums, i)` は「`nums[i]` から最後までの最小公倍数」を返し、`nums[i]` と「`i + 1` から最後までの最小公倍数」の lcm として、1つ小さい問題に分けています。最後の1個になったら、その数自身が答えです。\n\n`gcd` はユークリッドの互除法をそのまま再帰で書いたもので、`lcm` はそれを使って `a / gcd(a, b) * b` で求めます。`a * b` を先に計算すると、たとえば 10^6 × 10^12 のように `long` の範囲（約 9.2 × 10^18）を超えることがありますが、先に割れば答えより大きな値は出てきません。\n\nこのように、小さな再帰のメソッド（`gcd`）を部品にして、別の再帰（`lcmFrom`）を組み立てられます。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-20",
+    "purpose": "添え字を引数にした補助メソッドで配列を再帰的にたどり、再帰で書いた gcd を部品として組み合わせられるようにする",
+    "basedOnReview": "2026-W51"
+  }
+}

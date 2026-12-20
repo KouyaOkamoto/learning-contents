@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "id": "java-algo-recursive-power",
+  "language": "java",
+  "title": "累乗の余りを再帰で求める（繰り返し二乗法）",
+  "difficulty": 2,
+  "tags": [
+    "アルゴリズム",
+    "再帰"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "`base` の `exp` 乗を `mod` で割った余りを返す `Solution.power` を、**再帰**で書いてください（`for` 文・`while` 文は使えません）。\n\n`exp` は最大 10^18 なので、`base` を1回ずつ掛けていく方法（`exp` 回の再帰）では終わりません。次の性質を使って、再帰のたびに `exp` を半分にしてください。\n\n- `exp` が 0 なら、答えは 1（を `mod` で割った余り）\n- `exp` が偶数なら、base^exp = (base^(exp/2))^2\n- `exp` が奇数なら、base^exp = base^(exp-1) × base\n\n## 制約\n\n- 0 ≤ `base` ≤ 10^9\n- 0 ≤ `exp` ≤ 10^18\n- 1 ≤ `mod` ≤ 10^9\n- 0^0 は 1 とする\n\n## 例\n\n```java\nSolution.power(2, 10, 1000)  // => 24（2^10 = 1024）\nSolution.power(3, 0, 7)      // => 1\nSolution.power(5, 3, 1)      // => 0\n```\n",
+  "files": [
+    {
+      "name": "Solution.java",
+      "code": "public class Solution {\n\n    static long power(long base, long exp, long mod) {\n        // ここに書く\n        return 0;\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "Solution.power(2, 10, 1000)",
+        "expected": "24"
+      },
+      {
+        "name": "例2: 0乗",
+        "call": "Solution.power(3, 0, 7)",
+        "expected": "1"
+      },
+      {
+        "name": "例3: mod が 1",
+        "call": "Solution.power(5, 3, 1)",
+        "expected": "0"
+      },
+      {
+        "name": "0 の 0 乗",
+        "call": "Solution.power(0, 0, 5)",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "name": "0 の累乗",
+        "call": "Solution.power(0, 5, 5)",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "name": "2 の 62 乗",
+        "call": "Solution.power(2, 62, 1000000007L)",
+        "expected": "145586002",
+        "hidden": true
+      },
+      {
+        "name": "大きい指数",
+        "call": "Solution.power(123456789, 1000000000000000000L, 1000000007L)",
+        "expected": "228100152",
+        "hidden": true
+      },
+      {
+        "name": "大きい底と mod",
+        "call": "Solution.power(1000000000, 999999999999999999L, 999999937)",
+        "expected": "115968790",
+        "hidden": true
+      }
+    ],
+    "rules": [
+      {
+        "pattern": "\\bfor\\b",
+        "max": 0,
+        "message": "for 文を使わず、再帰で書く"
+      },
+      {
+        "pattern": "\\bwhile\\b",
+        "max": 0,
+        "message": "while 文を使わず、再帰で書く"
+      }
+    ]
+  },
+  "hints": [
+    "まず `exp == 0` のときに `1 % mod` を返す「終わりの条件」を書きます。",
+    "偶数のときは `long half = power(base, exp / 2, mod);` と1回だけ再帰し、`half * half % mod` を返します。`power(...) * power(...)` と2回呼ぶと、半分にした意味がなくなります。",
+    "掛け算のたびに `% mod` を取ると、値が 10^18 を超えず `long` に収まります。最初に `base % mod` にしておくと安全です。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Solution.java",
+        "code": "public class Solution {\n\n    static long power(long base, long exp, long mod) {\n        if (exp == 0) {\n            return 1 % mod;\n        }\n        if (exp % 2 == 0) {\n            long half = power(base, exp / 2, mod);\n            return half * half % mod;\n        }\n        return power(base, exp - 1, mod) * (base % mod) % mod;\n    }\n}\n"
+      }
+    ],
+    "explanation": "再帰は「終わりの条件」と「少し小さい問題に分ける規則」の2つで書きます。この問題では、`exp == 0` が終わりの条件で、偶数なら半分、奇数なら 1 減らして偶数にするのが分ける規則です。\n\n奇数のときは次の呼び出しで必ず偶数になるので、2回に1回は `exp` が半分になります。再帰の深さは約 2 × log2(exp) で、exp = 10^18 でも 120 段ほどです。ユークリッドの互除法で「余りで問題を小さくした」のと同じく、問題が速く小さくなるように分けるのがポイントです。\n\n`half` を変数に入れて1回だけ再帰しているところも大切です。`power(base, exp / 2, mod) * power(base, exp / 2, mod)` と書くと、呼び出しが毎回2倍に増え、結局 exp 回の計算になってしまいます。\n\n値はいつも `mod` 未満（10^9 未満）なので、2つを掛けても 10^18 未満で `long` に収まります。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-20",
+    "purpose": "「終わりの条件」と「問題を半分にする規則」で再帰を組み立て、ユークリッドの互除法で学んだ再帰の考え方を累乗に応用する",
+    "basedOnReview": "2026-W51"
+  }
+}

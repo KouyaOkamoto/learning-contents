@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-algo-reverse-digits",
+  "language": "csharp",
+  "title": "整数の桁を逆順に並べた数を求める",
+  "difficulty": 2,
+  "tags": [
+    "アルゴリズム",
+    "ループ",
+    "整数"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "0 以上の整数 N の桁を逆順に並べた数を出力してください。逆順にして先頭に来た 0 は書きません（1200 → 21）。\n\n文字列にせず、`% 10` と `/ 10` のループで求めてください。\n\n## 入力\n\n1行に N が与えられます。\n\n## 出力\n\n桁を逆順にした数を1行で出力してください。\n\n## 制約\n\n- 0 ≤ N ≤ 10^18（`long` に収まります。逆順にした数も `long` に収まります）\n\n## 例1\n\n入力:\n\n```\n1234\n```\n\n出力:\n\n```\n4321\n```\n\n## 例2\n\n入力:\n\n```\n1200\n```\n\n出力:\n\n```\n21\n```\n\n## 例3\n\n入力:\n\n```\n0\n```\n\n出力:\n\n```\n0\n```\n",
+  "files": [
+    {
+      "name": "Program.cs",
+      "code": "class Program\n{\n    static void Main()\n    {\n        long n = long.Parse(Console.ReadLine());\n        // ここに書く\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "1234\n",
+        "expectedOutput": "4321\n"
+      },
+      {
+        "name": "例2",
+        "input": "1200\n",
+        "expectedOutput": "21\n"
+      },
+      {
+        "name": "例3",
+        "input": "0\n",
+        "expectedOutput": "0\n"
+      },
+      {
+        "name": "1桁",
+        "input": "7\n",
+        "expectedOutput": "7\n",
+        "hidden": true
+      },
+      {
+        "name": "10の18乗",
+        "input": "1000000000000000000\n",
+        "expectedOutput": "1\n",
+        "hidden": true
+      },
+      {
+        "name": "18桁",
+        "input": "123456789012345678\n",
+        "expectedOutput": "876543210987654321\n",
+        "hidden": true
+      },
+      {
+        "name": "先頭と末尾",
+        "input": "100000000000000009\n",
+        "expectedOutput": "900000000000000001\n",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "`n % 10` で1の位を取り出し、`n /= 10` で1の位を取り除きます。これを `n` が 0 になるまで繰り返します。",
+    "逆順の数を入れる変数 `reversed` を 0 で用意し、取り出した桁ごとに `reversed = reversed * 10 + 桁` とすると、桁が逆の順番で積み上がります。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Program.cs",
+        "code": "class Program\n{\n    static void Main()\n    {\n        long n = long.Parse(Console.ReadLine());\n        long reversed = 0;\n        while (n > 0)\n        {\n            long lastDigit = n % 10;\n            reversed = reversed * 10 + lastDigit;\n            n /= 10;\n        }\n        Console.WriteLine(reversed);\n    }\n}\n"
+      }
+    ],
+    "explanation": "桁の和の問題と同じく、`% 10` で1の位を取り出し、`/ 10` で取り除くループです。違うのは、取り出した桁を足すのではなく `reversed * 10 + lastDigit` で「いまの数を1桁左にずらして、右端に置く」ところです。\n\n1234 の場合: reversed は 4 → 43 → 432 → 4321 と増えていきます。\n\n1200 の場合は、最初の2回で 0 を置いても `0 * 10 + 0 = 0` のままなので、先頭の 0 は自然に消えます。\n\n`while (n > 0)` の条件なので、N = 0 のときはループに入らず、`reversed` の初期値 0 がそのまま出力されます。取り出した桁に `lastDigit` という名前を付けると、式の意味が伝わりやすくなります。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-20",
+    "purpose": "% と / で桁を取り出すループを、「桁を逆順に積み上げる」処理に応用する",
+    "basedOnReview": "2026-W51"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-algo-palindrome-number",
+  "language": "csharp",
+  "title": "整数が回文数かどうかを判定する",
+  "difficulty": 2,
+  "tags": [
+    "アルゴリズム",
+    "ループ",
+    "整数"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "Q 個の整数のそれぞれについて、回文数（逆から読んでも同じ数。121 や 7 など）かどうかを判定してください。\n\n文字列にせず、`% 10` と `/ 10` で判定してください。判定の処理は `static bool IsPalindrome(long n)` のようなメソッドに分けると、`Main` が読みやすくなります。\n\n## 入力\n\n1行目に Q、続く Q 行に整数 N が1つずつ与えられます。\n\n## 出力\n\n各 N について、回文数なら `Yes`、そうでなければ `No` を1行ずつ出力してください。\n\n## 制約\n\n- 1 ≤ Q ≤ 100\n- 0 ≤ N ≤ 10^18（`long` に収まります）\n\n## 例1\n\n入力:\n\n```\n3\n121\n123\n0\n```\n\n出力:\n\n```\nYes\nNo\nYes\n```\n\n## 例2\n\n入力:\n\n```\n2\n10\n11\n```\n\n出力:\n\n```\nNo\nYes\n```\n\n10 を逆から読むと 01 で、10 とは違うので回文数ではありません。\n",
+  "files": [
+    {
+      "name": "Program.cs",
+      "code": "class Program\n{\n    static void Main()\n    {\n        int q = int.Parse(Console.ReadLine());\n        for (int i = 0; i < q; i++)\n        {\n            long n = long.Parse(Console.ReadLine());\n            // ここに書く\n        }\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "3\n121\n123\n0\n",
+        "expectedOutput": "Yes\nNo\nYes\n"
+      },
+      {
+        "name": "例2",
+        "input": "2\n10\n11\n",
+        "expectedOutput": "No\nYes\n"
+      },
+      {
+        "name": "10の18乗",
+        "input": "1\n1000000000000000000\n",
+        "expectedOutput": "No\n",
+        "hidden": true
+      },
+      {
+        "name": "18桁の回文",
+        "input": "1\n123456789987654321\n",
+        "expectedOutput": "Yes\n",
+        "hidden": true
+      },
+      {
+        "name": "いろいろ",
+        "input": "5\n7\n1221\n12321\n12301\n1000000000000000001\n",
+        "expectedOutput": "Yes\nYes\nYes\nNo\nYes\n",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "桁を逆順に並べた数を作り、元の数と等しければ回文数です。",
+    "ループの中で `n` を 10 で割っていくと元の値がなくなるので、先に `long original = n;` のように取っておきます。",
+    "`bool` を返すメソッドに分けると、`Main` では `Console.WriteLine(IsPalindrome(n) ? \"Yes\" : \"No\");` と書けます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Program.cs",
+        "code": "class Program\n{\n    static bool IsPalindrome(long n)\n    {\n        long original = n;\n        long reversed = 0;\n        while (n > 0)\n        {\n            reversed = reversed * 10 + n % 10;\n            n /= 10;\n        }\n        return reversed == original;\n    }\n\n    static void Main()\n    {\n        int q = int.Parse(Console.ReadLine());\n        for (int i = 0; i < q; i++)\n        {\n            long n = long.Parse(Console.ReadLine());\n            Console.WriteLine(IsPalindrome(n) ? \"Yes\" : \"No\");\n        }\n    }\n}\n"
+      }
+    ],
+    "explanation": "「回文数である」は「桁を逆順にした数が、元の数と等しい」と言い換えられます。`IsPalindrome` の最後の `return reversed == original;` は、その言い換えをそのまま式にしたものです。条件式が「何を判定しているか」を表すように書くと、読む人に意図が伝わります。\n\nループで `n` を書き換えるので、比べるための元の値は `original` に取っておきます。\n\n判定を `bool` を返すメソッドに分けたので、`Main` は「読む → 判定する → 出力する」だけになりました。\n\n10^18 以下の数を逆順にしても 19 桁にはならないので、`long` からあふれることはありません。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-20",
+    "purpose": "桁を逆順にするループを bool を返すメソッドにまとめ、意味の伝わる条件式で判定を書けるようにする",
+    "basedOnReview": "2026-W51"
+  }
+}

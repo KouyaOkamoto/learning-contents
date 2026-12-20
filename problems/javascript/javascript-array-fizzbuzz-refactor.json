@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "javascript-array-fizzbuzz-refactor",
+  "language": "javascript",
+  "title": "FizzBuzz のループを filter と map に書き換える",
+  "difficulty": 2,
+  "tags": [
+    "配列",
+    "ループ"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "`fizzBuzzLabels` は、整数の配列 `nums` のうち正の数だけを取り出し、FizzBuzz の規則で文字列に変換した配列を返す関数です。初期コードは `for` 文で書かれていて、テストにはすべて通ります。\n\nこの関数を、`for` 文・`while` 文・`push` を使わずに、`filter` と `map` で書き換えてください。\n\n## 規則\n\n- 0 以下の数は取り除く\n- 3 と 5 の両方で割り切れるなら `\"FizzBuzz\"`、3 で割り切れるなら `\"Fizz\"`、5 で割り切れるなら `\"Buzz\"`、それ以外は数を文字列にしたもの\n- 並び順は `nums` と同じ\n\n## 書き方の決まり\n\n- `for` 文・`while` 文を使わない\n- `push` を使わない\n- `filter` と `map` をそれぞれ1回以上使う\n\n1つの数を文字列に変える処理は、別の関数に分けてかまいません。\n\n## 制約\n\n- `nums` の長さは 0 以上 1000 以下\n- 各要素は -1000 以上 1000 以下の整数\n\n## 例\n\n```js\nfizzBuzzLabels([1, 2, 3, 4, 5, 15])  // => [\"1\",\"2\",\"Fizz\",\"4\",\"Buzz\",\"FizzBuzz\"]\nfizzBuzzLabels([0, -3, 6, 10])       // => [\"Fizz\",\"Buzz\"]\n```\n",
+  "files": [
+    {
+      "name": "main.js",
+      "code": "export function fizzBuzzLabels(nums) {\n  const result = [];\n  for (let i = 0; i < nums.length; i++) {\n    const n = nums[i];\n    if (n <= 0) {\n      continue;\n    }\n    if (n % 15 === 0) {\n      result.push(\"FizzBuzz\");\n    } else if (n % 3 === 0) {\n      result.push(\"Fizz\");\n    } else if (n % 5 === 0) {\n      result.push(\"Buzz\");\n    } else {\n      result.push(String(n));\n    }\n  }\n  return result;\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "fizzBuzzLabels([1, 2, 3, 4, 5, 15])",
+        "expected": "[\"1\",\"2\",\"Fizz\",\"4\",\"Buzz\",\"FizzBuzz\"]"
+      },
+      {
+        "name": "例2: 0 以下を除く",
+        "call": "fizzBuzzLabels([0, -3, 6, 10])",
+        "expected": "[\"Fizz\",\"Buzz\"]"
+      },
+      {
+        "name": "空の配列",
+        "call": "fizzBuzzLabels([])",
+        "expected": "[]",
+        "hidden": true
+      },
+      {
+        "name": "正の数がない",
+        "call": "fizzBuzzLabels([-1, 0, -15])",
+        "expected": "[]",
+        "hidden": true
+      },
+      {
+        "name": "順番を保つ",
+        "call": "fizzBuzzLabels([30, 7, 9, 1000])",
+        "expected": "[\"FizzBuzz\",\"7\",\"Fizz\",\"Buzz\"]",
+        "hidden": true
+      }
+    ],
+    "rules": [
+      {
+        "pattern": "\\bfor\\b",
+        "max": 0,
+        "message": "for 文を使わない"
+      },
+      {
+        "pattern": "\\bwhile\\b",
+        "max": 0,
+        "message": "while 文を使わない"
+      },
+      {
+        "pattern": "\\.filter\\(",
+        "min": 1,
+        "message": "filter を使う"
+      },
+      {
+        "pattern": "\\.map\\(",
+        "min": 1,
+        "message": "map を使う"
+      },
+      {
+        "pattern": "\\.push\\(",
+        "max": 0,
+        "message": "push を使わない"
+      }
+    ]
+  },
+  "hints": [
+    "初期コードの処理は「0 以下を除く」と「1つの数を文字列に変える」の2つに分けられます。前者が `filter`、後者が `map` にあたります。",
+    "1つの数を文字列に変える関数 `toLabel(n)` を先に作り、`if` と `return` で書くと、`map(toLabel)` のように関数をそのまま渡せます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.js",
+        "code": "function toLabel(n) {\n  if (n % 15 === 0) return \"FizzBuzz\";\n  if (n % 3 === 0) return \"Fizz\";\n  if (n % 5 === 0) return \"Buzz\";\n  return String(n);\n}\n\nexport function fizzBuzzLabels(nums) {\n  return nums.filter((n) => n > 0).map(toLabel);\n}\n"
+      }
+    ],
+    "explanation": "ループの中でしていたことを、役割ごとに分けました。\n\n- `if (n <= 0) continue;`（要素を飛ばす）→ `filter((n) => n > 0)`（残す条件を書く）\n- `if … push(\"Fizz\") …`（変換して追加）→ `map(toLabel)`（変換のしかたを書く）\n\n変換を `toLabel` という関数に分けたので、`if` の中で `push` する代わりに `return` で値を返すだけになり、`else` も要らなくなりました。`map` には `toLabel` をそのまま渡せます。\n\n`continue` で「飛ばす条件」を書いていたのが、`filter` では「残す条件」（`n > 0`）になる点に注意してください。条件が逆になります。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-20",
+    "purpose": "for 文と push で書いたループを、filter と map に分けて書き換え、配列のメソッドで処理の意図を表せるようにする",
+    "basedOnReview": "2026-W51"
+  }
+}

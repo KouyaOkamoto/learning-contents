@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "id": "java-algo-recursive-digital-root",
+  "language": "java",
+  "title": "各桁の和を1桁になるまで繰り返す（数字根）を再帰で求める",
+  "difficulty": 2,
+  "tags": [
+    "アルゴリズム",
+    "再帰"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "0 以上の整数 `n` について、「各桁の和を求める」ことを、結果が1桁になるまで繰り返したときの値（数字根）を返す `Solution.digitalRoot` を、**再帰**で書いてください（`for` 文・`while` 文は使えません）。\n\nたとえば 38 は、3 + 8 = 11、1 + 1 = 2 なので、答えは 2 です。\n\n次の2つのメソッドに分けて考えると書きやすくなります。どちらも再帰で書きます。\n\n- `digitSum(n)`: `n` の各桁の和（`n % 10` が1の位、`n / 10` が残りの桁）\n- `digitalRoot(n)`: `n` が1桁ならそのまま、そうでなければ `digitSum(n)` の数字根\n\n## 制約\n\n- 0 ≤ `n` ≤ 10^18\n\n## 例\n\n```java\nSolution.digitalRoot(38)         // => 2\nSolution.digitalRoot(0)          // => 0\nSolution.digitalRoot(123456789)  // => 9（45 → 9）\n```\n",
+  "files": [
+    {
+      "name": "Solution.java",
+      "code": "public class Solution {\n\n    static long digitalRoot(long n) {\n        // ここに書く\n        return 0;\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "Solution.digitalRoot(38)",
+        "expected": "2"
+      },
+      {
+        "name": "例2: 0",
+        "call": "Solution.digitalRoot(0)",
+        "expected": "0"
+      },
+      {
+        "name": "例3",
+        "call": "Solution.digitalRoot(123456789)",
+        "expected": "9"
+      },
+      {
+        "name": "1桁",
+        "call": "Solution.digitalRoot(7)",
+        "expected": "7",
+        "hidden": true
+      },
+      {
+        "name": "2回で1桁",
+        "call": "Solution.digitalRoot(4321)",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "name": "10",
+        "call": "Solution.digitalRoot(10)",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "name": "9 が18個",
+        "call": "Solution.digitalRoot(999999999999999999L)",
+        "expected": "9",
+        "hidden": true
+      },
+      {
+        "name": "10の18乗",
+        "call": "Solution.digitalRoot(1000000000000000000L)",
+        "expected": "1",
+        "hidden": true
+      }
+    ],
+    "rules": [
+      {
+        "pattern": "\\bfor\\b",
+        "max": 0,
+        "message": "for 文を使わず、再帰で書く"
+      },
+      {
+        "pattern": "\\bwhile\\b",
+        "max": 0,
+        "message": "while 文を使わず、再帰で書く"
+      }
+    ]
+  },
+  "hints": [
+    "`digitSum` の終わりの条件は `n == 0`（桁が残っていない）で、そのときは 0 を返します。それ以外は `n % 10 + digitSum(n / 10)` です。",
+    "`digitalRoot` の終わりの条件は `n < 10` です。それ以外は `digitalRoot(digitSum(n))` を返します。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Solution.java",
+        "code": "public class Solution {\n\n    static long digitalRoot(long n) {\n        if (n < 10) {\n            return n;\n        }\n        return digitalRoot(digitSum(n));\n    }\n\n    static long digitSum(long n) {\n        if (n == 0) {\n            return 0;\n        }\n        return n % 10 + digitSum(n / 10);\n    }\n}\n"
+      }
+    ],
+    "explanation": "2つの再帰を組み合わせています。\n\n- `digitSum(n)` は「1の位 `n % 10`」と「残りの桁 `n / 10` の各桁の和」に分けます。桁がなくなった（`n == 0`）ら 0 です\n- `digitalRoot(n)` は、1桁なら答え、そうでなければ各桁の和をとった数の数字根です\n\nループで書くと「各桁の和を求めるループ」を「1桁になるまで繰り返すループ」で包む2重ループになりますが、再帰ではそれぞれを「1つ小さい問題」として素直に書けます。10^18 でも各桁の和は 162 以下なので、再帰はすぐに終わります。\n\nなお、数字根は `n == 0 ? 0 : 1 + (n - 1) % 9` という式でも求められます（9 で割った余りとの関係）。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-20",
+    "purpose": "% と / で桁を分ける処理を再帰で書き、2つの再帰メソッドを組み合わせて使えるようにする",
+    "basedOnReview": "2026-W51"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "python-str-remove-vowels",
+  "language": "python",
+  "title": "母音を取り除いた文字列を組み立てる",
+  "difficulty": 1,
+  "tags": [
+    "文字列",
+    "ループ",
+    "基本"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "文字列 `s` から母音（`a` `e` `i` `o` `u` と、その大文字 `A` `E` `I` `O` `U`）を取り除いた文字列を返す `remove_vowels` を書いてください。母音以外の文字は、順番を変えずにそのまま残します。\n\n## 制約\n\n- `s` は英字・空白・記号からなる、長さ 0 以上 1000 以下の文字列\n\n## 例\n\n```python\nremove_vowels(\"programming\")  # => 'prgrmmng'\nremove_vowels(\"Hello World\")  # => 'Hll Wrld'\nremove_vowels(\"\")             # => ''\n```\n",
+  "files": [
+    {
+      "name": "main.py",
+      "code": "def remove_vowels(s: str) -> str:\n    # ここに書く\n    return \"\"\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "remove_vowels(\"programming\")",
+        "expected": "'prgrmmng'"
+      },
+      {
+        "name": "例2: 大文字と空白",
+        "call": "remove_vowels(\"Hello World\")",
+        "expected": "'Hll Wrld'"
+      },
+      {
+        "name": "例3: 空文字列",
+        "call": "remove_vowels(\"\")",
+        "expected": "''"
+      },
+      {
+        "name": "母音だけ",
+        "call": "remove_vowels(\"AEIOUaeiou\")",
+        "expected": "''",
+        "hidden": true
+      },
+      {
+        "name": "母音なし",
+        "call": "remove_vowels(\"rhythm\")",
+        "expected": "'rhythm'",
+        "hidden": true
+      },
+      {
+        "name": "記号を含む",
+        "call": "remove_vowels(\"I love Python!\")",
+        "expected": "' lv Pythn!'",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "結果を入れる変数を空文字列で用意し、母音でない文字だけを足していきます。",
+    "`ch in \"aeiouAEIOU\"` で、`ch` が母音かどうかを調べられます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.py",
+        "code": "VOWELS = \"aeiouAEIOU\"\n\n\ndef remove_vowels(s: str) -> str:\n    result = \"\"\n    for ch in s:\n        if ch not in VOWELS:\n            result += ch\n    return result\n"
+      }
+    ],
+    "explanation": "`in` 演算子は、文字列に対して使うと「その文字（部分文字列）が含まれているか」を調べます。母音を並べた文字列 `\"aeiouAEIOU\"` を用意しておけば、`ch not in VOWELS` で「母音でない」を1つの条件で書けます。\n\n`ch.lower() in \"aeiou\"` のように、小文字にそろえてから調べる書き方もあります。\n\n内包表記と `join` を使うと `return \"\".join(ch for ch in s if ch not in VOWELS)` とも書けます。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-20",
+    "purpose": "in 演算子で文字を判定し、条件に合う文字だけを連結して文字列を組み立てる",
+    "basedOnReview": "2026-W51"
+  }
+}

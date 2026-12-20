@@ -969,7 +969,257 @@
         "TryParse",
         "文字列"
       ]
+    },
+    {
+      "id": "python-str-count-char",
+      "language": "python",
+      "path": "problems/python/python-str-count-char.json",
+      "title": "文字列の中にある指定の文字を for 文で数える",
+      "difficulty": 1,
+      "tags": [
+        "文字列",
+        "ループ",
+        "基本"
+      ]
+    },
+    {
+      "id": "python-str-find-positions",
+      "language": "python",
+      "path": "problems/python/python-str-find-positions.json",
+      "title": "指定の文字が現れる位置（インデックス）をすべて求める",
+      "difficulty": 1,
+      "tags": [
+        "文字列",
+        "ループ",
+        "基本"
+      ]
+    },
+    {
+      "id": "python-str-alternate-case",
+      "language": "python",
+      "path": "problems/python/python-str-alternate-case.json",
+      "title": "文字を交互に大文字・小文字にした文字列を組み立てる",
+      "difficulty": 1,
+      "tags": [
+        "文字列",
+        "ループ",
+        "基本"
+      ]
+    },
+    {
+      "id": "python-str-remove-vowels",
+      "language": "python",
+      "path": "problems/python/python-str-remove-vowels.json",
+      "title": "母音を取り除いた文字列を組み立てる",
+      "difficulty": 1,
+      "tags": [
+        "文字列",
+        "ループ",
+        "基本"
+      ]
+    },
+    {
+      "id": "python-dict-top-vote",
+      "language": "python",
+      "path": "problems/python/python-dict-top-vote.json",
+      "title": "投票を集計して最多得票の名前を求める",
+      "difficulty": 1,
+      "tags": [
+        "配列",
+        "辞書",
+        "ループ"
+      ]
+    },
+    {
+      "id": "python-dict-group-by-length",
+      "language": "python",
+      "path": "problems/python/python-dict-group-by-length.json",
+      "title": "単語を文字数ごとに辞書にまとめる",
+      "difficulty": 1,
+      "tags": [
+        "配列",
+        "辞書",
+        "ループ"
+      ]
+    },
+    {
+      "id": "python-dict-total-by-name",
+      "language": "python",
+      "path": "problems/python/python-dict-total-by-name.json",
+      "title": "名前と点数の組から、名前ごとの合計を求める",
+      "difficulty": 1,
+      "tags": [
+        "配列",
+        "辞書",
+        "ループ"
+      ]
+    },
+    {
+      "id": "python-algo-longest-run",
+      "language": "python",
+      "path": "problems/python/python-algo-longest-run.json",
+      "title": "いちばん長く続く同じ文字とその長さを求める",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "文字列",
+        "ループ"
+      ]
+    },
+    {
+      "id": "python-algo-summarize-ranges",
+      "language": "python",
+      "path": "problems/python/python-algo-summarize-ranges.json",
+      "title": "連続する整数を「始まり-終わり」の範囲にまとめる",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "文字列",
+        "ループ"
+      ]
+    },
+    {
+      "id": "c-algo-sum-average",
+      "language": "c",
+      "path": "problems/c/c-algo-sum-average.json",
+      "title": "配列に読み込んで合計と平均を求める",
+      "difficulty": 1,
+      "tags": [
+        "アルゴリズム",
+        "配列",
+        "ループ",
+        "入出力"
+      ]
+    },
+    {
+      "id": "c-algo-count-above-average",
+      "language": "c",
+      "path": "problems/c/c-algo-count-above-average.json",
+      "title": "平均より大きい要素の個数を数える",
+      "difficulty": 1,
+      "tags": [
+        "アルゴリズム",
+        "配列",
+        "ループ",
+        "入出力"
+      ]
+    },
+    {
+      "id": "c-algo-max-position",
+      "language": "c",
+      "path": "problems/c/c-algo-max-position.json",
+      "title": "最大値と、その位置・個数を求める",
+      "difficulty": 1,
+      "tags": [
+        "アルゴリズム",
+        "配列",
+        "ループ",
+        "入出力"
+      ]
+    },
+    {
+      "id": "java-algo-recursive-power",
+      "language": "java",
+      "path": "problems/java/java-algo-recursive-power.json",
+      "title": "累乗の余りを再帰で求める（繰り返し二乗法）",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "再帰"
+      ]
+    },
+    {
+      "id": "java-algo-recursive-lcm",
+      "language": "java",
+      "path": "problems/java/java-algo-recursive-lcm.json",
+      "title": "配列のすべての数の最小公倍数を再帰で求める",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "再帰"
+      ]
+    },
+    {
+      "id": "java-algo-recursive-digital-root",
+      "language": "java",
+      "path": "problems/java/java-algo-recursive-digital-root.json",
+      "title": "各桁の和を1桁になるまで繰り返す（数字根）を再帰で求める",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "再帰"
+      ]
+    },
+    {
+      "id": "cpp-basic-triangle-type",
+      "language": "cpp",
+      "path": "problems/cpp/cpp-basic-triangle-type.json",
+      "title": "3辺の長さから三角形の種類を判定する",
+      "difficulty": 2,
+      "tags": [
+        "基本",
+        "入出力",
+        "条件分岐"
+      ]
+    },
+    {
+      "id": "cpp-basic-compare-times",
+      "language": "cpp",
+      "path": "problems/cpp/cpp-basic-compare-times.json",
+      "title": "2つの時刻のどちらが早いかと、その差を求める",
+      "difficulty": 2,
+      "tags": [
+        "基本",
+        "入出力",
+        "条件分岐"
+      ]
+    },
+    {
+      "id": "csharp-algo-reverse-digits",
+      "language": "csharp",
+      "path": "problems/csharp/csharp-algo-reverse-digits.json",
+      "title": "整数の桁を逆順に並べた数を求める",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "ループ",
+        "整数"
+      ]
+    },
+    {
+      "id": "csharp-algo-palindrome-number",
+      "language": "csharp",
+      "path": "problems/csharp/csharp-algo-palindrome-number.json",
+      "title": "整数が回文数かどうかを判定する",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "ループ",
+        "整数"
+      ]
+    },
+    {
+      "id": "javascript-array-passing-labels",
+      "language": "javascript",
+      "path": "problems/javascript/javascript-array-passing-labels.json",
+      "title": "合格した人だけを選んで「名前(点数)」の配列にする",
+      "difficulty": 2,
+      "tags": [
+        "配列",
+        "ループ"
+      ]
+    },
+    {
+      "id": "javascript-array-fizzbuzz-refactor",
+      "language": "javascript",
+      "path": "problems/javascript/javascript-array-fizzbuzz-refactor.json",
+      "title": "FizzBuzz のループを filter と map に書き換える",
+      "difficulty": 2,
+      "tags": [
+        "配列",
+        "ループ"
+      ]
     }
   ],
-  "updatedAt": "2026-12-17T18:00:00+09:00"
+  "updatedAt": "2026-12-20T18:00:00+09:00"
 }

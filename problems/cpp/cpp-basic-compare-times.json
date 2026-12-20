@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "cpp-basic-compare-times",
+  "language": "cpp",
+  "title": "2つの時刻のどちらが早いかと、その差を求める",
+  "difficulty": 2,
+  "tags": [
+    "基本",
+    "入出力",
+    "条件分岐"
+  ],
+  "estimatedMinutes": 15,
+  "statement": "同じ日の2つの時刻 H1時M1分 と H2時M2分 を読み、どちらが早いかと、2つの時刻の差（分）を出力してください。\n\n## 入力\n\n1行に H1, M1, H2, M2 が空白区切りで与えられます。\n\n## 出力\n\n1行目に、1つ目の時刻のほうが早ければ `first`、2つ目の時刻のほうが早ければ `second`、同じなら `same` と出力してください。\n\n2行目に、2つの時刻の差を分で出力してください（0 以上の整数）。\n\n## 制約\n\n- 0 ≤ H1, H2 ≤ 23\n- 0 ≤ M1, M2 ≤ 59\n\n## 例1\n\n入力:\n\n```\n9 30 10 15\n```\n\n出力:\n\n```\nfirst\n45\n```\n\n## 例2\n\n入力:\n\n```\n23 59 0 0\n```\n\n出力:\n\n```\nsecond\n1439\n```\n\n## 例3\n\n入力:\n\n```\n12 0 12 0\n```\n\n出力:\n\n```\nsame\n0\n```\n",
+  "files": [
+    {
+      "name": "main.cpp",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // ここに書く\n    return 0;\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "io",
+    "testCases": [
+      {
+        "name": "例1",
+        "input": "9 30 10 15\n",
+        "expectedOutput": "first\n45\n"
+      },
+      {
+        "name": "例2",
+        "input": "23 59 0 0\n",
+        "expectedOutput": "second\n1439\n"
+      },
+      {
+        "name": "例3",
+        "input": "12 0 12 0\n",
+        "expectedOutput": "same\n0\n"
+      },
+      {
+        "name": "時が同じで分が違う",
+        "input": "8 6 8 5\n",
+        "expectedOutput": "second\n1\n",
+        "hidden": true
+      },
+      {
+        "name": "時は早いが分は大きい",
+        "input": "9 59 10 0\n",
+        "expectedOutput": "first\n1\n",
+        "hidden": true
+      },
+      {
+        "name": "1日の端から端",
+        "input": "0 0 23 59\n",
+        "expectedOutput": "first\n1439\n",
+        "hidden": true
+      },
+      {
+        "name": "2つ目が早い",
+        "input": "14 20 9 45\n",
+        "expectedOutput": "second\n275\n",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "時と分を別々に比べると、「時が同じなら分を比べる」という場合分けが必要になります。",
+    "どちらの時刻も「0時0分から何分たったか」（`h * 60 + m`）に直すと、1回の比較で早い・遅いがわかり、差も引き算で求められます。",
+    "差は、大きいほうから小さいほうを引くか、`<cstdlib>` の `abs` を使います。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "main.cpp",
+        "code": "#include <iostream>\n#include <cstdlib>\nusing namespace std;\n\nint main() {\n    int h1, m1, h2, m2;\n    cin >> h1 >> m1 >> h2 >> m2;\n\n    int t1 = h1 * 60 + m1;\n    int t2 = h2 * 60 + m2;\n\n    if (t1 < t2) {\n        cout << \"first\" << endl;\n    } else if (t1 > t2) {\n        cout << \"second\" << endl;\n    } else {\n        cout << \"same\" << endl;\n    }\n    cout << abs(t1 - t2) << endl;\n    return 0;\n}\n"
+      }
+    ],
+    "explanation": "時刻を「0時0分からの分」という1つの数に直すのがポイントです。時と分のまま比べると `if (h1 < h2) … else if (h1 == h2 && m1 < m2) …` のように条件が増え、間違えやすくなります。比べやすい形にそろえてから比べると、条件分岐が単純になります。\n\n差も `t1 - t2` の絶対値で求められます。`abs` は `<cstdlib>` にあります。\n\n`cin >> h1 >> m1 >> h2 >> m2;` のように、空白で区切られた複数の値は1つの `cin` に続けて読めます。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-20",
+    "purpose": "cin で複数の値を読み、比べやすい形に変換してから if と比較で処理を分けられるようにする",
+    "basedOnReview": "2026-W51"
+  }
+}
