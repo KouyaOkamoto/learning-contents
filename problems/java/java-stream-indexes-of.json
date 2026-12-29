@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "java-stream-indexes-of",
+  "language": "java",
+  "title": "IntStream.range で、目的の単語が現れる位置を集める",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "Stream API",
+    "リスト"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "単語のリスト `words` の中で、`target` と等しい単語が現れる位置（0 から数える添字）を、小さい順のリストにして返す `Solution.indexesOf` を書いてください。\n\n`for` 文は使わず、`IntStream.range` で添字の Stream を作って書いてください。\n\n## 制約\n\n- `words` の長さは 0 以上 1000 以下\n- 各単語と `target` は英小文字からなる文字列\n\n## 例\n\n```java\nSolution.indexesOf(List.of(\"a\", \"b\", \"a\", \"c\", \"a\"), \"a\")  // => [0, 2, 4]\nSolution.indexesOf(List.of(\"a\", \"b\"), \"z\")                 // => []\n```\n",
+  "files": [
+    {
+      "name": "Solution.java",
+      "code": "import java.util.*;\nimport java.util.stream.*;\n\npublic class Solution {\n\n    static List<Integer> indexesOf(List<String> words, String target) {\n        // ここに書く\n        return List.of();\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "Solution.indexesOf(List.of(\"a\", \"b\", \"a\", \"c\", \"a\"), \"a\")",
+        "expected": "[0, 2, 4]"
+      },
+      {
+        "name": "例2: ない",
+        "call": "Solution.indexesOf(List.of(\"a\", \"b\"), \"z\")",
+        "expected": "[]"
+      },
+      {
+        "name": "空のリスト",
+        "call": "Solution.indexesOf(List.of(), \"a\")",
+        "expected": "[]",
+        "hidden": true
+      },
+      {
+        "name": "全部",
+        "call": "Solution.indexesOf(List.of(\"x\", \"x\", \"x\"), \"x\")",
+        "expected": "[0, 1, 2]",
+        "hidden": true
+      },
+      {
+        "name": "部分一致は含めない",
+        "call": "Solution.indexesOf(List.of(\"java\", \"javascript\", \"java\"), \"java\")",
+        "expected": "[0, 2]",
+        "hidden": true
+      }
+    ],
+    "rules": [
+      {
+        "pattern": "\\bfor\\b",
+        "max": 0,
+        "message": "for 文を使わず、Stream API で書く"
+      },
+      {
+        "pattern": "\\bwhile\\b",
+        "max": 0,
+        "message": "while 文を使わない"
+      },
+      {
+        "pattern": "\\.stream\\(\\)|IntStream",
+        "min": 1,
+        "message": "Stream API を使う"
+      }
+    ]
+  },
+  "hints": [
+    "`IntStream.range(0, words.size())` は 0, 1, …, size-1 の `IntStream` を作ります。",
+    "`.filter(i -> words.get(i).equals(target))` で位置を絞り込みます。文字列は `==` ではなく `equals` で比べます。",
+    "`IntStream` のままでは `toList()` が使えないので、`.boxed()` で `Stream<Integer>` にしてから `.toList()` します。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Solution.java",
+        "code": "import java.util.*;\nimport java.util.stream.*;\n\npublic class Solution {\n\n    static List<Integer> indexesOf(List<String> words, String target) {\n        return IntStream.range(0, words.size())\n            .filter(i -> words.get(i).equals(target))\n            .boxed()\n            .toList();\n    }\n}\n"
+      }
+    ],
+    "explanation": "Stream では要素の位置がわからないので、位置が必要なときは「添字の Stream」を `IntStream.range(0, size)` で作り、添字から要素を `get(i)` で取り出します。Python の `[i for i, w in enumerate(words) if w == target]` に当たる書き方です。\n\n`IntStream` は `int` の Stream なので、`List<Integer>` にするには `boxed()` で `Integer` に変換します。\n\n現れる位置ではなく「含まれるかどうか」だけを知りたいなら、`words.stream().anyMatch(w -> w.equals(target))` と書けます（`contains` でも同じです）。`anyMatch` は見つかった時点で止まります。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-29",
+    "purpose": "IntStream.range で添字を扱い、boxed でリストにする書き方と、anyMatch との使い分けを身につける",
+    "basedOnReview": "2026-W52"
+  }
+}

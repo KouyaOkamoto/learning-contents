@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "java-stream-filter-map-upper",
+  "language": "java",
+  "title": "Stream の filter と map で、長い単語だけを大文字にして集める",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "Stream API",
+    "リスト"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "単語のリスト `words` のうち、長さが `minLen` 以上の単語だけを選び、大文字にしたリストを返す `Solution.longWordsUpper` を書いてください。並び順は `words` と同じです。\n\n`for` 文は使わず、`stream()` → `filter`（絞り込み）→ `map`（変換）→ `toList()` の1つの流れで書いてください。\n\n## 制約\n\n- `words` の長さは 0 以上 1000 以下\n- 各単語は英小文字からなる、長さ 0 以上 20 以下の文字列\n- 0 ≤ `minLen` ≤ 20\n\n## 例\n\n```java\nSolution.longWordsUpper(List.of(\"go\", \"java\", \"sql\", \"kotlin\"), 4)\n// => [\"JAVA\", \"KOTLIN\"]\n```\n",
+  "files": [
+    {
+      "name": "Solution.java",
+      "code": "import java.util.*;\nimport java.util.stream.*;\n\npublic class Solution {\n\n    static List<String> longWordsUpper(List<String> words, int minLen) {\n        // ここに書く\n        return List.of();\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "Solution.longWordsUpper(List.of(\"go\", \"java\", \"sql\", \"kotlin\"), 4)",
+        "expected": "[\"JAVA\", \"KOTLIN\"]"
+      },
+      {
+        "name": "空のリスト",
+        "call": "Solution.longWordsUpper(List.of(), 3)",
+        "expected": "[]",
+        "hidden": true
+      },
+      {
+        "name": "どれも短い",
+        "call": "Solution.longWordsUpper(List.of(\"a\", \"bb\"), 3)",
+        "expected": "[]",
+        "hidden": true
+      },
+      {
+        "name": "minLen が 0",
+        "call": "Solution.longWordsUpper(List.of(\"\", \"x\"), 0)",
+        "expected": "[\"\", \"X\"]",
+        "hidden": true
+      },
+      {
+        "name": "ちょうどの長さ",
+        "call": "Solution.longWordsUpper(List.of(\"abc\", \"ab\", \"abcd\"), 3)",
+        "expected": "[\"ABC\", \"ABCD\"]",
+        "hidden": true
+      }
+    ],
+    "rules": [
+      {
+        "pattern": "\\bfor\\b",
+        "max": 0,
+        "message": "for 文を使わず、Stream API で書く"
+      },
+      {
+        "pattern": "\\bwhile\\b",
+        "max": 0,
+        "message": "while 文を使わない"
+      },
+      {
+        "pattern": "\\.stream\\(\\)|IntStream",
+        "min": 1,
+        "message": "Stream API を使う"
+      }
+    ]
+  },
+  "hints": [
+    "`words.stream()` で Stream を作り、`.filter(w -> w.length() >= minLen)` で絞り込みます。",
+    "`.map(String::toUpperCase)` で各要素を大文字にし、`.toList()` でリストにします。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Solution.java",
+        "code": "import java.util.*;\nimport java.util.stream.*;\n\npublic class Solution {\n\n    static List<String> longWordsUpper(List<String> words, int minLen) {\n        return words.stream()\n            .filter(w -> w.length() >= minLen)\n            .map(String::toUpperCase)\n            .toList();\n    }\n}\n"
+      }
+    ],
+    "explanation": "「絞り込んでから変換する」処理は、`filter` → `map` の順につなげると、書いた順に読めます。Python の内包表記 `[w.upper() for w in words if len(w) >= min_len]` と同じ処理です。\n\n`String::toUpperCase` はメソッド参照で、`w -> w.toUpperCase()` と同じ意味です。引数をそのままメソッドに渡すだけのラムダ式は、メソッド参照で短く書けます。\n\n`toList()` は Java 16 から使える書き方で、変更できないリストを返します。変更できるリストが欲しいときは `collect(Collectors.toList())` を使います。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-29",
+    "purpose": "Stream の filter と map を1つの流れにまとめ、絞り込みと変換をループなしで短く書けるようにする（Python の内包表記に当たる書き方）",
+    "basedOnReview": "2026-W52"
+  }
+}

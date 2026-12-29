@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "java-sieve-count-primes-in-range",
+  "language": "java",
+  "title": "ふるいで、lo 以上 hi 以下の素数の個数を求める",
+  "difficulty": 2,
+  "tags": [
+    "アルゴリズム",
+    "素数",
+    "配列"
+  ],
+  "estimatedMinutes": 20,
+  "statement": "`lo` 以上 `hi` 以下の素数の個数を返す `Solution.countPrimes` を書いてください。\n\n1つずつ割り算で素数か調べるのではなく、**エラトステネスのふるい**を使ってください。`boolean` の配列を用意して、2 から順に「素数の倍数」に印（`false`）を付けていき、最後まで印の付かなかった数が素数です。割り算の余り `%` は使えません。\n\n## 制約\n\n- 1 ≤ `lo` ≤ `hi` ≤ 10^6\n\n## 例\n\n```java\nSolution.countPrimes(1, 10)   // => 4（2, 3, 5, 7）\nSolution.countPrimes(10, 20)  // => 4（11, 13, 17, 19）\nSolution.countPrimes(1, 1)    // => 0（1 は素数ではない）\n```\n",
+  "files": [
+    {
+      "name": "Solution.java",
+      "code": "import java.util.*;\n\npublic class Solution {\n\n    static int countPrimes(int lo, int hi) {\n        // ここに書く\n        return 0;\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "Solution.countPrimes(1, 10)",
+        "expected": "4"
+      },
+      {
+        "name": "例2",
+        "call": "Solution.countPrimes(10, 20)",
+        "expected": "4"
+      },
+      {
+        "name": "例3: 1 だけ",
+        "call": "Solution.countPrimes(1, 1)",
+        "expected": "0"
+      },
+      {
+        "name": "2 だけ",
+        "call": "Solution.countPrimes(2, 2)",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "name": "素数がない区間",
+        "call": "Solution.countPrimes(24, 28)",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "name": "平方数の手前",
+        "call": "Solution.countPrimes(1, 49)",
+        "expected": "15",
+        "hidden": true
+      },
+      {
+        "name": "10^6 まで",
+        "call": "Solution.countPrimes(1, 1000000)",
+        "expected": "78498",
+        "hidden": true
+      },
+      {
+        "name": "大きい区間の端",
+        "call": "Solution.countPrimes(999000, 1000000)",
+        "expected": "65",
+        "hidden": true
+      }
+    ],
+    "rules": [
+      {
+        "pattern": "%",
+        "max": 0,
+        "message": "割り算の余り（%）を使わず、ふるいで印を付ける"
+      }
+    ]
+  },
+  "hints": [
+    "`boolean[] isPrime = new boolean[hi + 1];` を用意し、`Arrays.fill(isPrime, true)` で全部に「素数かもしれない」印を付けてから、0 と 1 を `false` にします。",
+    "`i` を 2 から順に見て、`isPrime[i]` が `true` なら、`i * i, i * i + i, i * i + 2i, …` を `false` にします（`i` の倍数は素数ではない）。`i * i > hi` になったら止めてかまいません。",
+    "ふるい終わったら、`lo` から `hi` までの `true` の個数を数えます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Solution.java",
+        "code": "import java.util.*;\n\npublic class Solution {\n\n    static int countPrimes(int lo, int hi) {\n        boolean[] isPrime = sieve(hi);\n        int count = 0;\n        for (int i = lo; i <= hi; i++) {\n            if (isPrime[i]) {\n                count++;\n            }\n        }\n        return count;\n    }\n\n    /** isPrime[i] が true なら i は素数（0 ≤ i ≤ n） */\n    static boolean[] sieve(int n) {\n        boolean[] isPrime = new boolean[n + 1];\n        Arrays.fill(isPrime, true);\n        isPrime[0] = false;\n        if (n >= 1) {\n            isPrime[1] = false;\n        }\n        for (int i = 2; (long) i * i <= n; i++) {\n            if (isPrime[i]) {\n                for (int j = i * i; j <= n; j += i) {\n                    isPrime[j] = false; // i の倍数に印を付ける\n                }\n            }\n        }\n        return isPrime;\n    }\n}\n"
+      }
+    ],
+    "explanation": "エラトステネスのふるいは、「素数を見つけたら、その倍数をまとめて消す」方法です。割り算で1つずつ調べる方法（各数について √n まで割ってみる）は全体で O(n√n) かかりますが、ふるいは O(n log log n) で、10^6 までなら一瞬です。\n\n倍数に印を付けるのを `i * i` から始めているのは、それより小さい `i` の倍数（`2i, 3i, …`）は、もっと小さい素数の倍数としてすでに印が付いているからです。同じ理由で、`i * i > n` になったら外側のループを止められます。`(long) i * i` としているのは、`i * i` が `int` の範囲を超えないようにするためです。\n\nふるいを `sieve(n)` というメソッドに分けておくと、次のゴールドバッハの問題のように、素数かどうかを何度も調べる問題にそのまま使えます。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-29",
+    "purpose": "割り算で絞り込む方法ではなく、真偽値の配列で倍数に印を付けていくエラトステネスのふるいを書けるようにする",
+    "basedOnReview": "2026-W52"
+  }
+}

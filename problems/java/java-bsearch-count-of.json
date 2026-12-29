@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "java-bsearch-count-of",
+  "language": "java",
+  "title": "ソート済みの配列に x がいくつあるかを二分探索で数える",
+  "difficulty": 2,
+  "tags": [
+    "アルゴリズム",
+    "二分探索",
+    "配列"
+  ],
+  "estimatedMinutes": 20,
+  "statement": "昇順に並んだ整数の配列 `a` に、`x` と等しい要素がいくつあるかを返す `Solution.countOf` を書いてください。\n\n同じ値は並んでいるので、「`x` 以上の最初の位置」と「`x` より大きい最初の位置」がわかれば、その差が個数です。\n\n配列の長さは最大 10^6 です。先頭から順に見るのではなく、**二分探索**で O(log n) で求めてください（`for` 文と `Arrays.binarySearch` は使えません）。\n\n書き始める前に、**探す区間を `[left, right)`（左端を含み、右端を含まない）にするか、`[left, right]`（両端を含む）にするか**を決め、コメントに書いておきましょう。\n\n## 制約\n\n- 0 ≤ `a.length` ≤ 10^6\n- `a` は昇順（同じ値が並ぶこともある）\n- -10^9 ≤ `a[i]`, `x` ≤ 10^9\n\n## 例\n\n```java\nSolution.countOf(new int[]{1, 3, 3, 3, 5}, 3)  // => 3\nSolution.countOf(new int[]{1, 3, 3, 3, 5}, 4)  // => 0\nSolution.countOf(new int[]{}, 1)               // => 0\n```\n",
+  "files": [
+    {
+      "name": "Solution.java",
+      "code": "public class Solution {\n\n    static int countOf(int[] a, int x) {\n        // ここに書く\n        return 0;\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "Solution.countOf(new int[]{1, 3, 3, 3, 5}, 3)",
+        "expected": "3"
+      },
+      {
+        "name": "例2: ない",
+        "call": "Solution.countOf(new int[]{1, 3, 3, 3, 5}, 4)",
+        "expected": "0"
+      },
+      {
+        "name": "例3: 空の配列",
+        "call": "Solution.countOf(new int[]{}, 1)",
+        "expected": "0"
+      },
+      {
+        "name": "要素1つ・ある",
+        "call": "Solution.countOf(new int[]{7}, 7)",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "name": "要素1つ・ない",
+        "call": "Solution.countOf(new int[]{7}, 8)",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "name": "すべて同じ値",
+        "call": "Solution.countOf(new int[]{2, 2, 2, 2}, 2)",
+        "expected": "4",
+        "hidden": true
+      },
+      {
+        "name": "先頭より小さい",
+        "call": "Solution.countOf(new int[]{5, 6}, -1000000000)",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "name": "末尾より大きい",
+        "call": "Solution.countOf(new int[]{5, 6}, 1000000000)",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "name": "100万要素",
+        "call": "Solution.countOf(IntStream.range(0, 1000000).map(i -> i / 3).toArray(), 5000)",
+        "expected": "3",
+        "hidden": true
+      },
+      {
+        "name": "100万要素・末尾",
+        "call": "Solution.countOf(IntStream.range(0, 1000000).map(i -> i / 3).toArray(), 333333)",
+        "expected": "1",
+        "hidden": true
+      }
+    ],
+    "rules": [
+      {
+        "pattern": "\\bfor\\b",
+        "max": 0,
+        "message": "先頭から順に調べる for 文を使わず、二分探索で書く"
+      },
+      {
+        "pattern": "binarySearch",
+        "max": 0,
+        "message": "Arrays.binarySearch を使わず、自分で二分探索を書く"
+      }
+    ]
+  },
+  "hints": [
+    "「`a[i] >= x` となる最小の添字」を返す `lowerBound` と、「`a[i] > x` となる最小の添字」を返す `upperBound` を、補助のメソッドとして `Solution` に追加します。",
+    "どちらも区間 `[left, right)`、`left = 0`、`right = a.length`、`while (left < right)` の同じ形で書けます。違うのは `<` か `<=` かだけです。",
+    "答えは `upperBound(a, x) - lowerBound(a, x)` です。`x` がなければ2つは同じ位置になり、差は 0 です。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Solution.java",
+        "code": "public class Solution {\n\n    static int countOf(int[] a, int x) {\n        return upperBound(a, x) - lowerBound(a, x);\n    }\n\n    /** a[i] >= x となる最小の i（なければ a.length） */\n    static int lowerBound(int[] a, int x) {\n        int left = 0;\n        int right = a.length;\n        while (left < right) {\n            int mid = left + (right - left) / 2;\n            if (a[mid] < x) {\n                left = mid + 1;\n            } else {\n                right = mid;\n            }\n        }\n        return left;\n    }\n\n    /** a[i] > x となる最小の i（なければ a.length） */\n    static int upperBound(int[] a, int x) {\n        int left = 0;\n        int right = a.length;\n        while (left < right) {\n            int mid = left + (right - left) / 2;\n            if (a[mid] <= x) {\n                left = mid + 1;\n            } else {\n                right = mid;\n            }\n        }\n        return left;\n    }\n}\n"
+      }
+    ],
+    "explanation": "`x` と等しい要素は、`lowerBound(a, x)` から `upperBound(a, x) - 1` までに並んでいます。区間 `[lowerBound, upperBound)` の長さがそのまま個数です。\n\n`x` が配列にない場合も、2つの境界は同じ位置（`x` を入れるべき位置）を指すので差は 0 になり、特別扱いは要りません。空の配列でも、どちらも 0 を返すので 0 です。\n\n「x を探す」のではなく「x の左端と右端の境界を探す」と考えると、端のケースが自然に扱えます。`Arrays.binarySearch` は同じ値が複数あるときにどれを返すか決まっていないので、個数を数える用途には使えません。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-29",
+    "purpose": "lowerBound と upperBound の2つの境界の差で個数を求め、境界を探す二分探索を部品として使えるようにする",
+    "basedOnReview": "2026-W52"
+  }
+}
