@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "java-sieve-goldbach-count",
+  "language": "java",
+  "title": "ふるいを使って、偶数を2つの素数の和で表す方法を数える",
+  "difficulty": 2,
+  "tags": [
+    "アルゴリズム",
+    "素数",
+    "配列"
+  ],
+  "estimatedMinutes": 20,
+  "statement": "4 以上の偶数 `n` を、2つの素数 `p`, `q`（`p ≤ q`）の和 `p + q` で表す方法が何通りあるかを返す `Solution.goldbachCount` を書いてください。\n\nたとえば 10 は 3 + 7 と 5 + 5 の2通りです（7 + 3 は 3 + 7 と同じなので数えません）。\n\nまず**エラトステネスのふるい**で `n` までの素数に印を付け、そのあと `p` と `n - p` がどちらも素数かを配列で調べてください。割り算の余り `%` は使えません。\n\n## 制約\n\n- 4 ≤ `n` ≤ 10^6\n- `n` は偶数\n\n## 例\n\n```java\nSolution.goldbachCount(4)   // => 1（2 + 2）\nSolution.goldbachCount(10)  // => 2（3 + 7, 5 + 5）\nSolution.goldbachCount(12)  // => 1（5 + 7）\n```\n",
+  "files": [
+    {
+      "name": "Solution.java",
+      "code": "import java.util.*;\n\npublic class Solution {\n\n    static int goldbachCount(int n) {\n        // ここに書く\n        return 0;\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "Solution.goldbachCount(4)",
+        "expected": "1"
+      },
+      {
+        "name": "例2",
+        "call": "Solution.goldbachCount(10)",
+        "expected": "2"
+      },
+      {
+        "name": "例3",
+        "call": "Solution.goldbachCount(12)",
+        "expected": "1"
+      },
+      {
+        "name": "6",
+        "call": "Solution.goldbachCount(6)",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "name": "100",
+        "call": "Solution.goldbachCount(100)",
+        "expected": "6",
+        "hidden": true
+      },
+      {
+        "name": "10000",
+        "call": "Solution.goldbachCount(10000)",
+        "expected": "127",
+        "hidden": true
+      },
+      {
+        "name": "10^6",
+        "call": "Solution.goldbachCount(1000000)",
+        "expected": "5402",
+        "hidden": true
+      }
+    ],
+    "rules": [
+      {
+        "pattern": "%",
+        "max": 0,
+        "message": "割り算の余り（%）を使わず、ふるいで印を付ける"
+      }
+    ]
+  },
+  "hints": [
+    "前の問題と同じふるいで、`boolean[] isPrime`（0 から n まで）を作ります。",
+    "`p` を 2 から `n / 2` まで動かし、`isPrime[p] && isPrime[n - p]` なら1通りと数えます。`p` を `n / 2` までにすると、`p ≤ q` の組だけを数えられます。",
+    "`p` が `n / 2` のとき `q = n - p = p` になり、5 + 5 のような同じ素数の組も数えられます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Solution.java",
+        "code": "import java.util.*;\n\npublic class Solution {\n\n    static int goldbachCount(int n) {\n        boolean[] isPrime = sieve(n);\n        int count = 0;\n        for (int p = 2; p <= n / 2; p++) {\n            if (isPrime[p] && isPrime[n - p]) {\n                count++;\n            }\n        }\n        return count;\n    }\n\n    /** isPrime[i] が true なら i は素数（0 ≤ i ≤ n） */\n    static boolean[] sieve(int n) {\n        boolean[] isPrime = new boolean[n + 1];\n        Arrays.fill(isPrime, true);\n        isPrime[0] = false;\n        if (n >= 1) {\n            isPrime[1] = false;\n        }\n        for (int i = 2; (long) i * i <= n; i++) {\n            if (isPrime[i]) {\n                for (int j = i * i; j <= n; j += i) {\n                    isPrime[j] = false; // i の倍数に印を付ける\n                }\n            }\n        }\n        return isPrime;\n    }\n}\n"
+      }
+    ],
+    "explanation": "ふるいを一度作っておくと、「この数は素数か」を `isPrime[x]` の配列参照だけで O(1) で調べられます。素数判定を何度も繰り返す問題では、最初にまとめてふるいを作るのが定番です。\n\n`p ≤ q` の組だけを数えるために、`p` を `n / 2` までにしています。`q = n - p` なので、`p ≤ n / 2` なら `p ≤ q` です。`p = n / 2` のとき（`n = 10` の 5 + 5）も含めるため、条件は `<=` にします。\n\n端のケースとして `n = 4`（2 + 2）を確かめておくと、範囲の終わりを `<` にしてしまう間違いに気づけます。\n\n「4 以上の偶数は2つの素数の和で表せる」というのがゴールドバッハ予想で、まだ証明されていませんが、とても大きな数まで確かめられています。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-29",
+    "purpose": "一度作ったふるいの配列を使い回して、素数かどうかを何度も O(1) で調べる使い方を身につける",
+    "basedOnReview": "2026-W52"
+  }
+}

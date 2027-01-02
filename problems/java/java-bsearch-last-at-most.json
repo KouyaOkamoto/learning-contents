@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "java-bsearch-last-at-most",
+  "language": "java",
+  "title": "ソート済みの配列で、x 以下の最後の位置を二分探索で求める",
+  "difficulty": 2,
+  "tags": [
+    "アルゴリズム",
+    "二分探索",
+    "配列"
+  ],
+  "estimatedMinutes": 20,
+  "statement": "昇順に並んだ整数の配列 `a` と整数 `x` が与えられます。`a[i] <= x` となる**最大の**添字 `i` を返す `Solution.lastAtMost` を書いてください。そのような要素がなければ `-1` を返します。\n\nたとえば値段の表から「予算 x で買える、いちばん高い品物」を探すときに使います。\n\n配列の長さは最大 10^6 です。先頭から順に見るのではなく、**二分探索**で O(log n) で求めてください（`for` 文と `Arrays.binarySearch` は使えません）。\n\n書き始める前に、**探す区間を `[left, right)`（左端を含み、右端を含まない）にするか、`[left, right]`（両端を含む）にするか**を決め、コメントに書いておきましょう。\n\n## 制約\n\n- 0 ≤ `a.length` ≤ 10^6\n- `a` は昇順（同じ値が並ぶこともある）\n- -10^9 ≤ `a[i]`, `x` ≤ 10^9\n\n## 例\n\n```java\nSolution.lastAtMost(new int[]{1, 3, 3, 5}, 3)  // => 2（3 の最後）\nSolution.lastAtMost(new int[]{1, 3, 3, 5}, 4)  // => 2\nSolution.lastAtMost(new int[]{1, 3, 3, 5}, 0)  // => -1（x 以下の要素がない）\n```\n",
+  "files": [
+    {
+      "name": "Solution.java",
+      "code": "public class Solution {\n\n    static int lastAtMost(int[] a, int x) {\n        // ここに書く\n        return -1;\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "Solution.lastAtMost(new int[]{1, 3, 3, 5}, 3)",
+        "expected": "2"
+      },
+      {
+        "name": "例2",
+        "call": "Solution.lastAtMost(new int[]{1, 3, 3, 5}, 4)",
+        "expected": "2"
+      },
+      {
+        "name": "例3: ない",
+        "call": "Solution.lastAtMost(new int[]{1, 3, 3, 5}, 0)",
+        "expected": "-1"
+      },
+      {
+        "name": "末尾",
+        "call": "Solution.lastAtMost(new int[]{1, 3, 3, 5}, 100)",
+        "expected": "3",
+        "hidden": true
+      },
+      {
+        "name": "空の配列",
+        "call": "Solution.lastAtMost(new int[]{}, 5)",
+        "expected": "-1",
+        "hidden": true
+      },
+      {
+        "name": "要素1つ・等しい",
+        "call": "Solution.lastAtMost(new int[]{4}, 4)",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "name": "要素1つ・小さい x",
+        "call": "Solution.lastAtMost(new int[]{4}, 3)",
+        "expected": "-1",
+        "hidden": true
+      },
+      {
+        "name": "すべて同じ値",
+        "call": "Solution.lastAtMost(new int[]{2, 2, 2}, 2)",
+        "expected": "2",
+        "hidden": true
+      },
+      {
+        "name": "100万要素",
+        "call": "Solution.lastAtMost(IntStream.range(0, 1000000).map(i -> i / 3).toArray(), 5000)",
+        "expected": "15002",
+        "hidden": true
+      },
+      {
+        "name": "100万要素・先頭より小さい",
+        "call": "Solution.lastAtMost(IntStream.range(0, 1000000).map(i -> i / 3).toArray(), -1)",
+        "expected": "-1",
+        "hidden": true
+      }
+    ],
+    "rules": [
+      {
+        "pattern": "\\bfor\\b",
+        "max": 0,
+        "message": "先頭から順に調べる for 文を使わず、二分探索で書く"
+      },
+      {
+        "pattern": "binarySearch",
+        "max": 0,
+        "message": "Arrays.binarySearch を使わず、自分で二分探索を書く"
+      }
+    ]
+  },
+  "hints": [
+    "「`a[i] <= x` となる最大の添字」は、「`a[i] > x` となる最小の添字」のちょうど1つ前です。",
+    "`upperBound` を `[left, right)` の形で書き、その結果から 1 を引きます。`upperBound` が 0 なら、答えは自然に -1 になります。",
+    "「最大の添字」を直接探そうとすると、`left = mid` と書くことになり、`left + 1 == right` のときに範囲が縮まず無限ループになりがちです。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Solution.java",
+        "code": "public class Solution {\n\n    static int lastAtMost(int[] a, int x) {\n        return upperBound(a, x) - 1;\n    }\n\n    /** a[i] > x となる最小の i（なければ a.length）。区間は [left, right) */\n    static int upperBound(int[] a, int x) {\n        int left = 0;\n        int right = a.length;\n        while (left < right) {\n            int mid = left + (right - left) / 2;\n            if (a[mid] <= x) {\n                left = mid + 1;\n            } else {\n                right = mid;\n            }\n        }\n        return left;\n    }\n}\n"
+      }
+    ],
+    "explanation": "「条件を満たす最後の位置」は、「条件を満たさない最初の位置 − 1」と言い換えられます。`a[i] <= x` を満たさない最初の位置は `upperBound(a, x)` なので、答えはその1つ前です。\n\nこう言い換えると、いつもの形（`right = mid` と `left = mid + 1`）だけで書けるので、新しい書き方を覚える必要がありません。x 以下の要素がないときは `upperBound` が 0 を返すので、答えは -1 になり、特別扱いも要りません。\n\n「最後の位置」を直接探す書き方（`left = mid` と `right = mid - 1`）もありますが、その場合は `mid = left + (right - left + 1) / 2` と切り上げないと無限ループになります。境界の問題は「最初の位置を探す形」1つに寄せておくと、迷う場面が減ります。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-29",
+    "purpose": "「最後の位置」を「最初の位置 − 1」に言い換え、いつもの二分探索の形だけで解けるようにする",
+    "basedOnReview": "2026-W52"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "java-stream-sum-stripped-length",
+  "language": "java",
+  "title": "mapToInt と sum で、前後の空白を除いた文字数の合計を求める",
+  "difficulty": 1,
+  "tags": [
+    "基本",
+    "Stream API",
+    "リスト"
+  ],
+  "estimatedMinutes": 10,
+  "statement": "文字列のリスト `lines` の各文字列から、前後の空白を取り除いた文字数を求め、その合計を返す `Solution.totalLength` を書いてください。\n\n`for` 文は使わず、`stream()` と `mapToInt`、`sum` で書いてください。\n\n## 制約\n\n- `lines` の長さは 0 以上 1000 以下\n- 各文字列は英字と半角空白からなる、長さ 0 以上 100 以下の文字列\n\n## 例\n\n```java\nSolution.totalLength(List.of(\" ab \", \"\", \"c\"))  // => 3（2 + 0 + 1）\nSolution.totalLength(List.of())                // => 0\n```\n",
+  "files": [
+    {
+      "name": "Solution.java",
+      "code": "import java.util.*;\nimport java.util.stream.*;\n\npublic class Solution {\n\n    static int totalLength(List<String> lines) {\n        // ここに書く\n        return 0;\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "Solution.totalLength(List.of(\" ab \", \"\", \"c\"))",
+        "expected": "3"
+      },
+      {
+        "name": "例2: 空のリスト",
+        "call": "Solution.totalLength(List.of())",
+        "expected": "0"
+      },
+      {
+        "name": "空白だけ",
+        "call": "Solution.totalLength(List.of(\"   \", \" \"))",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "name": "途中の空白は数える",
+        "call": "Solution.totalLength(List.of(\"  hello world  \"))",
+        "expected": "11",
+        "hidden": true
+      },
+      {
+        "name": "空白なし",
+        "call": "Solution.totalLength(List.of(\"Java\", \"Stream\"))",
+        "expected": "10",
+        "hidden": true
+      }
+    ],
+    "rules": [
+      {
+        "pattern": "\\bfor\\b",
+        "max": 0,
+        "message": "for 文を使わず、Stream API で書く"
+      },
+      {
+        "pattern": "\\bwhile\\b",
+        "max": 0,
+        "message": "while 文を使わない"
+      },
+      {
+        "pattern": "\\.stream\\(\\)|IntStream",
+        "min": 1,
+        "message": "Stream API を使う"
+      }
+    ]
+  },
+  "hints": [
+    "`String` の `strip()` で前後の空白を取り除けます（`trim()` でもこの問題では同じ結果です）。",
+    "`map` ではなく `mapToInt` を使うと `IntStream` になり、`sum()` で合計できます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Solution.java",
+        "code": "import java.util.*;\nimport java.util.stream.*;\n\npublic class Solution {\n\n    static int totalLength(List<String> lines) {\n        return lines.stream()\n            .map(String::strip)\n            .mapToInt(String::length)\n            .sum();\n    }\n}\n"
+      }
+    ],
+    "explanation": "数を合計したいときは、`mapToInt` で `IntStream`（`int` の Stream）にしてから `sum()` を呼びます。`map` のままだと `Stream<Integer>` で、`sum()` がありません。`IntStream` には `sum()` のほかに `max()`・`average()`・`count()` などもあります。\n\nPython の `sum(len(line.strip()) for line in lines)` に当たる書き方です。\n\n`.mapToInt(line -> line.strip().length())` と1つにまとめても正解です。リストが空のときは、`sum()` が 0 を返します。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-29",
+    "purpose": "mapToInt と sum で数値に変換して集計する書き方を身につけ、map と mapToInt を使い分けられるようにする",
+    "basedOnReview": "2026-W52"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "java-stack-remove-adjacent-pairs",
+  "language": "java",
+  "title": "隣り合う同じ文字の組を消すことを繰り返す",
+  "difficulty": 2,
+  "tags": [
+    "アルゴリズム",
+    "スタック",
+    "文字列"
+  ],
+  "estimatedMinutes": 20,
+  "statement": "文字列 `s` から、隣り合う同じ文字の組（`aa` など）を消すことを、消せる組がなくなるまで繰り返します。最後に残る文字列を返す `Solution.removePairs` を書いてください。\n\nたとえば `abbaca` は、`bb` を消すと `aaca`、`aa` を消すと `ca` になり、これ以上消せないので答えは `ca` です。\n\n文字列を何度も作り直すと遅くなります（長さ 10^5 で間に合いません）。**直前に残っている文字**と比べながら、1回の走査で求めてください。\n\n## 制約\n\n- `s` は英小文字からなる、長さ 0 以上 10^5 以下の文字列\n\n## 例\n\n```java\nSolution.removePairs(\"abbaca\")  // => \"ca\"\nSolution.removePairs(\"abccba\")  // => \"\"\nSolution.removePairs(\"aaa\")     // => \"a\"\n```\n",
+  "files": [
+    {
+      "name": "Solution.java",
+      "code": "import java.util.*;\n\npublic class Solution {\n\n    static String removePairs(String s) {\n        // ここに書く\n        return \"\";\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "Solution.removePairs(\"abbaca\")",
+        "expected": "\"ca\""
+      },
+      {
+        "name": "例2: すべて消える",
+        "call": "Solution.removePairs(\"abccba\")",
+        "expected": "\"\""
+      },
+      {
+        "name": "例3: 奇数個",
+        "call": "Solution.removePairs(\"aaa\")",
+        "expected": "\"a\""
+      },
+      {
+        "name": "空文字列",
+        "call": "Solution.removePairs(\"\")",
+        "expected": "\"\"",
+        "hidden": true
+      },
+      {
+        "name": "1文字",
+        "call": "Solution.removePairs(\"z\")",
+        "expected": "\"z\"",
+        "hidden": true
+      },
+      {
+        "name": "消すと新しい組ができる",
+        "call": "Solution.removePairs(\"azxxzy\")",
+        "expected": "\"ay\"",
+        "hidden": true
+      },
+      {
+        "name": "消せない",
+        "call": "Solution.removePairs(\"abcabc\")",
+        "expected": "\"abcabc\"",
+        "hidden": true
+      },
+      {
+        "name": "長い",
+        "call": "Solution.removePairs(\"ababababbbbbbbababaabbbbaaabaaabbaaabaababbbbbabbbabbaabbbbaababbabbababbbabbabaaaabaaabbbaabbbbabaaabaaabaabaababbbbabbaaabaabbababbbbbbababababaaabbbabbaabaaaabbbaabaaababbaabaabaababaaaaabaaababbabbabbaabbbbaabbbabbabbabaabababbabbbbbababaabbbaabababaabbbaabbbbbaabbaaaaabaabaababababbaababaabbbbabaabbaababaabbabbabbaaabbabaabbaabbaaaaabbbbaababaaaabbabbbabbaaabbbbabbbaabababababbbaaaaaabbababbbabaaaabaaabbbbabbabbbbbabababbaaabbaabababbabbababbabababbbabbbbbbaabbaaaaaaaabbaaaababbababbbababaabbabbbabaabababbabaabbaaababbabbbbabaaabbbabbbbabaaaabbbabaaabbbbabbaaaaabbaaaaaabbaabbbaaabbbaabbabbbbabaaaabaabababbaabbabbbababababaabbbbbbaabaabaaaaaabaabaaaaabbbaabbbaababbababbaaabbabaaaaabbaabbaaabbbabbaaaaaabaabbabbbbaabbaaabaababbabbabbbbabbaaabaaabaabbbabaaabaabaaaaaabbbaaaabaabaabaabbaaaaaababbbbaaabbababbbbbbaaabaabbabbabbabababaaababaaaaabaaaaaabaabbaaaababaabaabbabbaaabbbabbaaabbabaababbaaabbabaabbaaabababbbbbaabbbbabbbaaababaaaababbabbbaabaabbbabababababbbbaaaabbaaabaababbbbbbabbbbbbaabbbaabbaabababababaaaabaaabbbaaabababaaaaaababaaaababbabbabbabbbaaaaababaababababbababaabaaaaabbbabaaababbbbbabaabbaabbbbbabaaaaabaabaaabaaabaaababababbababababaaabbbababbabbababbbaabbbbbaaaaabbaabbbaabaaaaaababbbbaaabbababbbaaaaaabaaaaababaabbaabaabaaaaaaabaaabababbaabaaabaaababbbbbaabababbbbbbaababbabababbaaaababbbbababbabaaabbbbaababaababaabbababbbbbbaababababbabababbbaaaaaabbabaabababaabbbaabbabbaababaabaabbbabbbbabbabbbaaaaaabbabababababbbbaabaaabbbabbbbaabaabaaabbaaabbbbabbabbababaaaa\")",
+        "expected": "\"babababababa\"",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "残っている文字をスタックに積んでいきます。新しい文字がスタックの先頭（直前に残っている文字）と同じなら、組になるので先頭を取り除き、新しい文字も積みません。",
+    "スタックが空のときは、比べる相手がいないので積むだけです。先頭を見る前に空かどうかを確かめます。",
+    "`StringBuilder` をスタックとして使うと、最後に `toString()` するだけで答えになります。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Solution.java",
+        "code": "import java.util.*;\n\npublic class Solution {\n\n    static String removePairs(String s) {\n        StringBuilder kept = new StringBuilder(); // スタックとして使う\n        for (char c : s.toCharArray()) {\n            int last = kept.length() - 1;\n            if (last >= 0 && kept.charAt(last) == c) {\n                kept.deleteCharAt(last); // 直前の文字と組になったので消す\n            } else {\n                kept.append(c);\n            }\n        }\n        return kept.toString();\n    }\n}\n"
+      }
+    ],
+    "explanation": "組を消すと、その前後の文字が新しく隣り合います（`azxxzy` で `xx` を消すと `zz` が隣り合う）。スタックに「いま残っている文字」を持っておけば、新しく隣り合う相手はいつもスタックの先頭なので、1回の走査で済みます。\n\nスタックの先頭を見る前に `last >= 0`（空でない）を確かめています。`&&` は左が偽なら右を評価しないので、空のときに `charAt(-1)` は呼ばれません。\n\n端のケース:\n\n- **空文字列・1文字**: 比べる相手がいないので、そのまま返します\n- **すべて消える**: 最後にスタックが空になり、空文字列を返します\n- **同じ文字が3つ**（`aaa`）: 1つ目と2つ目が組になって消え、3つ目が残ります\n\n`replace(\"aa\", \"\")` などで消せなくなるまで繰り返す書き方は、最悪で O(n^2) かかります。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-29",
+    "purpose": "スタックの先頭（直前に残っている要素）と比べて処理し、空のスタックを参照しないように確かめる書き方を身につける",
+    "basedOnReview": "2026-W52"
+  }
+}

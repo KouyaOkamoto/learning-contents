@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "java-stack-backspace",
+  "language": "java",
+  "title": "バックスペースを含む入力から、最後に残る文字列を求める",
+  "difficulty": 2,
+  "tags": [
+    "アルゴリズム",
+    "スタック",
+    "文字列"
+  ],
+  "estimatedMinutes": 20,
+  "statement": "キーボードで打った文字の並び `s` が与えられます。`#` はバックスペース（直前の1文字を消す）を表します。打ち終わったあとに残る文字列を返す `Solution.applyBackspace` を書いてください。\n\n消す文字がないとき（何も残っていないとき）の `#` は、何もしません。\n\n## 制約\n\n- `s` は英小文字と `#` からなる、長さ 0 以上 10^5 以下の文字列\n\n## 例\n\n```java\nSolution.applyBackspace(\"ab#c\")   // => \"ac\"\nSolution.applyBackspace(\"##a\")    // => \"a\"（最初の ## は何もしない）\nSolution.applyBackspace(\"a##b#\")  // => \"\"\n```\n",
+  "files": [
+    {
+      "name": "Solution.java",
+      "code": "import java.util.*;\n\npublic class Solution {\n\n    static String applyBackspace(String s) {\n        // ここに書く\n        return \"\";\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "Solution.applyBackspace(\"ab#c\")",
+        "expected": "\"ac\""
+      },
+      {
+        "name": "例2: 先頭の #",
+        "call": "Solution.applyBackspace(\"##a\")",
+        "expected": "\"a\""
+      },
+      {
+        "name": "例3: すべて消える",
+        "call": "Solution.applyBackspace(\"a##b#\")",
+        "expected": "\"\""
+      },
+      {
+        "name": "空文字列",
+        "call": "Solution.applyBackspace(\"\")",
+        "expected": "\"\"",
+        "hidden": true
+      },
+      {
+        "name": "# なし",
+        "call": "Solution.applyBackspace(\"abc\")",
+        "expected": "\"abc\"",
+        "hidden": true
+      },
+      {
+        "name": "# だけ",
+        "call": "Solution.applyBackspace(\"###\")",
+        "expected": "\"\"",
+        "hidden": true
+      },
+      {
+        "name": "交互",
+        "call": "Solution.applyBackspace(\"a#b#c#d\")",
+        "expected": "\"d\"",
+        "hidden": true
+      },
+      {
+        "name": "長い",
+        "call": "Solution.applyBackspace(\"bbaab##a#baaa#bba#baab#aab#####baa#bb#a#bbb#ba#aaaa#b##b#####ab#bbbba####aa#a###aaba##a#aababbbabab####aaa##a#bbabab#baabaa#bbb##b###aab###abb##aa###bba#bba##abab#a#aba#a#abbb#a#bb#aaa####bbbbbbaa#a##b#bab##bbbbaabaaaabaaa#bbabba##b#baaabaa##babbbba#aaaa##bab#abbb####aab#bbaab#bb#bab#aaaa#bbb##aab#ba#b##bbb#bab#aaa#bab#a###aab##a#b#aaaabb##bb#a#a#b#baa#baabaabbabbb##aa#abb#bb##bb##bb##a##aaaa#b###bb###ba###aaab#b#ba#baabaaa##abb##a#bb##aa##a##b#babaaabbbbaab#bab####aba##ababa###babbbaaaaaaa#babbaa##bbbabaa#bb#ba##ab#b#aa#b#b#ba#ba##baaa#aabaaaa#abbb###ba#abbab#baaabaaa#a#ab#aba#aabbbbab#aabaababa#b#bbab##babbabb#b#aaabbbb#####ba#abbaaa##abb##a##aab##ab#bbaabb#baba#bba#bbb#ba#aaaaaa#b#ba#bb#a##b#b##bab#ba#baaaaabbaa#a##a#abbabb##aba#bab#ba#a#b#aaabb##b#ba#b#aba#a##bba##aab#a#ba#bb#bbbbaa##b#aaabbaaaa##baababa#######a#a#aab#b##bbbbaa#a##bbbb#baba#bbbb#aba##b##a#aa####abab###aab#babaaa#ab#aabbabaaa#abaabbbaaa#a##aa#bbaabaaa#b#bb#a###abbab##abaa#a#bb###a#a#a#baabbaababbb##b##a####aab##b#a#baab##bbabaabab#a#aaaaab#a#aaaabbb#ab#a#bab#ab##b#bab#aab##ab#bbaa##b###a#abb##aa#a#ab#bbaab#a##aaaaaba#ba#abbbb#a###abb#b#babaabbbbbaab#abbbbbbb#b#babb#bb#aba##aabbb#a##baa#b##b#bbaa#baaaa#aaa#aa##a#b#b#b#a#aba#b#a#abaaaba##bab#aba#aa#abba###baaabbbabbaaaaa#a#a#a##b#bb#bb##abbbbbb##abbbaa####a#ba##a#baaa#abb#ab##b####aaa#a#b#bb#####abbab##b###b##ba#b#abbb#aaa#b#abbbb#ab#ab#b#ab###bb#b#bbbba#a#ba##bbb#bbbbbabb#ba###a#bbbbaabbbb###abaa##a#a#aaaaba#aa##bb##aa##ab##aaa#bbab###ba###aabaa######a##aaa\")",
+        "expected": "\"bbabaabbbbabbaaaaababbbabbababaabbbbabaababbbbbbbbbbbbbaabaaaabaabbabbaaabbabbbbaabaaabbaabbaaaabaabbbaaaaaaaabbabaabaabbabaaaabbaabababaaabbbbaaabbabbbaaaaaababbbbbababaabbaaaabaaaababbabaaabaaaabaabbbbaaabaababbbbabbabaababbaaabbaabbabbbbbbaaaaababbaaaaabbabbaabbabaaababaabbbbbbaaabbaaabbbbbbbbabbaaababaaaaabbabaaabaabbbaabbaabaabbabbaabbaababbabaabaaaaaaaaaabbababaaaaaabbaaaaaabbababbabaabbbbbaaabbbbbbbabbaaabbbbabaaaaaababaaabaabaabaaabbbabbaaababbbbabbbabbaaabbbabbbbbbbbbbbbabbbbaababaaaabaaa\"",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "残っている文字をスタックとして持ち、英字なら積み、`#` なら最後の1文字を取り除きます。",
+    "`#` のとき、取り除く前に「空でないか」を確かめます。",
+    "`StringBuilder` をスタックとして使えます。積むのは `append`、最後の1文字を取り除くのは `deleteCharAt(sb.length() - 1)` です。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Solution.java",
+        "code": "import java.util.*;\n\npublic class Solution {\n\n    static String applyBackspace(String s) {\n        StringBuilder typed = new StringBuilder(); // スタックとして使う\n        for (char c : s.toCharArray()) {\n            if (c != '#') {\n                typed.append(c);\n            } else if (typed.length() > 0) {\n                typed.deleteCharAt(typed.length() - 1);\n            }\n        }\n        return typed.toString();\n    }\n}\n"
+      }
+    ],
+    "explanation": "「最後に入れたものから取り出す」のでスタックの問題です。答えが文字列なので、`StringBuilder` の末尾をスタックの先頭として使うと、最後に `toString()` するだけで答えになります。\n\n`#` のときに `typed.length() > 0` を確かめないと、`##a` のような入力で `deleteCharAt(-1)` を呼んで `StringIndexOutOfBoundsException` になります。\n\n`else if (typed.length() > 0)` とまとめて書くと、「`#` で、かつ消す文字があるとき」だけ消す、と1つの条件で表せます。\n\n`Deque<Character>` を使っても解けますが、最後に文字列へ組み立て直す手間がかかります。`String` に `+=` で足していく書き方は、毎回新しい文字列を作るので長い入力で遅くなります。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-29",
+    "purpose": "StringBuilder をスタックとして使い、取り除く前に空かどうかを確かめる書き方を身につける",
+    "basedOnReview": "2026-W52"
+  }
+}

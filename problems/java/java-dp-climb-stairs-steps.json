@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "java-dp-climb-stairs-steps",
+  "language": "java",
+  "title": "決まった歩幅で階段を上る方法の数をメモ化再帰で求める",
+  "difficulty": 3,
+  "tags": [
+    "アルゴリズム",
+    "再帰",
+    "動的計画法"
+  ],
+  "estimatedMinutes": 30,
+  "statement": "`n` 段の階段を、1回に `steps` のどれかの段数ずつ上ります。ちょうど `n` 段目に着く上り方が何通りあるかを返す `Solution.countWays` を書いてください。上る順番が違えば、別の上り方として数えます。\n\n`n` 段目に着く上り方は、最後の1回で `s` 段上ったとすると、`n - s` 段目に着く上り方の数と同じです。これを再帰の式にし、**同じ段の計算を何度もしないように結果を覚えておいて（メモ化）**再利用してください。\n\n## 制約\n\n- 0 ≤ `n` ≤ 60\n- `steps` は 1 以上 10 以下の異なる整数で、昇順に並び、長さは 1 以上 10 以下\n- 0 段の上り方は 1 通り（何もしない）とする\n- 答えは `long` に収まる\n\n## 例\n\n```java\nSolution.countWays(4, new int[]{1, 2})  // => 5\nSolution.countWays(4, new int[]{1, 3})  // => 3（1+1+1+1, 1+3, 3+1）\nSolution.countWays(5, new int[]{2})     // => 0\n```\n",
+  "files": [
+    {
+      "name": "Solution.java",
+      "code": "import java.util.*;\n\npublic class Solution {\n\n    static long countWays(int n, int[] steps) {\n        // ここに書く\n        return 0;\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "timeLimitMs": 3000,
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "Solution.countWays(4, new int[]{1, 2})",
+        "expected": "5"
+      },
+      {
+        "name": "例2",
+        "call": "Solution.countWays(4, new int[]{1, 3})",
+        "expected": "3"
+      },
+      {
+        "name": "例3: 着けない",
+        "call": "Solution.countWays(5, new int[]{2})",
+        "expected": "0"
+      },
+      {
+        "name": "0 段",
+        "call": "Solution.countWays(0, new int[]{1})",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "name": "歩幅が段数より大きい",
+        "call": "Solution.countWays(3, new int[]{5})",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "name": "60 段・1 か 2",
+        "call": "Solution.countWays(60, new int[]{1, 2})",
+        "expected": "2504730781961",
+        "hidden": true
+      },
+      {
+        "name": "60 段・1 から 10",
+        "call": "Solution.countWays(60, new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10})",
+        "expected": "562217791476394080",
+        "hidden": true
+      },
+      {
+        "name": "60 段・3, 7, 9",
+        "call": "Solution.countWays(60, new int[]{3, 7, 9})",
+        "expected": "20034",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "再帰の式は `ways(i) = (steps の各 s について ways(i - s) の和)`、終わりの条件は `ways(0) = 1`、`i < 0` なら 0 です。",
+    "このまま再帰すると、同じ `ways(i)` を何度も計算して、`n = 60` では終わりません。`long[] memo`（まだ計算していない印に -1）を用意し、計算したら覚えておき、2回目からはそれを返します。",
+    "再帰を使わず、`dp[0] = 1` から `dp[1], dp[2], …` と小さい順に表を埋めていく書き方（ボトムアップ）でも解けます。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Solution.java",
+        "code": "import java.util.*;\n\npublic class Solution {\n\n    static long countWays(int n, int[] steps) {\n        long[] memo = new long[n + 1];\n        Arrays.fill(memo, -1); // -1 は「まだ計算していない」\n        return ways(n, steps, memo);\n    }\n\n    /** i 段目にちょうど着く上り方の数 */\n    static long ways(int i, int[] steps, long[] memo) {\n        if (i < 0) {\n            return 0;\n        }\n        if (i == 0) {\n            return 1;\n        }\n        if (memo[i] != -1) {\n            return memo[i];\n        }\n        long total = 0;\n        for (int s : steps) {\n            total += ways(i - s, steps, memo); // 最後に s 段上った場合\n        }\n        memo[i] = total;\n        return total;\n    }\n}\n"
+      }
+    ],
+    "explanation": "動的計画法は、次の2段階で考えます。\n\n1. **再帰の式を立てる**: 「最後の1回」で場合分けすると、`ways(i) = Σ ways(i - s)` になります\n2. **結果を再利用する**: 同じ `i` についての答えはいつも同じなので、一度計算したら `memo` に覚えておきます\n\nメモ化しないと、`ways(60)` は `ways(59)` と `ways(58)` を呼び、`ways(59)` もまた `ways(58)` を呼び…と、同じ計算が指数的に増えます。メモ化すると、各 `i` を1回ずつしか計算しないので、計算量は O(n × steps の数) です。\n\nメモの「まだ計算していない」印には、答えになりえない値（ここでは -1）を使います。答えが 0 になることもあるので、0 は印に使えません。\n\nボトムアップで書くと次のようになります。\n\n```java\nlong[] dp = new long[n + 1];\ndp[0] = 1;\nfor (int i = 1; i <= n; i++) {\n    for (int s : steps) {\n        if (i - s >= 0) dp[i] += dp[i - s];\n    }\n}\nreturn dp[n];\n```\n"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-29",
+    "purpose": "「最後の1回」で場合分けして再帰の式を立て、メモ化で計算結果を再利用する動的計画法の基本の手順を身につける",
+    "basedOnReview": "2026-W52"
+  }
+}

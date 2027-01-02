@@ -1219,7 +1219,262 @@
         "配列",
         "ループ"
       ]
+    },
+    {
+      "id": "java-bsearch-upper-bound",
+      "language": "java",
+      "path": "problems/java/java-bsearch-upper-bound.json",
+      "title": "ソート済みの配列で、x より大きい最初の位置を二分探索で求める",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "二分探索",
+        "配列"
+      ]
+    },
+    {
+      "id": "java-bsearch-count-of",
+      "language": "java",
+      "path": "problems/java/java-bsearch-count-of.json",
+      "title": "ソート済みの配列に x がいくつあるかを二分探索で数える",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "二分探索",
+        "配列"
+      ]
+    },
+    {
+      "id": "java-bsearch-last-at-most",
+      "language": "java",
+      "path": "problems/java/java-bsearch-last-at-most.json",
+      "title": "ソート済みの配列で、x 以下の最後の位置を二分探索で求める",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "二分探索",
+        "配列"
+      ]
+    },
+    {
+      "id": "java-bsearch-count-in-range",
+      "language": "java",
+      "path": "problems/java/java-bsearch-count-in-range.json",
+      "title": "ソート済みの配列で、範囲 [lo, hi] に入る要素の個数を二分探索で求める",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "二分探索",
+        "配列"
+      ]
+    },
+    {
+      "id": "java-edge-dedup-sorted",
+      "language": "java",
+      "path": "problems/java/java-edge-dedup-sorted.json",
+      "title": "ソート済みの配列から重複を除く（端のケースに気をつける）",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "2つのポインタ",
+        "配列"
+      ]
+    },
+    {
+      "id": "java-edge-merge-sorted",
+      "language": "java",
+      "path": "problems/java/java-edge-merge-sorted.json",
+      "title": "2つのソート済みの配列を1つにまとめる（端のケースに気をつける）",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "2つのポインタ",
+        "配列"
+      ]
+    },
+    {
+      "id": "java-edge-max-pair-at-most",
+      "language": "java",
+      "path": "problems/java/java-edge-max-pair-at-most.json",
+      "title": "和が target 以下になる2つの要素の和の最大値（答えがない場合に気をつける）",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "2つのポインタ",
+        "配列"
+      ]
+    },
+    {
+      "id": "java-stack-first-bracket-error",
+      "language": "java",
+      "path": "problems/java/java-stack-first-bracket-error.json",
+      "title": "かっこの対応が崩れる最初の位置をスタックで求める",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "スタック",
+        "文字列"
+      ]
+    },
+    {
+      "id": "java-stack-backspace",
+      "language": "java",
+      "path": "problems/java/java-stack-backspace.json",
+      "title": "バックスペースを含む入力から、最後に残る文字列を求める",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "スタック",
+        "文字列"
+      ]
+    },
+    {
+      "id": "java-stack-remove-adjacent-pairs",
+      "language": "java",
+      "path": "problems/java/java-stack-remove-adjacent-pairs.json",
+      "title": "隣り合う同じ文字の組を消すことを繰り返す",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "スタック",
+        "文字列"
+      ]
+    },
+    {
+      "id": "java-stream-filter-map-upper",
+      "language": "java",
+      "path": "problems/java/java-stream-filter-map-upper.json",
+      "title": "Stream の filter と map で、長い単語だけを大文字にして集める",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "Stream API",
+        "リスト"
+      ]
+    },
+    {
+      "id": "java-stream-sum-stripped-length",
+      "language": "java",
+      "path": "problems/java/java-stream-sum-stripped-length.json",
+      "title": "mapToInt と sum で、前後の空白を除いた文字数の合計を求める",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "Stream API",
+        "リスト"
+      ]
+    },
+    {
+      "id": "java-stream-indexes-of",
+      "language": "java",
+      "path": "problems/java/java-stream-indexes-of.json",
+      "title": "IntStream.range で、目的の単語が現れる位置を集める",
+      "difficulty": 1,
+      "tags": [
+        "基本",
+        "Stream API",
+        "リスト"
+      ]
+    },
+    {
+      "id": "java-sieve-count-primes-in-range",
+      "language": "java",
+      "path": "problems/java/java-sieve-count-primes-in-range.json",
+      "title": "ふるいで、lo 以上 hi 以下の素数の個数を求める",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "素数",
+        "配列"
+      ]
+    },
+    {
+      "id": "java-sieve-goldbach-count",
+      "language": "java",
+      "path": "problems/java/java-sieve-goldbach-count.json",
+      "title": "ふるいを使って、偶数を2つの素数の和で表す方法を数える",
+      "difficulty": 2,
+      "tags": [
+        "アルゴリズム",
+        "素数",
+        "配列"
+      ]
+    },
+    {
+      "id": "java-io-sum-max",
+      "language": "java",
+      "path": "problems/java/java-io-sum-max.json",
+      "title": "Scanner で配列に読み込んで合計と最大値を求める",
+      "difficulty": 1,
+      "tags": [
+        "アルゴリズム",
+        "配列",
+        "ループ",
+        "入出力"
+      ]
+    },
+    {
+      "id": "java-io-count-in-range",
+      "language": "java",
+      "path": "problems/java/java-io-count-in-range.json",
+      "title": "Scanner で配列に読み込んで、範囲に入る要素の個数を数える",
+      "difficulty": 1,
+      "tags": [
+        "アルゴリズム",
+        "配列",
+        "ループ",
+        "入出力"
+      ]
+    },
+    {
+      "id": "java-io-count-increases",
+      "language": "java",
+      "path": "problems/java/java-io-count-increases.json",
+      "title": "Scanner で配列に読み込んで、前の日より増えた回数を数える",
+      "difficulty": 1,
+      "tags": [
+        "アルゴリズム",
+        "配列",
+        "ループ",
+        "入出力"
+      ]
+    },
+    {
+      "id": "java-dp-climb-stairs-steps",
+      "language": "java",
+      "path": "problems/java/java-dp-climb-stairs-steps.json",
+      "title": "決まった歩幅で階段を上る方法の数をメモ化再帰で求める",
+      "difficulty": 3,
+      "tags": [
+        "アルゴリズム",
+        "再帰",
+        "動的計画法"
+      ]
+    },
+    {
+      "id": "java-dp-subset-sum",
+      "language": "java",
+      "path": "problems/java/java-dp-subset-sum.json",
+      "title": "いくつかの数を選んで、ちょうど target にできるかをメモ化再帰で調べる",
+      "difficulty": 3,
+      "tags": [
+        "アルゴリズム",
+        "再帰",
+        "動的計画法"
+      ]
+    },
+    {
+      "id": "java-dp-grid-paths",
+      "language": "java",
+      "path": "problems/java/java-dp-grid-paths.json",
+      "title": "壁のある格子で、右と下だけに進む道順の数を求める",
+      "difficulty": 3,
+      "tags": [
+        "アルゴリズム",
+        "再帰",
+        "動的計画法"
+      ]
     }
   ],
-  "updatedAt": "2026-12-20T18:00:00+09:00"
+  "updatedAt": "2026-12-29T18:00:00+09:00"
 }

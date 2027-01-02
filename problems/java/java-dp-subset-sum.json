@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "java-dp-subset-sum",
+  "language": "java",
+  "title": "いくつかの数を選んで、ちょうど target にできるかをメモ化再帰で調べる",
+  "difficulty": 3,
+  "tags": [
+    "アルゴリズム",
+    "再帰",
+    "動的計画法"
+  ],
+  "estimatedMinutes": 30,
+  "statement": "正の整数の配列 `nums` から、いくつかの要素を選んで（それぞれ1回まで。0個でもよい）、その和をちょうど `target` にできるかを返す `Solution.canMakeSum` を書いてください。\n\n「`i` 番目以降の要素から選んで、和をちょうど `rest` にできるか」を考えると、`i` 番目を**選ぶ**場合と**選ばない**場合の2つに分かれます。これを再帰の式にし、同じ `(i, rest)` の計算結果を覚えておいて再利用してください。\n\n## 制約\n\n- 0 ≤ `nums.length` ≤ 100\n- 1 ≤ `nums[i]` ≤ 1000\n- 0 ≤ `target` ≤ 10^4\n\n## 例\n\n```java\nSolution.canMakeSum(new int[]{3, 34, 4, 12, 5, 2}, 9)   // => true（4 + 5 など）\nSolution.canMakeSum(new int[]{3, 34, 4, 12, 5, 2}, 30)  // => false\nSolution.canMakeSum(new int[]{}, 0)                      // => true（何も選ばない）\n```\n",
+  "files": [
+    {
+      "name": "Solution.java",
+      "code": "import java.util.*;\n\npublic class Solution {\n\n    static boolean canMakeSum(int[] nums, int target) {\n        // ここに書く\n        return false;\n    }\n}\n"
+    }
+  ],
+  "grading": {
+    "type": "function",
+    "timeLimitMs": 3000,
+    "testCases": [
+      {
+        "name": "例1",
+        "call": "Solution.canMakeSum(new int[]{3, 34, 4, 12, 5, 2}, 9)",
+        "expected": "true"
+      },
+      {
+        "name": "例2",
+        "call": "Solution.canMakeSum(new int[]{3, 34, 4, 12, 5, 2}, 30)",
+        "expected": "false"
+      },
+      {
+        "name": "例3: 空・0",
+        "call": "Solution.canMakeSum(new int[]{}, 0)",
+        "expected": "true"
+      },
+      {
+        "name": "空・正の target",
+        "call": "Solution.canMakeSum(new int[]{}, 5)",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "name": "要素1つ",
+        "call": "Solution.canMakeSum(new int[]{5}, 5)",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "name": "同じ要素は2回使えない",
+        "call": "Solution.canMakeSum(new int[]{5}, 10)",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "name": "全部使う",
+        "call": "Solution.canMakeSum(new int[]{1, 2, 3, 4}, 10)",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "name": "100個・偶数だけで奇数",
+        "call": "Solution.canMakeSum(new int[]{50, 654, 30, 12, 312, 60, 600, 880, 914, 428, 790, 982, 494, 538, 284, 428, 936, 606, 150, 554, 704, 24, 534, 616, 844, 278, 52, 878, 882, 626, 946, 504, 454, 610, 790, 536, 670, 490, 668, 998, 644, 510, 892, 218, 664, 266, 246, 676, 796, 404, 816, 298, 282, 252, 150, 192, 32, 344, 712, 554, 150, 848, 692, 552, 590, 6, 678, 116, 82, 818, 632, 340, 800, 980, 22, 50, 956, 830, 358, 612, 570, 478, 98, 722, 286, 104, 96, 42, 642, 150, 124, 760, 684, 790, 16, 294, 390, 26, 558, 506}, 4999)",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "name": "100個",
+        "call": "Solution.canMakeSum(new int[]{766, 376, 742, 779, 90, 90, 593, 736, 574, 295, 471, 887, 80, 806, 541, 999, 690, 612, 34, 94, 433, 282, 759, 34, 221, 436, 871, 683, 970, 133, 853, 236, 990, 918, 208, 216, 600, 488, 705, 460, 490, 84, 790, 199, 127, 616, 560, 401, 715, 192, 219, 109, 546, 567, 552, 692, 70, 892, 744, 835, 98, 547, 153, 70, 963, 692, 610, 103, 316, 743, 305, 283, 391, 732, 525, 276, 468, 352, 746, 230, 302, 113, 128, 446, 713, 589, 735, 429, 199, 104, 212, 549, 694, 72, 912, 26, 180, 95, 730, 22}, 7777)",
+        "expected": "true",
+        "hidden": true
+      }
+    ]
+  },
+  "hints": [
+    "再帰の式: `can(i, rest) = can(i + 1, rest)`（選ばない）`|| can(i + 1, rest - nums[i])`（選ぶ。`rest >= nums[i]` のときだけ）。",
+    "終わりの条件: `rest == 0` なら `true`（もう何も選ばなくてよい）。`i == nums.length` で `rest > 0` なら `false`。",
+    "メモは `Boolean[][] memo = new Boolean[n + 1][target + 1];` のように、`null` を「まだ計算していない」印にすると書きやすくなります。"
+  ],
+  "solution": {
+    "files": [
+      {
+        "name": "Solution.java",
+        "code": "import java.util.*;\n\npublic class Solution {\n\n    static boolean canMakeSum(int[] nums, int target) {\n        Boolean[][] memo = new Boolean[nums.length + 1][target + 1]; // null は「まだ計算していない」\n        return can(nums, 0, target, memo);\n    }\n\n    /** nums[i..] からいくつか選んで、和をちょうど rest にできるか */\n    static boolean can(int[] nums, int i, int rest, Boolean[][] memo) {\n        if (rest == 0) {\n            return true;\n        }\n        if (i == nums.length) {\n            return false;\n        }\n        if (memo[i][rest] != null) {\n            return memo[i][rest];\n        }\n        boolean result = can(nums, i + 1, rest, memo)\n            || (rest >= nums[i] && can(nums, i + 1, rest - nums[i], memo));\n        memo[i][rest] = result;\n        return result;\n    }\n}\n"
+      }
+    ],
+    "explanation": "各要素について「選ぶ・選ばない」の2通りを試すと、100個なら 2^100 通りになり終わりません。しかし、状態は「何番目まで決めたか `i`」と「残りの和 `rest`」の2つだけで決まり、その組み合わせは最大で 101 × 10001 通りです。同じ状態の答えを `memo` に覚えておけば、各状態を1回ずつ計算するだけで済みます。\n\nこのように、**再帰の引数を「状態」と見て、状態の数が少なければメモ化する**のが動的計画法の考え方です。\n\n端のケース:\n\n- **空の配列・target = 0**: 何も選ばずに 0 にできるので `true`。終わりの条件で `rest == 0` を先に調べているので正しく扱えます\n- **同じ要素を2回使わない**: 選んだら必ず `i + 1` に進むので、同じ要素は1回しか使いません\n\n`rest >= nums[i] && can(...)` と書くと、`rest` が足りないときは右側が評価されず、`rest` が負になることはありません。"
+  },
+  "source": {
+    "author": "claude-code",
+    "createdAt": "2026-12-29",
+    "purpose": "「選ぶ・選ばない」で再帰の式を立て、(添字, 残り) を状態としてメモ化する、部分和の動的計画法を書けるようにする",
+    "basedOnReview": "2026-W52"
+  }
+}
